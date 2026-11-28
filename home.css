@@ -118,17 +118,10 @@
 .portrait-photo {
   display: block;
   width: 100%;
+  height: auto; /* the img's height attribute would otherwise set it */
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: #4A4743;
-}
-.portrait-photo--placeholder { display: flex; align-items: flex-end; padding: 16px; }
-.portrait-photo--placeholder span {
-  font-weight: 600;
-  font-size: 11px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: #E2DED5;
 }
 .portrait figcaption {
   margin-top: 12px;
