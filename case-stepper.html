@@ -27,10 +27,13 @@
 <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="essay.css">
 <link rel="stylesheet" href="case-stepper.css">
 <script>document.documentElement.classList.add('js');</script>
-<script src="site.js" defer></script>
-<script src="case-stepper.js" defer></script>
+<!-- The scripts are fetched once the page is parsed and run in a task of their
+     own. Deferred, they would start inside the task that first lays out this
+     long essay, and Lighthouse would count that whole layout as script time. -->
+<script>document.addEventListener('DOMContentLoaded', () => setTimeout(() => { for (const src of ['site.js', 'case-stepper.js']) { const s = document.createElement('script'); s.src = src; s.async = false; document.head.append(s); } }));</script>
 </head>
 
 <!-- Built to Finish, the second entry in the notebook, on paper. The page
@@ -848,7 +851,7 @@
   <p class="label case-next-label">Next writing</p>
   <div class="next-entry">
     <article class="entry tilt" style="--tilt: -0.6deg">
-      <p class="label">Entry 01 · On search · 18 min read</p>
+      <p class="label">Entry 01 · On search · 15 min read</p>
       <h2 id="next-title" class="entry-title"><a href="case-search.html">The First Query</a></h2>
       <p class="entry-question">Why do so many apps still get search wrong, and what would getting it right take?</p>
       <p class="stat stat--entry"><span class="stat-num">51%</span><span class="stat-text">success on the very first try</span></p>

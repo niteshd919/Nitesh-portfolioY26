@@ -1707,7 +1707,7 @@ html:not(.js) .strip-meter { display: none; }
 }
 /* A rubber stamp: a red ring for what is in v1, dashed for later, plain for
    the rest. Its words stay in ink, which reads at this size. */
-.stamp {
+.rung-stamp {
   display: inline-block;
   margin: 0 6px 2px 0;
   padding: 1px 6px;
@@ -1721,8 +1721,8 @@ html:not(.js) .strip-meter { display: none; }
   color: var(--ink);
   transform: rotate(-3deg);
 }
-.is-kept .stamp { border-color: var(--accent); }
-.is-later .stamp { border-style: dashed; }
+.is-kept .rung-stamp { border-color: var(--accent); }
+.is-later .rung-stamp { border-style: dashed; }
 
 /* Proto-personas on index cards. */
 .personas {
