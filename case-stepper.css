@@ -48,6 +48,10 @@
 .curve-grid line { stroke: rgba(26, 25, 23, .16); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .curve-grid line.is-base { stroke: var(--ink); stroke-width: 1.5; }
 .curve-grid line.is-endow { stroke: var(--accent); stroke-dasharray: 4 4; }
+/* The curve is revealed left to right (a wipe), not drawn by dash: its SVG
+   stretches, and a dash-drawn line would stop short when stretched wide. */
+.curve-draw { animation: wipe 2.4s cubic-bezier(.6, .1, .2, 1) .3s both; }
+@keyframes wipe { from { clip-path: inset(-10% 100% -10% -2%); } to { clip-path: inset(-10% -2% -10% -2%); } }
 .curve-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .curve-area { fill: rgba(255, 59, 29, .07); fill: color-mix(in srgb, var(--accent) 8%, transparent); }
 .curve-ghost { fill: none; stroke: var(--graphite); stroke-width: 1.4; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
@@ -760,7 +764,7 @@
 
 .motive { margin: 0; padding: 24px 26px 22px; }
 .motive-plot { position: relative; aspect-ratio: 600 / 220; margin: 16px 0 18px; }
-.motive-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.motive-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: wipe 1.9s cubic-bezier(.6, .1, .2, 1) .3s both; }
 .motive-area { fill: rgba(26, 25, 23, .05); }
 .motive-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .motive-pt {
@@ -1439,7 +1443,7 @@
    break. Without script, or with reduced motion, each is shown as it ends. */
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js [data-play]:not(.is-played) .draw { animation-play-state: paused; }
+  html.js [data-play]:not(.is-played) .motive-svg { animation-play-state: paused; }
 
   html.js .wash:not(.is-played) .stamps li.is-given { opacity: 0; transform: rotate(-12deg) scale(1.7); }
   .wash .stamps li.is-given { transition: opacity .25s ease .5s, transform .35s cubic-bezier(.3, 1.6, .5, 1) .5s; }
@@ -1482,6 +1486,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bf-head, .bf-rail, .bf-scrim, .bf-rail-saved { transition: none !important; }
+  .curve-draw, .motive-svg { animation: none; }
 }
 
 

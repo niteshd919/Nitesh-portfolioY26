@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Nitesh Dixit</title>
+<meta name="description" content="This page isn't drawn yet. Everything else is where I left it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F1EA">
+<!-- GitHub Pages serves this file for any missing address, however deep
+     (/work/old/link), so every path below starts at the root. -->
+<link rel="icon" href="/assets/home/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/home/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/home/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<style>
+  /* The 404: a page torn out of the notebook. A pencil line sets off, wanders
+     and runs off the torn edge; the zero is a red pen ring. */
+  .lost { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 56px 72px; padding: 72px 0 40px; }
+  .lost-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .lost-title { margin: 0; max-width: 11ch; font-weight: 600; font-stretch: 75%; font-size: clamp(54px, 7.4vw, 108px); line-height: .92; letter-spacing: -.035em; }
+  .lost-title em { white-space: nowrap; }
+  .lost-lede { margin: 0; max-width: 34ch; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.45; color: var(--text); }
+  .ways { width: 100%; max-width: 460px; margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .ways a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2px 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .ways b { font-weight: 600; font-size: 18px; }
+  .ways span { grid-column: 1; font-size: 15px; color: var(--graphite); }
+  .ways i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; font-size: 20px; color: var(--ink); transition: transform .3s var(--ease-out); }
+  .ways a:hover b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .ways a:hover i { transform: translateX(4px); }
+
+  .torn-wrap { position: relative; filter: drop-shadow(0 20px 26px rgba(26, 25, 23, .22)); transform: rotate(1.2deg); }
+  .torn {
+    margin: 0;
+    padding: 40px 36px 72px;
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 33px, rgba(26, 25, 23, .08) 33px 34px);
+    clip-path: polygon(0 0, 100% 0, 100% 93%, 96% 96.5%, 92% 92.5%, 88% 97%, 83.5% 93%, 79% 97.5%, 74.5% 94%, 70% 97%, 65% 92.5%, 60.5% 96.5%, 56% 93%, 51% 97.5%, 46.5% 94%, 42% 97%, 37% 93%, 32.5% 96.5%, 28% 92.5%, 23.5% 97%, 19% 93.5%, 14.5% 96.5%, 10% 92.5%, 5% 97%, 0 94%);
+  }
+  .torn::before { /* the margin line */
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 44px;
+    width: 1px;
+    background: rgba(255, 59, 29, .5);
+    background: color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  .torn-wrap .tape { z-index: 1; }
+  .big {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .04em;
+    margin: 0;
+    font-weight: 600;
+    font-stretch: 75%;
+    font-size: clamp(120px, 16vw, 236px);
+    line-height: .86;
+    letter-spacing: -.04em;
+    color: var(--ink);
+  }
+  .big svg { width: .6em; height: .74em; overflow: visible; }
+  /* Strokes scale with the drawing: a fixed-width stroke with a normalized
+     pathLength draws only part of itself once scaled up (Chrome). */
+  .big path { fill: none; stroke: var(--accent); stroke-width: 3.1; stroke-linecap: round; }
+  .route { position: relative; margin-top: 18px; }
+  .route svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .route .pencil { fill: none; stroke: var(--graphite); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .route .start { fill: var(--ink); }
+  .route-note {
+    position: absolute;
+    left: 40%;
+    bottom: 2%;
+    margin: 0;
+    font-family: var(--font-hand);
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--graphite);
+    transform: rotate(-4deg);
+  }
+  .route-note svg { display: inline-block; width: 34px; height: 30px; margin-left: 2px; vertical-align: -14px; overflow: visible; }
+  .route-start {
+    position: absolute;
+    left: 4%;
+    top: -6px;
+    margin: 0;
+    font-family: var(--font-hand);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--graphite);
+    transform: rotate(-3deg);
+  }
+  .lost-cap { margin: 22px 0 0 8px; }
+
+  .lost + .site-footer { margin-top: 96px; }
+  @media (max-width: 960px) {
+    .lost { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+    .torn-wrap { max-width: 560px; }
+  }
+  @media (max-width: 600px) {
+    .torn { padding: 30px 18px 60px 22px; }
+    .torn::before { left: 12px; }
+    .route-start { font-size: 18px; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<script src="/site.js" defer></script>
+</head>
+
+<body class="grain">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="site">
+<div class="container">
+
+<header class="site-header">
+  <a class="logo" href="/" aria-label="Nitesh Dixit, home">Nitesh<span class="logo-dot">.</span></a>
+  <nav aria-label="Main">
+    <ul class="nav-list">
+      <li><a href="/#work">Work</a></li>
+      <li><a href="/#notebook">Notebook</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#contact">Say hi</a></li>
+    </ul>
+  </nav>
+  <p class="label clock">In Bengaluru it's <time data-clock></time></p>
+</header>
+
+<main id="main" tabindex="-1" class="lost" aria-labelledby="lost-title">
+  <div class="lost-copy">
+    <p class="label">Error 404 · Page not found</p>
+    <h1 id="lost-title" class="lost-title">This page isn’t drawn <em>yet.</em></h1>
+    <p class="lost-lede">The link might be old, or a letter slipped on the way here. Everything else is where I left it.</p>
+    <ul class="ways">
+      <li><a href="/"><b>Home</b><span>Where every project starts as a line</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/#work"><b>Selected work</b><span>Suspension, Tariff and Codeflow</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="/#notebook"><b>The notebook</b><span>Two long reads on search and progress</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="mailto:sayhi@niteshdixit.in"><b>Say hi</b><span>sayhi@niteshdixit.in</span><i aria-hidden="true">→</i></a></li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="torn-wrap">
+      <span class="tape" style="top: -12px; left: 56px; width: 104px; transform: rotate(-5deg)"></span>
+      <span class="tape" style="top: -10px; right: 60px; width: 88px; transform: rotate(4deg)"></span>
+      <figure class="torn" aria-hidden="true">
+        <p class="big"><span>4</span><svg viewBox="0 0 60 74"><path class="draw" pathLength="1" d="M33 4 C50 4 57 20 56 38 C55 57 45 70 29 70 C13 70 4 55 4 37 C4 18 14 5 30 4 C40 3 46 8 49 13"/></svg><span>4</span></p>
+        <div class="route">
+          <p class="route-start">a line sets off</p>
+          <svg viewBox="0 0 520 190">
+            <circle class="start" cx="30" cy="44" r="5"/>
+            <path class="pencil draw" pathLength="1" d="M30 44 C78 30 108 72 146 64 C186 56 172 18 214 26 C258 34 236 96 284 98 C318 100 334 62 362 70 C396 80 380 128 414 146 C436 158 452 176 466 206"/>
+          </svg>
+          <p class="route-note">and ends here<svg viewBox="0 0 34 30"><path class="accent-stroke" d="M3 4 C14 6 22 12 27 24 M19 21 L27 25 L30 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        </div>
+      </figure>
+    </div>
+    <p class="print-caption lost-cap">Fig. 404 — the page that isn’t there</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p class="footer-name" aria-hidden="true">Nitesh <em>Dixit</em></p>
+  <div class="label footer-row">
+    <span>Made by hand in India · MMXXVI</span>
+    <svg class="stamp" width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="Studio stamp: Nitesh Dixit, studio, India">
+      <defs><path id="stampRing" d="M11 42 a31 31 0 1 1 62 0 a31 31 0 1 1 -62 0"/></defs>
+      <circle class="accent-stroke" cx="42" cy="42" r="40" fill="none" stroke-width="1.5"/>
+      <circle class="accent-stroke" cx="42" cy="42" r="23" fill="none" stroke-width="1"/>
+      <text class="accent-fill" font-weight="600" font-size="6.6" letter-spacing="1.8"><textPath href="#stampRing">NITESH DIXIT · STUDIO · INDIA ·</textPath></text>
+      <text class="hand accent-fill" x="42" y="50" text-anchor="middle" font-size="26" font-weight="600">N.</text>
+    </svg>
+    <span class="footer-clock">It's <time data-clock></time> here</span>
+    <a href="/">Back to the first line <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
