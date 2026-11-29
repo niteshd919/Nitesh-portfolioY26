@@ -4,7 +4,8 @@
 
    1. Housekeeping   clear what the old pages' transition leaves behind
    2. Clock          Bengaluru time in the header and footer, every minute
-   3. Photo viewer   <dialog>: open, previous / next, ← →, Esc, focus return
+   3. Photo viewer   <dialog>: open, previous / next, ← →, Esc, focus return;
+                     window.SiteViewer.open() for pictures listed by script
    ========================================================================== */
 (function () {
   'use strict';
@@ -55,7 +56,12 @@
        data-view-caption   the line under the picture (optional)
        data-view-src, data-view-srcset, data-view-w, data-view-h
                            a bigger file than the one shown (optional;
-                           otherwise the button's own <img> is used) */
+                           otherwise the button's own <img> is used)
+     Script can open it too, with pictures it lists itself:
+       window.SiteViewer.open(list, index, { opener, onClose })
+       list     [{ src, srcset, alt, w, h, meta, caption }]
+       opener   the element focus returns to when it closes
+       onClose  called with the index on show as it closes */
   const viewer = document.querySelector('[data-viewer]');
 
   if (viewer && typeof viewer.showModal === 'function') {
@@ -66,8 +72,10 @@
     const nav = viewer.querySelector('[data-viewer-nav]');
     let items = [];
     let index = 0;
+    let opener = null;
+    let onClose = null;
 
-    const pictureOf = (btn) => {
+    const fromButton = (btn) => {
       const pic = btn.querySelector('img');
       return {
         src: btn.dataset.viewSrc || pic.getAttribute('src'),
@@ -75,52 +83,58 @@
         alt: pic.getAttribute('alt') || '',
         w: Number(btn.dataset.viewW || pic.getAttribute('width')) || 0,
         h: Number(btn.dataset.viewH || pic.getAttribute('height')) || 0,
+        meta: btn.dataset.viewMeta || '',
+        caption: btn.dataset.viewCaption || '',
+        el: btn,
       };
     };
 
     // Warm the cache for the neighbours, so previous / next swap instantly.
     const preload = (i) => {
-      const pic = pictureOf(items[(i + items.length) % items.length]);
+      const item = items[(i + items.length) % items.length];
       const pre = new Image();
       pre.sizes = img.sizes;
-      pre.srcset = pic.srcset;
-      pre.src = pic.src;
+      pre.srcset = item.srcset || '';
+      pre.src = item.src;
     };
 
     const show = (i) => {
       index = (i + items.length) % items.length;
-      const btn = items[index];
-      const pic = pictureOf(btn);
-      const label = btn.dataset.viewMeta || '';
-      meta.textContent = items.length > 1 ? `${label} · ${index + 1} of ${items.length}` : label;
-      caption.textContent = btn.dataset.viewCaption || '';
-      caption.hidden = !btn.dataset.viewCaption;
-      if (pic.w && pic.h) {
-        img.width = pic.w;
-        img.height = pic.h;
-        viewer.style.setProperty('--ar', (pic.w / pic.h).toFixed(4));
+      const item = items[index];
+      meta.textContent = items.length > 1 ? `${item.meta} · ${index + 1} of ${items.length}` : item.meta;
+      caption.textContent = item.caption || '';
+      caption.hidden = !item.caption;
+      if (item.w && item.h) {
+        img.width = item.w;
+        img.height = item.h;
+        viewer.style.setProperty('--ar', (item.w / item.h).toFixed(4));
       }
-      img.alt = pic.alt;
-      img.srcset = pic.srcset;
-      img.src = pic.src;
+      img.alt = item.alt || '';
+      img.srcset = item.srcset || '';
+      img.src = item.src;
       if (items.length > 1) {
         preload(index + 1);
         preload(index - 1);
       }
     };
 
-    const open = (btn) => {
-      const group = btn.closest('[data-view-group]');
-      items = group ? Array.from(group.querySelectorAll('[data-view]')) : [btn];
+    const open = (list, i, opts = {}) => {
+      if (!list || !list.length || viewer.open) return;
+      items = list;
+      opener = opts.opener || null;
+      onClose = opts.onClose || null;
       if (nav) nav.hidden = items.length < 2;
-      show(items.indexOf(btn));
+      show(i || 0);
       root.classList.add('is-viewing');
       viewer.showModal();
     };
 
     document.addEventListener('click', (e) => {
       const btn = e.target.closest && e.target.closest('[data-view]');
-      if (btn && !viewer.contains(btn)) open(btn);
+      if (!btn || viewer.contains(btn)) return;
+      const group = btn.closest('[data-view-group]');
+      const buttons = group ? Array.from(group.querySelectorAll('[data-view]')) : [btn];
+      open(buttons.map(fromButton), buttons.indexOf(btn));
     });
     viewer.querySelector('[data-viewer-close]').addEventListener('click', () => viewer.close());
     viewer.querySelector('[data-viewer-prev]').addEventListener('click', () => show(index - 1));
@@ -134,11 +148,19 @@
     // A click on the dark scrim (not on the picture or a button) closes it too.
     viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 
-    // Esc and every other way out end here: unlock the page and hand focus
-    // back to the picture now on show.
+    // Esc and every other way out end here: unlock the page, tell whoever
+    // opened it where we got to, and hand focus back: to the opener, or to
+    // the picture now on show.
     viewer.addEventListener('close', () => {
       root.classList.remove('is-viewing');
-      if (items[index]) items[index].focus();
+      const done = onClose;
+      const back = opener || (items[index] && items[index].el);
+      opener = null;
+      onClose = null;
+      if (done) done(index);
+      if (back) back.focus(back === (items[index] && items[index].el) ? undefined : { preventScroll: true });
     });
+
+    window.SiteViewer = { open, isOpen: () => viewer.open };
   }
 })();

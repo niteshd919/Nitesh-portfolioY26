@@ -35,7 +35,7 @@
 </head>
 
 <!-- Design tweaks: remove "grain" to drop the paper texture; the accent colour
-     is --accent in home.css. -->
+     is --accent in site.css. -->
 <body class="grain">
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -215,81 +215,126 @@
 </section>
 
 <!-- ============================================================ Off the clock -->
+<!-- The roll: six photos on one loop of 35mm film, bent into a ring and seen
+     a little from above. Scrolling through the stage pins it and turns the
+     reel a frame at a time, ending on a taped splice card. home.js builds the
+     ring from the list of frames below; without script the list is a plain
+     strip of prints. -->
 <section id="away" class="section away" aria-labelledby="away-title">
   <span id="rearview" class="anchor-alias"></span><!-- old anchor, still linked from the case studies -->
-  <div class="section-head">
-    <h2 id="away-title" class="section-title">Off the <em>clock</em>.</h2>
-    <p class="section-lede">When I'm not designing, I'm somewhere new, chasing the light. Six frames from the roll: scroll the reel, click one for a closer look. <a class="nowrap" href="https://www.instagram.com/pixelandgear/">The rest of the roll →</a></p>
-  </div>
+  <div class="stage" data-roll>
+    <div class="pin">
+      <div class="bg" aria-hidden="true"><i></i><i></i></div>
 
-  <!-- The stage is as tall as the pinned reel plus the scroll it takes to fly the
-       frames in; home.js sizes it and turns the pin on ("is-cinematic"). -->
-  <div class="reel-stage" data-reel-stage>
-    <div class="reel-pin" data-reel-pin>
-      <div class="reel" data-reel data-view-group>
-        <div class="cell reel-end reel-end--start" aria-hidden="true"><span>ROLL No. 26 ▸</span></div>
+      <header class="roll-head">
+        <h2 id="away-title" class="section-title">Off the <em>clock</em>.</h2>
+        <p class="roll-lede">When I'm not designing, I'm somewhere new, chasing the light. Twelve frames from the roll. <a class="nowrap" href="https://www.instagram.com/pixelandgear/">The rest of the roll →</a></p>
+      </header>
 
-        <figure class="cell shot">
-          <span class="film-mark film-mark--tl" aria-hidden="true">Roll 26 · 01</span>
-          <span class="film-mark film-mark--tr" aria-hidden="true">▸ 01A</span>
-          <button type="button" class="shot-btn" data-view data-view-meta="Frame 01 · First light" data-view-caption="Waiting on the sun at the cliff edge. Pick of the roll." aria-label="Look closer at frame 01, First light" aria-describedby="frame-01">
-            <img id="frame-01" src="assets/rearview/01-1024.webp" srcset="assets/rearview/01-480.webp 480w, assets/rearview/01-1024.webp 1024w, assets/rearview/01.webp 1600w" sizes="(min-width: 768px) 56vw, 260px" width="1600" height="1200" alt="Four people sit at a cliff edge with their backpacks, watching an orange sun rise through haze beside a large tree." loading="lazy" decoding="async">
-          </button>
-          <figcaption class="film-mark film-mark--bl">First light</figcaption>
-        </figure>
+      <div class="scene">
+        <div class="scene-tilt" data-roll-tilt>
+          <div class="persp" data-roll-persp><div class="ring" data-roll-ring aria-hidden="true"></div></div>
+          <svg class="brackets" data-roll-brackets viewBox="0 0 440 320" aria-hidden="true" focusable="false">
+            <path style="--i: 0" pathLength="1" d="M13 80 C11 56 12 34 16 15 C40 12 64 11 92 13"/>
+            <path style="--i: 1" pathLength="1" d="M347 12 C374 10 400 12 425 16 C429 38 428 60 427 84"/>
+            <path style="--i: 2" pathLength="1" d="M428 238 C430 262 429 286 424 305 C399 309 373 308 346 306"/>
+            <path style="--i: 3" pathLength="1" d="M93 308 C67 309 41 307 16 303 C12 281 13 259 14 235"/>
+          </svg>
+          <button type="button" class="hit" data-roll-hit tabindex="-1" aria-hidden="true"></button>
+        </div>
+        <p class="roll-hint" data-roll-hint aria-hidden="true">scroll to wind on ↓</p>
 
-        <figure class="cell shot">
-          <span class="film-mark film-mark--tl" aria-hidden="true">Roll 26 · 02</span>
-          <span class="film-mark film-mark--tr" aria-hidden="true">▸ 02A</span>
-          <button type="button" class="shot-btn" data-view data-view-meta="Frame 02 · Morning" data-view-caption="The sun still working its way through the haze." aria-label="Look closer at frame 02, Morning" aria-describedby="frame-02">
-            <img id="frame-02" src="assets/rearview/02-1024.webp" srcset="assets/rearview/02-480.webp 480w, assets/rearview/02-1024.webp 1024w, assets/rearview/02.webp 1600w" sizes="(min-width: 768px) 56vw, 260px" width="1600" height="1200" alt="A pale sun burns through morning haze over a wide valley; a flat-topped hill stands to the right and a tree is silhouetted on the left." loading="lazy" decoding="async">
-          </button>
-          <figcaption class="film-mark film-mark--bl">Morning</figcaption>
-        </figure>
-
-        <figure class="cell shot">
-          <span class="film-mark film-mark--tl" aria-hidden="true">Roll 26 · 11</span>
-          <span class="film-mark film-mark--tr" aria-hidden="true">▸ 11A</span>
-          <button type="button" class="shot-btn" data-view data-view-meta="Frame 11 · High sun" data-view-caption="Hills in rows beyond a green roof." aria-label="Look closer at frame 11, High sun" aria-describedby="frame-11">
-            <img id="frame-11" src="assets/rearview/11-1024.webp" srcset="assets/rearview/11-480.webp 480w, assets/rearview/11-1024.webp 1024w, assets/rearview/11.webp 1600w" sizes="(min-width: 768px) 56vw, 260px" width="1600" height="1200" alt="Layer after layer of blue mountain ridges under a bright, cloudy sky, seen from above a green metal roof and treetops." loading="lazy" decoding="async">
-          </button>
-          <figcaption class="film-mark film-mark--bl">High sun</figcaption>
-        </figure>
-
-        <figure class="cell shot">
-          <span class="film-mark film-mark--tl" aria-hidden="true">Roll 26 · 24</span>
-          <span class="film-mark film-mark--tr" aria-hidden="true">▸ 24A</span>
-          <button type="button" class="shot-btn" data-view data-view-meta="Frame 24 · Golden hour" data-view-caption="Golden hour, mostly behind the clouds. The boulders didn’t mind." aria-label="Look closer at frame 24, Golden hour" aria-describedby="frame-24">
-            <img id="frame-24" src="assets/rearview/24-1024.webp" srcset="assets/rearview/24-480.webp 480w, assets/rearview/24-1024.webp 1024w, assets/rearview/24.webp 1600w" sizes="(min-width: 768px) 56vw, 260px" width="1600" height="1200" alt="A green landscape scattered with granite boulders, the sun a bright patch behind a thick gray cloud cover." loading="lazy" decoding="async">
-          </button>
-          <figcaption class="film-mark film-mark--bl">Golden hour</figcaption>
-        </figure>
-
-        <figure class="cell shot">
-          <span class="film-mark film-mark--tl" aria-hidden="true">Roll 26 · 33</span>
-          <span class="film-mark film-mark--tr" aria-hidden="true">▸ 33A</span>
-          <button type="button" class="shot-btn" data-view data-view-meta="Frame 33 · Last light" data-view-caption="Palms against the last of the sun, shot on the move." aria-label="Look closer at frame 33, Last light" aria-describedby="frame-33">
-            <img id="frame-33" src="assets/rearview/33-1024.webp" srcset="assets/rearview/33-480.webp 480w, assets/rearview/33-1024.webp 1024w, assets/rearview/33.webp 1600w" sizes="(min-width: 768px) 56vw, 260px" width="1600" height="1200" alt="Coconut palms silhouetted against an orange sunset sky, a striped crash barrier blurred in the foreground." loading="lazy" decoding="async">
-          </button>
-          <figcaption class="film-mark film-mark--bl">Last light</figcaption>
-        </figure>
-
-        <figure class="cell shot">
-          <span class="film-mark film-mark--tl" aria-hidden="true">Roll 26 · 40</span>
-          <span class="film-mark film-mark--tr" aria-hidden="true">▸ 40A</span>
-          <button type="button" class="shot-btn" data-view data-view-meta="Frame 40 · After dark" data-view-caption="Street lights smeared across the car window. End of the roll." aria-label="Look closer at frame 40, After dark" aria-describedby="frame-40">
-            <img id="frame-40" src="assets/rearview/40-1024.webp" srcset="assets/rearview/40-480.webp 480w, assets/rearview/40-1024.webp 1024w, assets/rearview/40.webp 1600w" sizes="(min-width: 768px) 56vw, 260px" width="1600" height="1200" alt="Inside a moving car at night, the side window a blur of trees and orange street lights." loading="lazy" decoding="async">
-          </button>
-          <figcaption class="film-mark film-mark--bl">After dark</figcaption>
-        </figure>
-
-        <div class="cell reel-end reel-end--end" aria-hidden="true"><span>◂ END OF ROLL</span></div>
+        <ol class="roll-frames" data-roll-frames>
+          <li data-exposure="01">
+            <figure>
+              <img src="assets/rearview/01-1024.webp" srcset="assets/rearview/01-480.webp 480w, assets/rearview/01-1024.webp 1024w, assets/rearview/01.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="Four people sit at a cliff edge with their backpacks, watching an orange sun rise through haze beside a large tree." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>First light</span> <span data-caption>Waiting on the sun at the cliff edge. Pick of the roll.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="02">
+            <figure>
+              <img src="assets/rearview/02-1024.webp" srcset="assets/rearview/02-480.webp 480w, assets/rearview/02-1024.webp 1024w, assets/rearview/02.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="A pale sun burns through morning haze over a wide valley; a flat-topped hill stands to the right and a tree is silhouetted on the left." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Morning</span> <span data-caption>The sun still working its way through the haze.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="05">
+            <figure>
+              <img src="assets/rearview/05-1024.webp" srcset="assets/rearview/05-480.webp 480w, assets/rearview/05-1024.webp 1024w, assets/rearview/05.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="A man walks up a dusty trail through dry grass, with hazy, forested hills rolling away behind him." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Mid-morning</span> <span data-caption>Haze on the hills, and one other early walker.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="10">
+            <figure>
+              <img src="assets/rearview/10-1024.webp" srcset="assets/rearview/10-480.webp 480w, assets/rearview/10-1024.webp 1024w, assets/rearview/10.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="Cloud drifts low between tall, thin trees and green hillsides dotted with houses, under a grey sky." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Late morning</span> <span data-caption>The cloud came down to meet the trees.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="11">
+            <figure>
+              <img src="assets/rearview/11-1024.webp" srcset="assets/rearview/11-480.webp 480w, assets/rearview/11-1024.webp 1024w, assets/rearview/11.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="Layer after layer of blue mountain ridges under a bright, cloudy sky, seen from above a green metal roof and treetops." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>High sun</span> <span data-caption>Hills in rows beyond a green roof.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="18">
+            <figure>
+              <img src="assets/rearview/18-1024.webp" srcset="assets/rearview/18-480.webp 480w, assets/rearview/18-1024.webp 1024w, assets/rearview/18.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="A red vintage roadster with its canvas top up, shot from low on the polished floor of a museum hall." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Midday</span> <span data-caption>A detour indoors: a red roadster, shot from the floor up.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="23">
+            <figure>
+              <img src="assets/rearview/23-1024.webp" srcset="assets/rearview/23-480.webp 480w, assets/rearview/23-1024.webp 1024w, assets/rearview/23.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="900" alt="The sun bursts over the corner of a tall stone fort gateway, with visitors crowding the arched entrance below." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Afternoon</span> <span data-caption>The sun caught on the fort wall, crowds at the gate.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="24">
+            <figure>
+              <img src="assets/rearview/24-1024.webp" srcset="assets/rearview/24-480.webp 480w, assets/rearview/24-1024.webp 1024w, assets/rearview/24.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="A green landscape scattered with granite boulders, the sun a bright patch behind a thick gray cloud cover." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Golden hour</span> <span data-caption>Golden hour, mostly behind the clouds. The boulders didn’t mind.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="29">
+            <figure>
+              <img src="assets/rearview/29-1024.webp" srcset="assets/rearview/29-480.webp 480w, assets/rearview/29-1024.webp 1024w, assets/rearview/29.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="The sun hangs low over a lake ringed by dark hills, laying a bright path of light across the rippled water." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Low sun</span> <span data-caption>The sun laid a bright path across the lake.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="33">
+            <figure>
+              <img src="assets/rearview/33-1024.webp" srcset="assets/rearview/33-480.webp 480w, assets/rearview/33-1024.webp 1024w, assets/rearview/33.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="Coconut palms silhouetted against an orange sunset sky, a striped crash barrier blurred in the foreground." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Last light</span> <span data-caption>Palms against the last of the sun, shot on the move.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="37">
+            <figure>
+              <img src="assets/rearview/37-1024.webp" srcset="assets/rearview/37-480.webp 480w, assets/rearview/37-1024.webp 1024w, assets/rearview/37.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="Trees and a hill in silhouette against a band of orange sky after sunset, power lines crossing above." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>Dusk</span> <span data-caption>The last orange in the sky, trees already black.</span></figcaption>
+            </figure>
+          </li>
+          <li data-exposure="40">
+            <figure>
+              <img src="assets/rearview/40-1024.webp" srcset="assets/rearview/40-480.webp 480w, assets/rearview/40-1024.webp 1024w, assets/rearview/40.webp 1600w" sizes="(min-width: 768px) 420px, 72vw" width="1600" height="1200" alt="Inside a moving car at night, the side window a blur of trees and orange street lights." loading="lazy" decoding="async">
+              <figcaption><span class="label" data-time>After dark</span> <span data-caption>Street lights smeared across the car window. End of the roll.</span></figcaption>
+            </figure>
+          </li>
+        </ol>
       </div>
 
-      <div class="reel-controls">
-        <button type="button" class="round-btn" data-reel-prev aria-label="Scroll the reel back">←</button>
-        <p class="reel-hint">scroll the reel · click a frame to look closer · <a href="https://www.instagram.com/pixelandgear/">the rest of the roll →</a></p>
-        <button type="button" class="round-btn" data-reel-next aria-label="Scroll the reel forward">→</button>
+      <div class="hud" data-roll-hud>
+        <p class="hud-count"><b data-roll-num>01</b><span class="label"><span data-roll-kind>Exposure</span> <span data-roll-of>1 of 12</span></span></p>
+        <div class="hud-cap" data-roll-cap aria-live="polite">
+          <p class="label" data-roll-time>First light</p>
+          <p class="hud-line"><span data-roll-line>Waiting on the sun at the cliff edge. Pick of the roll.</span> <a class="hud-rest" data-roll-rest href="https://www.instagram.com/pixelandgear/" hidden>See the rest of the roll&nbsp;<span aria-hidden="true">→</span></a></p>
+        </div>
+        <ol class="hud-strip" data-roll-strip aria-hidden="true"><li class="is-now"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <div class="hud-look">
+          <button type="button" class="text-btn" data-roll-look aria-label="Look closer at exposure 01, First light">Look closer <span aria-hidden="true">→</span></button>
+          <button type="button" class="text-btn" data-roll-rewind hidden><span aria-hidden="true">↑</span> Rewind the roll</button>
+        </div>
+        <div class="hud-nav">
+          <button type="button" class="round-btn" data-roll-prev aria-label="Previous frame" aria-disabled="true">←</button>
+          <button type="button" class="round-btn" data-roll-next aria-label="Next frame">→</button>
+        </div>
       </div>
     </div>
   </div>
