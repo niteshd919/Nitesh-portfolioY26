@@ -298,10 +298,11 @@
 
 /* 6. Before you ask ---------------------------------------------------------- */
 
-.faq { flex: 0 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-.faq dl { display: flex; flex-direction: column; gap: 22px; margin: 0; }
-.faq-item { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
-.faq-item:last-child { padding-bottom: 0; border-bottom: 0; }
+/* The answers run a paragraph each, so they take a band of their own under
+   the contact: three columns side by side, one under another below 900px. */
+.faq { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding-top: 40px; border-top: 1px solid var(--rule); }
+.faq dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 48px; margin: 0; }
+.faq-item { min-width: 0; }
 .faq dt {
   margin: 0 0 6px;
   font-weight: 600;
@@ -310,7 +311,11 @@
   font-size: 26px;
   line-height: 1.15;
 }
-.faq dd { margin: 0; font-size: 16px; color: var(--graphite); }
+.faq dd { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.6; color: var(--graphite); }
+@media (max-width: 900px) {
+  .faq dl { grid-template-columns: minmax(0, 1fr); }
+  .faq-item + .faq-item { padding-top: 26px; border-top: 1px solid var(--rule); }
+}
 
 
 /* 7. Small screens ------------------------------------------------------------ */
