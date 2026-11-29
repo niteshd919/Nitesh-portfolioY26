@@ -9,8 +9,7 @@
      #1F5FBF, #2F6B4F and #1A1917. It is about 3.2:1 on paper, so it marks,
      underlines and highlights but never sets small text.
    · Paper grain: the "grain" class on <body>. Remove it for flat paper.
-   · Handwriting: --font-hand and the .hand class. Caveat stands in for
-     Nitesh's own hand; swap its @font-face (and fallback) when that's ready.
+   · Handwriting: --font-hand and the .hand class, set in Caveat.
 
    1. Fonts   2. Tokens   3. Base   4. Header   5. Prints and notes
    6. Photo viewer   7. Contact   8. Footer   9. Motion and reduced motion
@@ -477,6 +476,7 @@ html:not(.js) .clock, html:not(.js) .footer-clock { visibility: hidden; }
   font-size: 30px;
   line-height: 1.1;
   color: #E6E3DA;
+  text-wrap: balance; /* no word left alone on a second line */
 }
 .viewer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .pill-btn {
