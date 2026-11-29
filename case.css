@@ -154,7 +154,6 @@
   padding: 0;
   border: 0;
   background: #22211F;
-  cursor: zoom-in;
 }
 .cover-btn img { width: 100%; height: auto; }
 
@@ -349,7 +348,6 @@
   padding: 0;
   border: 0;
   background: #E2DED6;
-  cursor: zoom-in;
 }
 /* Each view at its own shape; the tall whiteboard is capped so it fits.
    The column is sticky beside a longer one, so a taller view moves nothing. */
@@ -371,7 +369,6 @@ html:not(.js) .sheet { display: none; }
   box-shadow: 0 12px 22px -16px rgba(26, 25, 23, .55);
   color: var(--graphite);
   text-align: left;
-  cursor: pointer;
   transform: rotate(var(--tilt, 0deg));
   transition: transform .3s var(--ease-out);
 }
@@ -427,7 +424,6 @@ html:not(.js) .sheet { display: none; }
   width: 100%;
   padding: 12px 12px 10px;
   border: 0;
-  cursor: zoom-in;
 }
 .screen-print img { width: 100%; height: auto; background: #22211F; }
 .screen figcaption { display: flex; flex-direction: column; gap: 6px; }

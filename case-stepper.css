@@ -345,7 +345,6 @@
     background: none;
     color: var(--ink);
     text-align: left;
-    cursor: pointer;
   }
   .bf-head-step { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; flex: 1; min-width: 0; }
   .bf-head-count {
@@ -418,7 +417,6 @@
     font-size: 13px;
     letter-spacing: .08em;
     text-transform: uppercase;
-    cursor: pointer;
   }
   html.is-sheet-open { overflow: hidden; }
   /* Under the fixed header, an anchor lands clear of it. */
@@ -1196,7 +1194,6 @@
   font-size: 13px;
   letter-spacing: .08em;
   text-transform: uppercase;
-  cursor: pointer;
 }
 .reset-btn:hover { background: var(--ink); color: var(--paper); }
 .closing { margin-top: 104px; }

@@ -385,7 +385,6 @@ html.js .away .pin { position: sticky; top: 0; height: 100vh; }
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: zoom-in;
 }
 .away .hit[hidden] { display: none; }
 .away .roll-hint {
@@ -472,7 +471,6 @@ html.js .away .pin { position: sticky; top: 0; height: 100vh; }
   font-weight: 600;
   white-space: nowrap;
   color: var(--ink);
-  cursor: pointer;
 }
 .text-btn[hidden] { display: none; }
 .text-btn:hover { text-decoration-thickness: 3px; }
@@ -486,10 +484,9 @@ html.js .away .pin { position: sticky; top: 0; height: 100vh; }
   color: var(--ink);
   font-size: 20px;
   line-height: 1;
-  cursor: pointer;
 }
 .round-btn:hover { background: var(--ink); color: var(--paper); }
-.round-btn[aria-disabled="true"] { opacity: .3; cursor: default; }
+.round-btn[aria-disabled="true"] { opacity: .3; }
 .round-btn[aria-disabled="true"]:hover { background: transparent; color: var(--ink); }
 
 /* Without script: the frames as a plain strip of prints, nothing else. */

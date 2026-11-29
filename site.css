@@ -13,6 +13,7 @@
 
    1. Fonts   2. Tokens   3. Base   4. Header   5. Prints and notes
    6. Photo viewer   7. Contact   8. Footer   9. Motion and reduced motion
+   10. The pen (the cursor)
    ========================================================================== */
 
 
@@ -445,7 +446,6 @@ html:not(.js) .clock, html:not(.js) .footer-clock { visibility: hidden; }
   color: #EEECE6;
   font-size: 26px;
   line-height: 1;
-  cursor: pointer;
 }
 .viewer-meta {
   margin: 0;
@@ -490,7 +490,6 @@ html:not(.js) .clock, html:not(.js) .footer-clock { visibility: hidden; }
   font-weight: 600;
   letter-spacing: .06em;
   text-transform: uppercase;
-  cursor: pointer;
 }
 .pill-btn:hover, .viewer-close:hover { border-color: #EEECE6; }
 
@@ -594,4 +593,45 @@ html:not(.js) .clock, html:not(.js) .footer-clock { visibility: hidden; }
   .fade { animation: none; opacity: 1; }
   .tilt { transition: none; }
   .viewer[open] .viewer-mat { animation: none; }
+}
+
+
+/* 10. The pen ---------------------------------------------------------------
+   The cursor is a fountain pen: a gold nib on a black section, its tip the
+   hotspot. Over anything you can click, a bead of ink gathers at the tip;
+   over a photo that opens in the viewer, a small magnifier joins it. Native
+   cursors (images, not a script following the mouse), so they never lag.
+   Only with a mouse or trackpad, and not in high-contrast modes, where the
+   system's own cursors are better. Source drawings: assets/cursor/*.svg (the
+   PNGs are rendered from them at 32 and 64px; hotspot 3 3). Each rule is
+   written three times: plain url() for older browsers, then image-set() for
+   sharp 2x screens; a browser keeps the last one it understands. */
+
+/* Without the pen (phones, high contrast), clickable things still say so.
+   These come first: the pen rules below have the same weight and win. */
+a[href], button, summary, label[for], [role="button"] { cursor: pointer; }
+[data-view], [data-roll-hit] { cursor: zoom-in; }
+:disabled, [aria-disabled="true"] { cursor: default; }
+
+@media (any-pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
+  html {
+    cursor: url("assets/cursor/nib.png") 3 3, auto;
+    cursor: -webkit-image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 3 3, auto;
+    cursor: image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 3 3, auto;
+  }
+  a[href], button, summary, label[for], [role="button"] {
+    cursor: url("assets/cursor/nib-ink.png") 3 3, pointer;
+    cursor: -webkit-image-set(url("assets/cursor/nib-ink.png") 1x, url("assets/cursor/nib-ink@2x.png") 2x) 3 3, pointer;
+    cursor: image-set(url("assets/cursor/nib-ink.png") 1x, url("assets/cursor/nib-ink@2x.png") 2x) 3 3, pointer;
+  }
+  [data-view], [data-roll-hit] {
+    cursor: url("assets/cursor/nib-look.png") 3 3, zoom-in;
+    cursor: -webkit-image-set(url("assets/cursor/nib-look.png") 1x, url("assets/cursor/nib-look@2x.png") 2x) 3 3, zoom-in;
+    cursor: image-set(url("assets/cursor/nib-look.png") 1x, url("assets/cursor/nib-look@2x.png") 2x) 3 3, zoom-in;
+  }
+  :disabled, [aria-disabled="true"] {
+    cursor: url("assets/cursor/nib.png") 3 3, default;
+    cursor: -webkit-image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 3 3, default;
+    cursor: image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 3 3, default;
+  }
 }

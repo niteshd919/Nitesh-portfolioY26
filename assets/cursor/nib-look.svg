@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+<!-- Nitesh Dixit, the pen cursor (nib-look). Source for assets/cursor/nib-look.png and nib-look@2x.png; hotspot 3 3. -->
+  <defs>
+    <linearGradient id="nib-lookg" gradientUnits="userSpaceOnUse" x1="0" y1="-4" x2="0" y2="4">
+      <stop offset="0" stop-color="#FCEBB0"/><stop offset=".35" stop-color="#E9C062"/>
+      <stop offset=".7" stop-color="#C38D2E"/><stop offset="1" stop-color="#875E17"/>
+    </linearGradient>
+    <linearGradient id="nib-lookr" gradientUnits="userSpaceOnUse" x1="0" y1="-4.8" x2="0" y2="4.8">
+      <stop offset="0" stop-color="#F7DE92"/><stop offset=".5" stop-color="#D3A243"/><stop offset="1" stop-color="#7E5714"/>
+    </linearGradient>
+    <filter id="nib-looks" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx=".5" dy=".9" stdDeviation=".55" flood-color="#1A1917" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <g transform="translate(3 3) rotate(45)">
+    <!-- outline in paper, so the pen shows on black film and the dark viewer -->
+    <g filter="url(#nib-looks)" fill="#FBF9F4" stroke="#FBF9F4" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M0 0 C3.6 -1 8.2 -2.9 12.8 -3.7 Q15.4 -4.1 18.2 -4.15 L25.4 -4.4 L25.4 -4.7 L32.6 -4.7 Q34.6 -4.7 34.6 -2.6 L34.6 2.6 Q34.6 4.7 32.6 4.7 L25.4 4.7 L25.4 4.4 L18.2 4.15 Q15.4 4.1 12.8 3.7 C8.2 2.9 3.6 1 0 0 Z"/>
+    </g>
+    <!-- barrel, black, rounded at the end -->
+    <path d="M27.4 -4.6 L32.5 -4.6 Q34.5 -4.6 34.5 -2.6 L34.5 2.6 Q34.5 4.6 32.5 4.6 L27.4 4.6 Z" fill="#1A1917"/>
+    <path d="M28 -2.9 L33.2 -2.9" stroke="#6E6A63" stroke-width=".7" stroke-linecap="round" opacity=".8"/>
+    <!-- gold ring -->
+    <rect x="25.2" y="-4.7" width="2.4" height="9.4" rx=".5" fill="url(#nib-lookr)"/>
+    <path d="M26.4 -4.5 L26.4 4.5" stroke="#6B4A10" stroke-width=".35" opacity=".7"/>
+    <!-- section, black, a little narrower towards the nib -->
+    <path d="M17.8 -4.1 L25.4 -4.4 L25.4 4.4 L17.8 4.1 Z" fill="#1A1917"/>
+    <path d="M18.4 -2.65 L24.8 -2.85" stroke="#6E6A63" stroke-width=".6" stroke-linecap="round" opacity=".7"/>
+    <!-- the nib: gold, shoulders curving to the point -->
+    <path d="M0 0 C3.6 -1 8.2 -2.9 12.8 -3.7 Q15.4 -4.05 18.4 -4.05 L18.4 4.05 Q15.4 4.05 12.8 3.7 C8.2 2.9 3.6 1 0 0 Z" fill="url(#nib-lookg)" stroke="#6E4D10" stroke-width=".45" stroke-linejoin="round"/>
+    <path d="M2.4 -.95 C6.2 -1.95 10.4 -3 15.6 -3.45" fill="none" stroke="#FFF6D8" stroke-width=".55" stroke-linecap="round" opacity=".9"/>
+    <!-- slit, breather hole, a little engraving -->
+    <path d="M.6 0 L10 0" stroke="#3D2B08" stroke-width=".55" stroke-linecap="round"/>
+    <circle cx="11" cy="0" r="1" fill="#2A1D06"/>
+    <path d="M13 -2.3 Q14.4 -1.1 16.4 -1.9 M13 2.3 Q14.4 1.1 16.4 1.9 M14.6 -.6 L16.8 -.6 M14.6 .6 L16.8 .6" fill="none" stroke="#7A5413" stroke-width=".4" stroke-linecap="round" opacity=".85"/>
+    <circle cx=".55" cy="0" r=".55" fill="#5E420E"/>
+  </g>
+  <g stroke-linecap="round">
+    <path d="M5.4 27.6 L2.6 30.4" stroke="#FBF9F4" stroke-width="3.4"/>
+    <circle cx="8.6" cy="24.4" r="4.6" fill="#FBF9F4" stroke="#FBF9F4" stroke-width="1.8"/>
+    <path d="M5.4 27.6 L2.6 30.4" stroke="#1A1917" stroke-width="1.8"/>
+    <circle cx="8.6" cy="24.4" r="4.1" fill="#FBF9F4" stroke="#1A1917" stroke-width="1.4"/>
+    <path d="M8.6 22.4 L8.6 26.4 M6.6 24.4 L10.6 24.4" stroke="#FF3B1D" stroke-width="1.4"/>
+  </g>
+</svg>
