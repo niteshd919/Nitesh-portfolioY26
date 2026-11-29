@@ -6,6 +6,7 @@
    2. Clock          Bengaluru time in the header and footer, every minute
    3. Photo viewer   <dialog>: open, previous / next, ← →, Esc, focus return;
                      window.SiteViewer.open() for pictures listed by script
+   4. Ink            rest the pen (the cursor) and ink leaks from its tip
    ========================================================================== */
 (function () {
   'use strict';
@@ -162,5 +163,168 @@
     });
 
     window.SiteViewer = { open, isOpen: () => viewer.open };
+  }
+
+  /* 4. Ink -------------------------------------------------------------------
+     Rest the pen (the cursor) in one place for 0.3 s and ink starts to leak
+     from its tip: a drop gathers, then soaks out into the paper, fast at first
+     and slower as it spreads. Its edge runs through a fixed field of "paper
+     fibre" noise, so it creeps out ragged and uneven rather than just growing.
+     Move, scroll, click or leave the window and the pen lifts: the stain stays
+     a moment, then dries away. Only where the pen cursor shows (a mouse or
+     stylus, no high-contrast mode), with motion welcome, and not while the
+     photo viewer is open. Styles: the end of site.css. */
+  const penShows = matchMedia('(any-pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference)');
+  const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
+
+  if (penShows.media !== 'not all') {
+    const root = document.documentElement;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const REST = 300;   // ms the pen must stay before the ink starts
+    const SLOP = 4;     // px the hand may drift and still be resting
+    const GONE = 2400;  // ms from lifting to gone: a 0.7 s pause, a 1.6 s fade (site.css)
+    const BOX = 56;     // half the stain's box: the widest layer and its ragged edge
+    // Black at the centre, white from about 26px out: where it's dark, the
+    // noise that bends the stain's edge is blended to neutral, so it doesn't
+    // move the whole stain off the tip. (Displacement mixes towards 0.5 there.)
+    const CALM = 'data:image/svg+xml,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${BOX * 2}" height="${BOX * 2}"><defs><radialGradient id="c">`
+      + '<stop offset=".14" stop-color="#000"/><stop offset=".46" stop-color="#fff"/></radialGradient></defs>'
+      + `<rect width="${BOX * 2}" height="${BOX * 2}" fill="url(#c)"/></svg>`);
+    // How far (px) each layer soaks out, how fast (ms), and when it starts.
+    // Each follows r = R · sqrt(1 − e^(−t/τ)): ink wicking into paper slows
+    // as it spreads, and stops when the paper around it can take no more.
+    const LAYERS = [
+      { cls: 'ink-halo', R: 40, tau: 2600, delay: 220 },
+      { cls: 'ink-pool', R: 29, tau: 1700, delay: 60 },
+      { cls: 'ink-drop', R: 5, tau: 240, delay: 0 },
+    ];
+
+    let layer = null;
+    let paper = null;
+    let wet = null;    // the stain still spreading under the pen
+    let at = null;     // where the pen rests, in the window
+    let timer = 0;
+    let follow = 0;
+    let seq = 0;
+    const stains = new Set();
+
+    const active = () => penShows.matches && motionOK.matches;
+
+    const placePaper = () => {
+      follow = 0;
+      if (paper) paper.style.transform = `translate(${-scrollX}px, ${-scrollY}px)`;
+    };
+
+    const ensureLayer = () => {
+      if (layer) return;
+      layer = document.createElement('div');
+      layer.className = 'ink-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      paper = document.createElement('div');
+      paper.className = 'ink-paper';
+      layer.append(paper);
+      document.body.append(layer);
+      placePaper();
+    };
+
+    const grow = () => {
+      if (!wet) return;
+      const t = performance.now() - wet.t0;
+      let spreading = false;
+      LAYERS.forEach((l, i) => {
+        const k = Math.sqrt(1 - Math.exp(-Math.max(0, t - l.delay) / l.tau));
+        if (k < 0.997) spreading = true;
+        // Redraw only once a ring has moved a quarter pixel: as the spread
+        // slows, most frames then cost nothing.
+        const r = l.R * k;
+        if (Math.abs(r - wet.drawn[i]) < 0.25 && k < 0.997) return;
+        wet.drawn[i] = r;
+        wet.rings[i].setAttribute('r', r.toFixed(2));
+      });
+      wet.raf = spreading ? requestAnimationFrame(grow) : 0;
+    };
+
+    const leak = () => {
+      timer = 0;
+      if (!at || wet || !active() || document.hidden || root.classList.contains('is-viewing')) return;
+      ensureLayer();
+      const id = `ink-${++seq}`;
+      const seed = Math.floor(Math.random() * 997);
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'ink-stain');
+      svg.setAttribute('width', BOX * 2);
+      svg.setAttribute('height', BOX * 2);
+      svg.setAttribute('viewBox', `${-BOX} ${-BOX} ${BOX * 2} ${BOX * 2}`);
+      svg.style.left = `${at.x + scrollX - BOX}px`;
+      svg.style.top = `${at.y + scrollY - BOX}px`;
+      // Broad noise bends the outline as it advances; fine noise frays it
+      // along the fibres; a touch of blur softens the very edge. The broad
+      // noise is calmed to nothing at the centre (CALM), so the drop always
+      // forms at the tip and only the spreading edge wanders.
+      svg.innerHTML = `<defs><filter id="${id}" filterUnits="userSpaceOnUse" x="${-BOX}" y="${-BOX}" width="${BOX * 2}" height="${BOX * 2}" color-interpolation-filters="sRGB">`
+        + `<feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="${seed}" result="noise"/>`
+        + '<feColorMatrix in="noise" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1" result="wild"/>'
+        + `<feImage href="${CALM}" x="${-BOX}" y="${-BOX}" width="${BOX * 2}" height="${BOX * 2}" preserveAspectRatio="none" result="calm"/>`
+        + '<feComposite in="wild" in2="calm" operator="arithmetic" k1="1" k2="0" k3="-0.5" k4="0.5" result="flow"/>'
+        + '<feDisplacementMap in="SourceGraphic" in2="flow" scale="20" xChannelSelector="R" yChannelSelector="G" result="spread"/>'
+        + `<feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="${seed + 7}" result="grain"/>`
+        + '<feColorMatrix in="grain" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1" result="fibre"/>'
+        + '<feDisplacementMap in="spread" in2="fibre" scale="4.2" xChannelSelector="R" yChannelSelector="G" result="frayed"/>'
+        + '<feGaussianBlur in="frayed" stdDeviation=".35"/>'
+        + `</filter></defs><g filter="url(#${id})">${LAYERS.map((l) => `<circle class="${l.cls}" r="0"/>`).join('')}</g>`;
+      paper.append(svg);
+      stains.add(svg);
+      wet = { svg, rings: Array.from(svg.querySelectorAll('circle')), drawn: LAYERS.map(() => -1), t0: performance.now(), raf: 0 };
+      grow();
+    };
+
+    // The pen lifts: the stain stops spreading, stays a moment, then dries.
+    const lift = () => {
+      clearTimeout(timer);
+      timer = 0;
+      if (!wet) return;
+      const { svg, raf } = wet;
+      wet = null;
+      if (raf) cancelAnimationFrame(raf);
+      svg.classList.add('is-drying');
+      setTimeout(() => {
+        svg.remove();
+        stains.delete(svg);
+        if (!stains.size && layer && !wet) {
+          layer.remove();
+          layer = null;
+          paper = null;
+        }
+      }, GONE);
+    };
+
+    const resting = (x, y) => {
+      at = { x, y };
+      clearTimeout(timer);
+      timer = active() ? setTimeout(leak, REST) : 0;
+    };
+
+    const blocked = (el) => Boolean(el && el.closest && el.closest('.day-handle, input, textarea, select, [contenteditable], dialog'));
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (at && Math.hypot(e.clientX - at.x, e.clientY - at.y) <= SLOP) return; // still resting
+      lift();
+      if (e.buttons || blocked(e.target)) { at = null; return; }
+      resting(e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener('pointerdown', () => { lift(); at = null; }, { passive: true });
+    // Scrolling moves the paper under a still pen: lift, and rest again where
+    // it now stands.
+    addEventListener('scroll', () => {
+      if (paper && !follow) follow = requestAnimationFrame(placePaper);
+      if (!at) return;
+      lift();
+      resting(at.x, at.y);
+    }, { passive: true });
+    root.addEventListener('mouseleave', () => { lift(); at = null; });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) lift(); });
+    [penShows, motionOK].forEach((mq) => mq.addEventListener('change', () => { lift(); at = null; }));
   }
 })();

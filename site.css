@@ -598,14 +598,16 @@ html:not(.js) .clock, html:not(.js) .footer-clock { visibility: hidden; }
 
 /* 10. The pen ---------------------------------------------------------------
    The cursor is an ink sketch of a vintage fountain-pen nib: black line work
-   and hatching on white, the tip down-left (the hotspot), the pen rising
-   up-right like a hand writing and fading out like the edge of a drawing.
+   and hatching on white, held the way a right-hander holds a pen: the tip
+   top-left (the hotspot), the barrel running down-right towards the right
+   shoulder and fading out like the edge of a drawing. Rest it and ink leaks
+   from the tip (site.js, part 4; the ink's styles are at the end).
    Over anything you can click, a bead of red ink gathers at the tip; over a
    photo that opens in the viewer, a small magnifier joins it. Native cursors
    (images, not a script following the mouse), so they never lag. Only with a
    mouse or trackpad, and not in high-contrast modes, where the system's own
    cursors are better. Source drawings: assets/cursor/*.svg (the PNGs are
-   rendered from them at 48 and 96px; hotspot 6 40, the tip). Each rule is
+   rendered from them at 48 and 96px; hotspot 5 5, the tip). Each rule is
    written three times: plain url() for older browsers, then image-set() for
    sharp 2x screens; a browser keeps the last one it understands. */
 
@@ -617,23 +619,48 @@ a[href], button, summary, label[for], [role="button"] { cursor: pointer; }
 
 @media (any-pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
   html {
-    cursor: url("assets/cursor/nib.png") 6 40, auto;
-    cursor: -webkit-image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 6 40, auto;
-    cursor: image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 6 40, auto;
+    cursor: url("assets/cursor/nib.png") 5 5, auto;
+    cursor: -webkit-image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 5 5, auto;
+    cursor: image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 5 5, auto;
   }
   a[href], button, summary, label[for], [role="button"] {
-    cursor: url("assets/cursor/nib-ink.png") 6 40, pointer;
-    cursor: -webkit-image-set(url("assets/cursor/nib-ink.png") 1x, url("assets/cursor/nib-ink@2x.png") 2x) 6 40, pointer;
-    cursor: image-set(url("assets/cursor/nib-ink.png") 1x, url("assets/cursor/nib-ink@2x.png") 2x) 6 40, pointer;
+    cursor: url("assets/cursor/nib-ink.png") 5 5, pointer;
+    cursor: -webkit-image-set(url("assets/cursor/nib-ink.png") 1x, url("assets/cursor/nib-ink@2x.png") 2x) 5 5, pointer;
+    cursor: image-set(url("assets/cursor/nib-ink.png") 1x, url("assets/cursor/nib-ink@2x.png") 2x) 5 5, pointer;
   }
   [data-view], [data-roll-hit] {
-    cursor: url("assets/cursor/nib-look.png") 6 40, zoom-in;
-    cursor: -webkit-image-set(url("assets/cursor/nib-look.png") 1x, url("assets/cursor/nib-look@2x.png") 2x) 6 40, zoom-in;
-    cursor: image-set(url("assets/cursor/nib-look.png") 1x, url("assets/cursor/nib-look@2x.png") 2x) 6 40, zoom-in;
+    cursor: url("assets/cursor/nib-look.png") 5 5, zoom-in;
+    cursor: -webkit-image-set(url("assets/cursor/nib-look.png") 1x, url("assets/cursor/nib-look@2x.png") 2x) 5 5, zoom-in;
+    cursor: image-set(url("assets/cursor/nib-look.png") 1x, url("assets/cursor/nib-look@2x.png") 2x) 5 5, zoom-in;
   }
   :disabled, [aria-disabled="true"] {
-    cursor: url("assets/cursor/nib.png") 6 40, default;
-    cursor: -webkit-image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 6 40, default;
-    cursor: image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 6 40, default;
+    cursor: url("assets/cursor/nib.png") 5 5, default;
+    cursor: -webkit-image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 5 5, default;
+    cursor: image-set(url("assets/cursor/nib.png") 1x, url("assets/cursor/nib@2x.png") 2x) 5 5, default;
   }
 }
+
+/* The ink that leaks from a resting pen (site.js, part 4). One fixed layer
+   holds the stains and follows the scroll, so they stay on the paper and
+   never change the page's size. Multiply lets them soak into the paper: text
+   under a stain stays readable. The ink is the accent colour, the pen's own
+   red, as in the bead at its tip. */
+.ink-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.ink-paper { position: absolute; left: 0; top: 0; }
+.ink-stain {
+  position: absolute;
+  overflow: visible;
+  color: var(--accent);
+  transition: opacity 1.6s linear .7s; /* lifted: it stays a moment, then dries */
+}
+.ink-stain.is-drying { opacity: 0; }
+.ink-halo { fill: currentColor; fill-opacity: .3; }     /* the fringe wicking into the fibres */
+.ink-pool { fill: currentColor; fill-opacity: .84; stroke: #8E1C0B; stroke-opacity: .55; stroke-width: 2.4; } /* darker at its edge, as ink dries */
+.ink-drop { fill: #B7240E; }    /* the wet drop at the tip */

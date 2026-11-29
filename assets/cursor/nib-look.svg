@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
 <!-- Nitesh Dixit, the pen cursor (nib-look): an ink sketch of a vintage nib. Source for
-     assets/cursor/nib-look.png (48px) and nib-look@2x.png (96px); hotspot 6 40, the tip. -->
+     assets/cursor/nib-look.png (48px) and nib-look@2x.png (96px); hotspot 5 5, the tip. -->
   <defs>
     <clipPath id="nib-lookc"><path d="M0 0 C5 -2.2 12 -5.6 18.5 -8.6 L20 -8.9 C23 -7.6 26.5 -6.3 29.6 -5.8 L29.6 5.8 C26.5 6.3 23 7.6 20 8.9 L18.5 8.6 C12 5.6 5 2.2 0 0 Z"/></clipPath>
-    <linearGradient id="nib-lookf" gradientUnits="userSpaceOnUse" x1="39" y1="0" x2="47.5" y2="0">
+    <linearGradient id="nib-lookf" gradientUnits="userSpaceOnUse" x1="37.5" y1="0" x2="46" y2="0">
       <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
     </linearGradient>
     <mask id="nib-lookm" maskUnits="userSpaceOnUse" x="-6" y="-14" width="66" height="28"><rect x="-6" y="-14" width="66" height="28" fill="url(#nib-lookf)"/></mask>
@@ -11,7 +11,7 @@
       <feDropShadow dx=".7" dy="1.1" stdDeviation=".7" flood-color="#141312" flood-opacity=".3"/>
     </filter>
   </defs>
-  <g transform="translate(6 40) rotate(-45)" mask="url(#nib-lookm)">
+  <g transform="translate(5 5) rotate(50)" mask="url(#nib-lookm)">
     <!-- a paper outline, so the sketch reads on black film and the dark viewer -->
     <g filter="url(#nib-looks)" fill="#FBF9F4" stroke="#FBF9F4" stroke-width="2.6" stroke-linejoin="round">
       <path d="M0 0 C5 -2.2 12 -5.6 18.5 -8.6 L20 -8.9 C23 -7.6 26.5 -6.3 29.6 -5.8 L29.6 5.8 C26.5 6.3 23 7.6 20 8.9 L18.5 8.6 C12 5.6 5 2.2 0 0 Z"/><path d="M29.2 -6 L37 -6.7 C38.6 -7 39.6 -8.4 40.6 -9.3 L54 -9.3 L54 9.3 L40.6 9.3 C39.6 8.4 38.6 7 37 6.7 L29.2 6 Z"/>
@@ -45,10 +45,10 @@
     <circle cx=".5" cy="0" r="1.15" fill="#141312"/>
   </g>
   <g stroke-linecap="round">
-    <path d="M6.9 15.1 L2.6 19.4" stroke="#FBF9F4" stroke-width="4.2"/>
-    <circle cx="11" cy="11" r="5.9" fill="#FBF9F4" stroke="#FBF9F4" stroke-width="2.2"/>
-    <path d="M6.9 15.1 L2.6 19.4" stroke="#141312" stroke-width="2.4"/>
-    <circle cx="11" cy="11" r="5.3" fill="#FFFFFF" stroke="#141312" stroke-width="1.6"/>
-    <path d="M11 8.3 L11 13.7 M8.3 11 L13.7 11" stroke="#FF3B1D" stroke-width="1.7"/>
+    <path d="M40.2 16.2 L44.5 20.5" stroke="#FBF9F4" stroke-width="4.2"/>
+    <circle cx="36" cy="12" r="5.9" fill="#FBF9F4" stroke="#FBF9F4" stroke-width="2.2"/>
+    <path d="M40.2 16.2 L44.5 20.5" stroke="#141312" stroke-width="2.4"/>
+    <circle cx="36" cy="12" r="5.3" fill="#FFFFFF" stroke="#141312" stroke-width="1.6"/>
+    <path d="M36 9.3 L36 14.7 M33.3 12 L38.7 12" stroke="#FF3B1D" stroke-width="1.7"/>
   </g>
 </svg>

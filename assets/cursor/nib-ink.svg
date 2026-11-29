@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
 <!-- Nitesh Dixit, the pen cursor (nib-ink): an ink sketch of a vintage nib. Source for
-     assets/cursor/nib-ink.png (48px) and nib-ink@2x.png (96px); hotspot 6 40, the tip. -->
+     assets/cursor/nib-ink.png (48px) and nib-ink@2x.png (96px); hotspot 5 5, the tip. -->
   <defs>
     <clipPath id="nib-inkc"><path d="M0 0 C5 -2.2 12 -5.6 18.5 -8.6 L20 -8.9 C23 -7.6 26.5 -6.3 29.6 -5.8 L29.6 5.8 C26.5 6.3 23 7.6 20 8.9 L18.5 8.6 C12 5.6 5 2.2 0 0 Z"/></clipPath>
-    <linearGradient id="nib-inkf" gradientUnits="userSpaceOnUse" x1="39" y1="0" x2="47.5" y2="0">
+    <linearGradient id="nib-inkf" gradientUnits="userSpaceOnUse" x1="37.5" y1="0" x2="46" y2="0">
       <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
     </linearGradient>
     <mask id="nib-inkm" maskUnits="userSpaceOnUse" x="-6" y="-14" width="66" height="28"><rect x="-6" y="-14" width="66" height="28" fill="url(#nib-inkf)"/></mask>
@@ -11,7 +11,7 @@
       <feDropShadow dx=".7" dy="1.1" stdDeviation=".7" flood-color="#141312" flood-opacity=".3"/>
     </filter>
   </defs>
-  <g transform="translate(6 40) rotate(-45)" mask="url(#nib-inkm)">
+  <g transform="translate(5 5) rotate(50)" mask="url(#nib-inkm)">
     <!-- a paper outline, so the sketch reads on black film and the dark viewer -->
     <g filter="url(#nib-inks)" fill="#FBF9F4" stroke="#FBF9F4" stroke-width="2.6" stroke-linejoin="round">
       <path d="M0 0 C5 -2.2 12 -5.6 18.5 -8.6 L20 -8.9 C23 -7.6 26.5 -6.3 29.6 -5.8 L29.6 5.8 C26.5 6.3 23 7.6 20 8.9 L18.5 8.6 C12 5.6 5 2.2 0 0 Z"/><path d="M29.2 -6 L37 -6.7 C38.6 -7 39.6 -8.4 40.6 -9.3 L54 -9.3 L54 9.3 L40.6 9.3 C39.6 8.4 38.6 7 37 6.7 L29.2 6 Z"/>
@@ -44,6 +44,6 @@
     <path d="M18.6 0 L29.4 0" stroke="#141312" stroke-width=".45"/>
     <circle cx=".5" cy="0" r="1.15" fill="#141312"/>
   </g>
-  <path d="M6 40.3 C7.1 41.7 8.4 42.9 8.4 44.4 A2.4 2.4 0 1 1 3.6 44.4 C3.6 42.9 4.9 41.7 6 40.3 Z" fill="#FF3B1D" stroke="#FBF9F4" stroke-width="1" stroke-linejoin="round"/>
-  <circle cx="5" cy="43.9" r=".6" fill="#FFD2C8"/>
+  <path d="M5 5.3 C6.1 6.7 7.4 7.9 7.4 9.4 A2.4 2.4 0 1 1 2.6 9.4 C2.6 7.9 3.9 6.7 5 5.3 Z" fill="#FF3B1D" stroke="#FBF9F4" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="4" cy="8.9" r=".6" fill="#FFD2C8"/>
 </svg>
