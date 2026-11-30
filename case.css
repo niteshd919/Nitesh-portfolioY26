@@ -1932,3 +1932,194 @@ html:not(.js) .strip-meter { display: none; }
   }
   .measure.is-north { padding: 28px 22px 28px 54px; --margin: 36px; }
 }
+
+
+/* 15. Cockpit pieces --------------------------------------------------------------------
+   The HMI concept: a cockpit of four surfaces with very different shapes
+   (a 3:1 head-up display, a wide cluster, a 16:9 center screen, a voice
+   prompt), so its frames print as dark plates of one size with each
+   surface centered in its own. Its tables are wider than Codeflow's map. */
+
+/* The cover's ring is an oval round the head-up display's turn. The SVG
+   stays below its drawn size (viewBox 100 wide), which keeps Chrome
+   drawing the whole stroke. */
+.ring--hud { width: 9%; aspect-ratio: 100 / 44; }
+
+/* Index cards in threes and fours. */
+.causes--three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.causes--four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
+
+/* 06 · Priority × surface: five columns, an example under each priority,
+   and the dashes (a surface that stays silent) faded. */
+.map-table--priority tbody th { width: 18%; }
+.map-table--priority td { width: 20.5%; font-size: 14.5px; }
+.prio-eg { display: block; margin-top: 4px; font-weight: 400; font-size: 13px; line-height: 1.4; color: var(--graphite); }
+.map-table td.is-silent { color: var(--graphite); }
+.map-table--cost tbody th { width: 22%; }
+.map-table--cost td { width: 26%; font-size: 14.5px; }
+
+/* 07 · One message, four fidelities: dark plates of one size, a pen arrow
+   between each. */
+.fidelity {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fidelity > li { position: relative; min-width: 0; container-type: inline-size; }
+.fidelity .shot-print img,
+.daynight .shot-print img { object-fit: contain; object-position: center; background: #131416; }
+.fidelity > li + li::before {
+  content: '';
+  position: absolute;
+  top: calc(31.25cqi - 8px); /* the middle of a 16:10 plate */
+  left: -54px;
+  width: 44px;
+  height: 20px;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 28'%3E%3Cpath d='M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 28'%3E%3Cpath d='M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.shot-print--voice img { padding: 0 9%; }
+
+/* 08 · Six rules, written into a ruled notebook page. */
+.rulebook {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 48px;
+  margin: 0;
+  padding: 44px 44px 46px 84px;
+  list-style: none;
+  counter-reset: rule;
+  --margin: 56px;
+}
+.rule { counter-increment: rule; }
+.rule::before {
+  content: counter(rule, decimal-leading-zero);
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--accent);
+}
+.rule h3 {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-stretch: 78%;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.rule p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+
+/* 10 · The system in four figures, and Day beside Night. */
+.figures--four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 36px; }
+.figures--four .figure-num { font-size: clamp(76px, 7.4vw, 112px); }
+.daynight {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  max-width: 980px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.daynight .shot-print img { aspect-ratio: 16 / 9; }
+
+/* 12 · How we will know, with four tests. */
+.measures--four { grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: 28px; }
+
+/* 13 · Today's cockpit beside what stays and what it adds. */
+.prod {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px 56px;
+  margin-top: 56px;
+}
+.plan--stack { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 0; padding: 36px 34px 38px 72px; --margin: 48px; }
+.plan--stack .label { margin-bottom: 4px; }
+.plan--stack h3 { margin-bottom: 12px; font-size: 24px; }
+.plan--stack ul { gap: 8px; }
+.plan--stack li { font-size: 14.5px; }
+.plan--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; }
+.plan li b { font-weight: 600; color: var(--ink); }
+.bar-list b small { margin-left: .08em; font-size: .5em; letter-spacing: 0; }
+
+@media (max-width: 1240px) {
+  .measures--four { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .rulebook { gap: 34px 36px; padding: 40px 34px 42px 76px; --margin: 50px; }
+}
+@media (max-width: 1100px) {
+  .causes--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fidelity { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; max-width: 760px; }
+  .fidelity > li:nth-child(3)::before { display: none; } /* it starts a row */
+  .figures--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rulebook { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prod { grid-template-columns: minmax(0, 1fr); max-width: 720px; }
+}
+@media (max-width: 1000px) {
+  .measures--four { grid-template-columns: minmax(0, 1fr); max-width: 600px; }
+  .plan--two { grid-template-columns: minmax(0, 1fr); }
+  .plan--stack { padding: 32px 26px 34px 62px; --margin: 40px; }
+}
+/* Below 900 the wide tables become rows of cells, each under its heading. */
+@media (max-width: 900px) {
+  .causes--three { grid-template-columns: minmax(0, 1fr); max-width: 600px; gap: 22px; }
+  .figures--four { grid-template-columns: minmax(0, 1fr); }
+  .map-table--priority, .map-table--priority tbody,
+  .map-table--cost, .map-table--cost tbody { display: block; }
+  .map-table--priority thead,
+  .map-table--cost thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .map-table--priority tr,
+  .map-table--cost tr {
+    display: grid;
+    grid-template-columns: repeat(var(--cells, 2), minmax(0, 1fr));
+    gap: 14px 28px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .map-table--cost { --cells: 3; }
+  .map-table--priority tbody tr:last-child,
+  .map-table--cost tbody tr:last-child { border-bottom: 0; }
+  .map-table--priority tbody th, .map-table--priority td,
+  .map-table--cost tbody th, .map-table--cost td { width: auto; margin: 0; padding: 0; border: 0; }
+  .map-table--priority tbody th, .map-table--cost tbody th { grid-column: 1 / -1; }
+  .map-table--priority td::before,
+  .map-table--cost td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+}
+@media (max-width: 700px) {
+  .causes--four { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .map-table--priority, .map-table--cost { --cells: 1; }
+  .map-table--priority tr, .map-table--cost tr { gap: 12px; padding: 20px 0; }
+  /* The four surfaces swipe, as the storyboards do. */
+  .fidelity {
+    display: flex;
+    gap: 20px;
+    max-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 12px var(--gutter) 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+  }
+  .fidelity > li { flex: none; width: 260px; scroll-snap-align: start; }
+  .fidelity > li + li::before { display: none; }
+  .daynight { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+  .rulebook { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 22px 34px 56px; --margin: 36px; }
+  .plan--stack { padding: 28px 22px 30px 54px; --margin: 34px; }
+}

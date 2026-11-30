@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit Experience — In-car HMI concept — Nitesh Dixit</title>
+<meta name="description" content="Right information. Right surface. Right time. A self-initiated concept for Škoda: four cockpit surfaces designed as one system, with a clickable prototype you can drive.">
+<link rel="canonical" href="https://niteshdixit.in/case-hmi.html">
+<meta name="theme-color" content="#F4F1EA">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nitesh Dixit">
+<meta property="og:url" content="https://niteshdixit.in/case-hmi.html">
+<meta property="og:title" content="Cockpit Experience — In-car HMI concept — Nitesh Dixit">
+<meta property="og:description" content="Right information. Right surface. Right time. A self-initiated concept for Škoda: four cockpit surfaces designed as one system, with a clickable prototype you can drive.">
+<meta property="og:image" content="https://niteshdixit.in/assets/hmi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cockpit Experience: the driver’s view of an electric Škoda mid-turn, with the same 300 m turn on the head-up display, the cluster and the center screen.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/home/favicon-32.png" sizes="32x32">
+<link rel="icon" href="assets/home/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/home/apple-touch-icon.png">
+
+<!-- The cover is the largest thing on the first screen: fetch it before the
+     fonts. The text has metric-matched fallbacks, so it can wait a moment. -->
+<link rel="preload" as="image" href="assets/hmi/cover-960.webp" imagesrcset="assets/hmi/cover-640.webp 640w, assets/hmi/cover-960.webp 960w, assets/hmi/cover-1600.webp 1600w" imagesizes="(min-width: 1100px) 700px, (min-width: 960px) 62vw, 88vw" fetchpriority="high">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="case.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="site.js" defer></script>
+<script src="case.js" defer></script>
+</head>
+
+<!-- The paper case study for the cockpit concept (HMI). Copy comes from its
+     entry in case-study-data.js, rewritten against the case-study checklist;
+     case-study.html?p=hmi sends readers here (the entry's `href`). Every
+     number, decision and note is the Figma file's own. A self-initiated
+     concept: solo, about a month; the playbook it cites is Nitesh's own. As
+     on the other paper pages, frames stay small and nothing opens full size. -->
+<body class="grain">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="site">
+<div class="container">
+
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Nitesh Dixit, home">Nitesh<span class="logo-dot">.</span></a>
+  <nav aria-label="Main">
+    <ul class="nav-list">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#notebook">Notebook</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="#contact">Say hi</a></li>
+    </ul>
+  </nav>
+  <p class="label clock">In Bengaluru it's <time data-clock></time></p>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============================================================ Hero -->
+<section id="top" class="case-hero" aria-labelledby="case-title">
+  <div class="case-kicker">
+    <a class="back-link" href="index.html#work"><span aria-hidden="true">←</span> All work</a>
+    <p class="label">No. 04 · 2024 · Self-initiated cockpit concept</p>
+  </div>
+
+  <div class="case-head">
+    <h1 id="case-title" class="case-title" style="--ul: 3.5em">Cockpit <em>Experience</em><svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path class="accent-stroke" d="M3 13 C46 5 120 3 197 10" fill="none" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h1>
+    <div class="case-intro">
+      <p class="label">In-car HMI · A Škoda concept</p>
+      <p class="case-tagline">Right information. Right surface. Right time.</p>
+    </div>
+  </div>
+
+  <div class="cover-row">
+    <figure class="cover print tilt-static" style="--tilt: -0.9deg">
+      <span class="tape" style="top: -12px; left: 48px; width: 104px; transform: rotate(-5deg)"></span>
+      <span class="tape" style="top: -10px; right: 56px; width: 88px; transform: rotate(4deg)"></span>
+      <div class="cover-frame">
+        <img src="assets/hmi/cover-960.webp" srcset="assets/hmi/cover-640.webp 640w, assets/hmi/cover-960.webp 960w, assets/hmi/cover-1600.webp 1600w" sizes="(min-width: 1100px) 700px, (min-width: 960px) 62vw, 88vw" width="1600" height="1000" alt="The driver’s view mid-drive: the head-up display shows 48 km/h and a right turn in 300 m, the cluster adds the street name, the center screen shows the map with the arrival time, and Laura says “Turn right in 300 metres”." fetchpriority="high">
+        <!-- A red pen ring round the head-up display's turn: the glance the whole system protects. -->
+        <span class="ring ring--hud" style="left: 29.3%; top: 34.6%; --d: .6s" data-note="Arrow + distance. Nothing to read." aria-hidden="true"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path class="draw ring-path" pathLength="1" d="M52 3 C80 3 97 10 97 22 C97 34 78 41 50 41 C22 41 3 34 3 22 C3 10 20 3 56 4"/></svg></span>
+      </div>
+      <figcaption class="print-caption">Fig. 01 — One turn, three screens and a voice</figcaption>
+    </figure>
+
+    <aside class="spec-card card card--margin" aria-label="About the project" style="--tilt: 0.8deg">
+      <span class="tape" style="top: -12px; left: 50%; width: 96px; margin-left: -48px; transform: rotate(-3deg)"></span>
+      <dl class="spec">
+        <div><dt>Status</dt><dd>Self-initiated concept (v1)</dd></div>
+        <div><dt>Role</dt><dd>Product &amp; HMI designer</dd></div>
+        <div><dt>Timeline</dt><dd>About a month · 2024</dd></div>
+        <div><dt>Platform</dt><dd>In-car · Škoda electric line-up (Elroq / Enyaq class)</dd></div>
+        <div><dt>Scope</dt><dd>Priority model · State model · Design system · Six scenarios · Clickable prototype</dd></div>
+        <div><dt>Team</dt><dd>Solo</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ 01 The short version -->
+<section id="overview" class="case-section" aria-labelledby="overview-title">
+  <div class="case-section-head">
+    <p class="label">01 · The short version</p>
+    <h2 id="overview-title" class="case-section-title">Four surfaces, one <em>cockpit.</em></h2>
+  </div>
+  <div class="overview-body">
+    <p class="case-lead">A self-initiated concept, not a Škoda project. The Virtual Cockpit, an AR head-up display, the 13" infotainment screen and the Laura voice assistant, designed as <span class="pen">one system<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path class="accent-stroke" d="M3 12 C50 6 120 5 197 11" fill="none" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>: every piece of information gets one owner surface, a priority and a lifecycle. A clickable prototype lets you drive it.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 02 The problem -->
+<section id="problem" class="case-section" aria-labelledby="problem-title">
+  <div class="case-section-head">
+    <p class="label">02 · The problem</p>
+    <h2 id="problem-title" class="case-section-title">Every surface competes for the same pair of <em>eyes.</em></h2>
+    <p class="case-section-intro">Across the VW Group, infotainment draws the most criticism: touch-only climate, slow menus, the same information on three screens. Every repeat costs the driver another glance.</p>
+  </div>
+  <p class="label tray-label">Why it happens today</p>
+  <ol class="causes causes--three">
+    <li class="cause card tilt-static" style="--tilt: -0.6deg"><h3>Everything, everywhere</h3><p>The cluster, the head-up display, the center screen and the voice assistant each try to show everything.</p></li>
+    <li class="cause card tilt-static" style="--tilt: 0.5deg"><h3>More glances, more load</h3><p>Duplication raises glance count and cognitive load.</p></li>
+    <li class="cause card tilt-static" style="--tilt: -0.4deg"><h3>Alerts lose to media</h3><p>Critical alerts compete with the song that’s playing.</p></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 03 Problem statement -->
+<section id="bar" class="case-section" aria-labelledby="bar-title">
+  <div class="case-section-head">
+    <p class="label">03 · Problem statement</p>
+    <h2 id="bar-title" class="case-section-title">Every glance under two <em>seconds.</em></h2>
+  </div>
+  <div class="problem-body problem-body--bar">
+    <figure class="statement card card--ruled card--margin tilt-static" style="--tilt: -0.5deg">
+      <p class="statement-text">How might the four surfaces in a Škoda cockpit act as one system, so the driver gets the right information on the right surface at the right time, without a single glance off the road lasting more than 2 seconds?</p>
+    </figure>
+    <ul class="bar-list">
+      <li><b>≤2<small> s</small></b><span>A single glance off the road (NHTSA)</span></li>
+      <li><b>≤12<small> s</small></b><span>Total eyes-off-road time for a task (NHTSA)</span></li>
+      <li><b>&lt;0.5<small> s</small></b><span>To recognize a critical (P0) alert</span></li>
+      <li><b>≤2<small> taps</small></b><span>Or one spoken request, for each of the top five tasks</span></li>
+      <li><b>0</b><span>Hidden “why can’t I?” states</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 04 Research -->
+<section id="research" class="case-section" aria-labelledby="research-title">
+  <div class="case-section-head">
+    <p class="label">04 · Research</p>
+    <h2 id="research-title" class="case-section-title">Calmer than the competition, not <em>busier.</em></h2>
+    <p class="case-section-intro">Desk research, not interviews: my own playbook on vehicle and HMI states, the rules a cockpit has to pass, Škoda’s brand and four rival cockpits.</p>
+  </div>
+  <p class="label tray-label">What I studied</p>
+  <ol class="causes causes--four">
+    <li class="cause card tilt-static" style="--tilt: -0.5deg"><h3>My HMI states playbook</h3><p>Chapters 13–18 of my own playbook: priorities, transitions, critical alerts, night driving and driver workload.</p></li>
+    <li class="cause card tilt-static" style="--tilt: 0.6deg"><h3>The rules</h3><p>ISO 15008, ISO 2575, UNECE R121 and Euro NCAP 2026 HMI, plus NHTSA’s glance limits.</p></li>
+    <li class="cause card tilt-static" style="--tilt: -0.3deg"><h3>The brand and the platform</h3><p>Škoda’s identity (Emerald and Electric Green) and the VW Group MIB system it has to run on.</p></li>
+    <li class="cause card tilt-static" style="--tilt: 0.4deg"><h3>Four rivals</h3><p>A teardown of the cockpits in Tesla, BYD, Hyundai and VW ID. cars.</p></li>
+  </ol>
+
+  <p class="label tray-label tray-label--next">Who I designed for</p>
+  <ol class="personas">
+    <li class="persona card card--margin tilt-static" style="--tilt: -0.6deg">
+      <h3 class="persona-name">Petr, 41</h3>
+      <p class="label">Family commuter · Elroq · 35 km a day</p>
+      <blockquote class="persona-quote"><p>“Get everyone there calmly; never wonder if I’ll make it on charge.”</p></blockquote>
+      <p class="label persona-gives">What the design gives him</p>
+      <ul class="persona-list"><li>An energy card that answers “will I make it?” in plain language</li><li>Charging that leads with time to target, not kW</li><li>A hand-off to the MyŠkoda app when he walks away</li></ul>
+    </li>
+    <li class="persona card card--margin tilt-static" style="--tilt: 0.5deg">
+      <h3 class="persona-name">Jana, 34</h3>
+      <p class="label">Fleet driver · Superb / Enyaq · 40,000 km a year</p>
+      <blockquote class="persona-quote"><p>“Handle calls and nav without losing focus in traffic.”</p></blockquote>
+      <p class="label persona-gives">What the design gives her</p>
+      <ul class="persona-list"><li>Laura as the way to browse while moving</li><li>Calls held, not hidden, when traffic gets heavy</li><li>Answer by voice or the steering-wheel key</li></ul>
+    </li>
+    <li class="persona card card--margin tilt-static" style="--tilt: -0.3deg">
+      <h3 class="persona-name">The passenger</h3>
+      <p class="label">Co-pilot or teen</p>
+      <blockquote class="persona-quote"><p>“Help with nav &amp; music without distracting the driver.”</p></blockquote>
+      <p class="label persona-gives">What the design gives them</p>
+      <ul class="persona-list"><li>Full control on the infotainment screen</li><li>The MyŠkoda app in v1</li><li>A passenger display, kept for v2</li></ul>
+    </li>
+  </ol>
+  <p class="figures-note">Composites from the desk research, not interview data. Their lines are jobs to be done, to be tested with real drivers.</p>
+</section>
+
+<!-- ============================================================ 05 Roads not taken -->
+<section id="not-taken" class="case-section" aria-labelledby="roads-title">
+  <div class="case-section-head">
+    <p class="label">05 · Roads not taken</p>
+    <h2 id="roads-title" class="case-section-title">Three obvious moves I didn’t <em>make.</em></h2>
+    <p class="case-section-intro">One went against my own playbook, one against the brand, one against the full scope. Each is in the file’s decision log, with its reason.</p>
+  </div>
+  <ol class="roads">
+    <li class="road card tilt-static" style="--tilt: -0.5deg">
+      <h3 class="road-source"><b>01</b> My playbook</h3>
+      <div class="road-part"><p class="label">Considered</p><p class="road-was">An “OK” button on the critical alert, as the playbook shows.</p></div>
+      <div class="road-part"><p class="label">Instead</p><p class="road-now">No button. The alert clears itself when the danger ends, then shows “Resolved” for 3 seconds.</p></div>
+      <div class="road-part"><p class="label">Why it lost</p><p class="road-why">A tap target invites a hand off the wheel at the worst moment, and acknowledging it adds nothing to safety.</p></div>
+    </li>
+    <li class="road card tilt-static" style="--tilt: 0.4deg">
+      <h3 class="road-source"><b>02</b> The brand</h3>
+      <div class="road-part"><p class="label">Considered</p><p class="road-was">The route drawn in Škoda’s brand green.</p></div>
+      <div class="road-part"><p class="label">Instead</p><p class="road-now">A blue route. The brand is carried by Emerald surfaces, Electric accents and Laura.</p></div>
+      <div class="road-part"><p class="label">Why it lost</p><p class="road-why">Green is reserved for “active, ready, indicator” (as ISO 2575 uses it). A green route would read as a telltale.</p></div>
+    </li>
+    <li class="road card tilt-static" style="--tilt: -0.3deg">
+      <h3 class="road-source"><b>03</b> The scope</h3>
+      <div class="road-part"><p class="label">Considered</p><p class="road-was">A passenger display for the co-pilot.</p></div>
+      <div class="road-part"><p class="label">Instead</p><p class="road-now">Out of v1. The infotainment screen and the MyŠkoda app cover the co-pilot’s jobs; the priority table already has a v2 column.</p></div>
+      <div class="road-part"><p class="label">Why it lost</p><p class="road-why">It isn’t on Elroq or Enyaq trims, and Škoda is a cost-sensitive brand.</p></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================ 06 The turning point -->
+<section id="turn" class="case-section" aria-labelledby="turn-title">
+  <div class="case-section-head">
+    <p class="label">06 · The turning point</p>
+    <h2 id="turn-title" class="case-section-title">Give every piece of information one <em>owner.</em></h2>
+    <p class="case-section-intro">One orchestrated system: every piece of information has an owner surface, a priority and a lifecycle. This table is the contract an engineer would build.</p>
+  </div>
+  <p class="label tray-label">Who owns what: priority × surface. A dash means that surface deliberately stays silent.</p>
+  <div class="map card">
+    <table class="map-table map-table--priority">
+      <thead><tr><th scope="col">Priority</th><th scope="col">Head-up display · glance</th><th scope="col">Virtual Cockpit · driving focus</th><th scope="col">Infotainment · full detail</th><th scope="col">Laura · voice</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">P0 Critical<span class="prio-eg">Collision, AEB, brake fault</span></th><td data-label="Head-up display">Icon + 2 words, full width</td><td data-label="Virtual Cockpit">Alert replaces lane view + red frame</td><td data-label="Infotainment">Scrim + takeover, no buttons</td><td data-label="Laura">Chime + imperative</td></tr>
+        <tr><th scope="row">P1 Warning<span class="prio-eg">Speed, limit, tire-pressure loss</span></th><td data-label="Head-up display">Speed, limit</td><td data-label="Virtual Cockpit">Speed as the largest glyph</td><td data-label="Infotainment">Detail + next steps</td><td data-label="Laura">Spoken once</td></tr>
+        <tr><th scope="row">P2 Driving essential<span class="prio-eg">Next turn, lane, cruise</span></th><td data-label="Head-up display">Arrow + distance</td><td data-label="Virtual Cockpit">+ street name</td><td data-label="Infotainment">Map + ETA + options</td><td data-label="Laura">“Turn right in 300 m”</td></tr>
+        <tr><th scope="row">P3 Important<span class="prio-eg">Media, call, climate, energy</span></th><td data-label="Head-up display" class="is-silent">—</td><td data-label="Virtual Cockpit">Passive one-liner</td><td data-label="Infotainment">Compact controls (64 px)</td><td data-label="Laura">Browse / answer</td></tr>
+        <tr><th scope="row">P4 Contextual<span class="prio-eg">Charging tips, traffic, places</span></th><td data-label="Head-up display" class="is-silent">—</td><td data-label="Virtual Cockpit" class="is-silent">—</td><td data-label="Infotainment">One suggestion card, at most</td><td data-label="Laura">On request</td></tr>
+        <tr><th scope="row">P5 Secondary<span class="prio-eg">App notifications, personalization</span></th><td data-label="Head-up display" class="is-silent">—</td><td data-label="Virtual Cockpit" class="is-silent">—</td><td data-label="Infotainment">Parked only</td><td data-label="Laura" class="is-silent">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ 07 One message, four fidelities -->
+<section id="handoff" class="case-section" aria-labelledby="handoff-title">
+  <div class="case-section-head">
+    <p class="label">07 · One message, four fidelities</p>
+    <h2 id="handoff-title" class="case-section-title">One turn, four surfaces, never the same detail <em>twice.</em></h2>
+    <p class="case-section-intro">Three hundred meters before a right turn, the detail grows from the windshield to the center screen, and Laura says it once.</p>
+  </div>
+  <p class="label tray-label">Scenario 02 · Driving · Turn right in 300 m</p>
+  <ol class="fidelity">
+    <li><figure class="shot">
+      <div class="shot-print shot-print--free" style="--tilt: -0.6deg"><img src="assets/hmi/s02-hud.webp" width="960" height="320" alt="Head-up display: 48 km/h on the left, a right-turn arrow with 300 m in the center and the adaptive cruise telltale on the right, on black." loading="lazy" decoding="async"></div>
+      <figcaption><span class="shot-name">HUD — Head-up display</span><span class="shot-desc">Arrow + distance only. Eyes stay on the road; anything you must read goes elsewhere.</span></figcaption>
+    </figure></li>
+    <li><figure class="shot">
+      <div class="shot-print shot-print--free" style="--tilt: 0.5deg"><img src="assets/hmi/s02-ic.webp" width="1280" height="480" alt="Virtual Cockpit: 48 km/h beside a 50 limit sign, a lane view with the car ahead, a turn card “300 m, turn right, Main Street”, and 68% charge with 312 km of range." loading="lazy" decoding="async"></div>
+      <figcaption><span class="shot-name">IC — Virtual Cockpit</span><span class="shot-desc">Speed is the largest glyph (P1). The turn adds the street name (P2). The lane view shows the car ahead.</span></figcaption>
+    </figure></li>
+    <li><figure class="shot">
+      <div class="shot-print shot-print--free" style="--tilt: -0.4deg"><img src="assets/hmi/s02-ivi.webp" width="1280" height="720" alt="Infotainment while driving: a map with a blue route, a turn card “300 m, turn right, Main Street”, arrival at 14:51, a one-row media player and the climate bar." loading="lazy" decoding="async"></div>
+      <figcaption><span class="shot-name">IVI — 13" infotainment</span><span class="shot-desc">Map + ETA: the full-detail layer. Apps and Settings stay in the rail, dimmed.</span></figcaption>
+    </figure></li>
+    <li><figure class="shot">
+      <div class="shot-print shot-print--free shot-print--voice" style="--tilt: 0.6deg"><img src="assets/hmi/s02-laura-plate.webp" width="325" height="72" alt="Laura’s voice prompt: “Turn right in 300 metres”." loading="lazy" decoding="async"></div>
+      <figcaption><span class="shot-name">Voice — Laura</span><span class="shot-desc">The same instruction, spoken: “Turn right in 300 m”. While moving, voice is how you browse.</span></figcaption>
+    </figure></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 08 Six rules -->
+<section id="rules" class="case-section" aria-labelledby="rules-title">
+  <div class="case-section-head">
+    <p class="label">08 · Six rules</p>
+    <h2 id="rules-title" class="case-section-title">Six rules decide what shows, and <em>where.</em></h2>
+    <p class="case-section-intro">Most of them move something to a quieter surface or off the screen. The rest keep what matters from ever fading.</p>
+  </div>
+  <ol class="rulebook card card--ruled card--margin">
+    <li class="rule"><h3>Glance, don’t read</h3><p>If it needs reading, it belongs on the infotainment screen or in voice, not the head-up display.</p></li>
+    <li class="rule"><h3>One message, many fidelities</h3><p>The same event; detail grows from the HUD to the cluster to the center screen. Never the same detail twice.</p></li>
+    <li class="rule"><h3>Stillness while moving</h3><p>Nothing re-flows while driving. Layout changes only when the car changes state.</p></li>
+    <li class="rule"><h3>Locked isn’t hidden</h3><p>Unavailable features stay in place and explain why, with an alternative.</p></li>
+    <li class="rule"><h3>Safety colors never dim</h3><p>Critical, warning and caution colors are immune to Night mode and theming.</p></li>
+    <li class="rule"><h3>Simply Clever: fewer, better</h3><p>Every element must earn its pixels: a persistent climate bar over hidden menus.</p></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 09 The prototype -->
+<section id="drive" class="case-section" aria-labelledby="drive-title">
+  <div class="case-section-head">
+    <p class="label">09 · The prototype</p>
+    <h2 id="drive-title" class="case-section-title">Sit in the driver’s <em>seat.</em></h2>
+    <p class="case-section-intro">One drive in the clickable prototype, from parked to charging. Its demo bar fakes the car’s signals; everything above it is the cockpit.</p>
+  </div>
+  <!-- Pins and slides sideways as the page scrolls on wide screens with
+       motion; a row to swipe everywhere else (case.js). -->
+  <div class="strip strip--wide" data-strip>
+    <div class="strip-stage">
+      <p class="label tray-label">One drive, eight moments</p>
+      <div class="strip-view">
+        <ol class="strip-track">
+          <li class="strip-item"><figure class="shot">
+            <div class="shot-print" style="--tilt: -0.6deg"><img src="assets/hmi/drive-01-parked-480.webp" srcset="assets/hmi/drive-01-parked-480.webp 480w, assets/hmi/drive-01-parked.webp 960w" sizes="(min-width: 701px) 336px, 270px" width="960" height="600" alt="The cockpit parked: the cluster greets Petr with READY, the center screen shows eight shortcut tiles, media and an energy card, and Laura asks “Hi Petr — home, or the office?”" loading="lazy" decoding="async"></div>
+            <figcaption><span class="shot-name">01 — Parked, ready</span><span class="shot-desc">The HUD is off. The cluster shows READY and the one action to drive; Laura asks one question with two answers.</span></figcaption>
+          </figure></li>
+          <li class="strip-item"><figure class="shot">
+            <div class="shot-print" style="--tilt: 0.5deg"><img src="assets/hmi/drive-02-driving-480.webp" srcset="assets/hmi/drive-02-driving-480.webp 480w, assets/hmi/drive-02-driving.webp 960w" sizes="(min-width: 701px) 336px, 270px" width="960" height="600" alt="Driving: the head-up display shows 48 km/h and a 300 m right turn, the cluster and the map repeat the turn at more detail, and Laura says “Turn right in 300 metres”." loading="lazy" decoding="async"></div>
+            <figcaption><span class="shot-name">02 — Drive off</span><span class="shot-desc">Select D: the HUD fades in, the tiles fold into the rail, and the map and guidance appear.</span></figcaption>
+          </figure></li>
+          <li class="strip-item"><figure class="shot">
+            <div class="shot-print" style="--tilt: -0.4deg"><img src="assets/hmi/drive-03-locked-480.webp" srcset="assets/hmi/drive-03-locked-480.webp 480w, assets/hmi/drive-03-locked.webp 960w" sizes="(min-width: 701px) 336px, 270px" width="960" height="600" alt="A toast on the center screen while driving: “Apps are available when parked. Or ask Laura, e.g. find a café on route.”" loading="lazy" decoding="async"></div>
+            <figcaption><span class="shot-name">03 — Locked, not hidden</span><span class="shot-desc">Apps tapped while driving: a toast says they’re available when parked, or to ask Laura.</span></figcaption>
+          </figure></li>
+          <li class="strip-item"><figure class="shot">
+            <div class="shot-print" style="--tilt: 0.7deg"><img src="assets/hmi/drive-04-laura-480.webp" srcset="assets/hmi/drive-04-laura-480.webp 480w, assets/hmi/drive-04-laura.webp 960w" sizes="(min-width: 701px) 336px, 270px" width="960" height="600" alt="Laura listening, with suggestions on the center screen: “Play something calm”, “Charging on route” and “Call Alex”." loading="lazy" decoding="async"></div>
+            <figcaption><span class="shot-name">04 — Ask Laura</span><span class="shot-desc">The voice key on the wheel: speak naturally. Touch is limited while driving.</span></figcaption>
+          </figure></li>
+          <li class="strip-item"><figure class="shot">
+            <div class="shot-print" style="--tilt: -0.5deg"><img src="assets/hmi/drive-05-critical-480.webp" srcset="assets/hmi/drive-05-critical-480.webp 480w, assets/hmi/drive-05-critical.webp 960w" sizes="(min-width: 701px) 336px, 270px" width="960" height="600" alt="A critical alert on every surface: a red bracket around the braking car on the windshield, “Brake now!” on the cluster and center screen, and Laura saying “Brake now! Vehicle ahead has stopped.”" loading="lazy" decoding="async"></div>
+            <figcaption><span class="shot-name">05 — Brake now (P0)</span><span class="shot-desc">Every surface is taken over in 100 ms. No buttons; it clears itself.</span></figcaption>
+          </figure></li>
+          <li class="strip-item"><figure class="shot">
+            <div class="shot-print" style="--tilt: 0.4deg"><img src="assets/hmi/drive-06-resolved-480.webp" srcset="assets/hmi/drive-06-resolved-480.webp 480w, assets/hmi/drive-06-resolved.webp 960w" sizes="(min-width: 701px) 336px, 270px" width="960" height="600" alt="Back to normal driving with a “Hazard cleared” note on the cluster and center screen, and Laura saying “Hazard cleared. Cruise resumed.”" loading="lazy" decoding="async"></div>
+            <figcaption><span class="shot-name">06 — Resolved</span><span class="shot-desc">After 3.2 seconds the alert clears: “Hazard cleared. Cruise resumed.”</span></figcaption>
+          </figure></li>
+          <li class="strip-item"><figure class="shot">
+            <div class="shot-print" style="--tilt: -0.6deg"><img src="assets/hmi/drive-07-call-480.webp" srcset="assets/hmi/drive-07-call-480.webp 480w, assets/hmi/drive-07-call.webp 960w" sizes="(min-width: 701px) 336px, 270px" width="960" height="600" alt="Merging traffic: the head-up display warns of merging traffic, the cluster holds the call from Alex, the center screen offers only a decline button, and Laura asks “Alex is calling. Answer, or later?”" loading="lazy" decoding="async"></div>
+            <figcaption><span class="shot-name">07 — A call in heavy traffic</span><span class="shot-desc">The call is held, not hidden. Answer by voice; Decline is the only touch target.</span></figcaption>
+          </figure></li>
+          <li class="strip-item"><figure class="shot">
+            <div class="shot-print" style="--tilt: 0.5deg"><img src="assets/hmi/drive-08-charging-480.webp" srcset="assets/hmi/drive-08-charging-480.webp 480w, assets/hmi/drive-08-charging.webp 960w" sizes="(min-width: 701px) 336px, 270px" width="960" height="600" alt="DC charging: 68% on the cluster, a charging card on the center screen with an 80% target, 18 minutes to go and a nearby coffee suggestion, and Laura saying “80 % in 18 minutes — enough to get home.”" loading="lazy" decoding="async"></div>
+            <figcaption><span class="shot-name">08 — Charging</span><span class="shot-desc">Time to target comes first. Laura speaks at plug-in and at the target, nothing in between.</span></figcaption>
+          </figure></li>
+        </ol>
+      </div>
+      <div class="strip-meter" aria-hidden="true">
+        <span class="strip-count">01 / 08</span>
+        <i><b></b></i>
+        <span class="strip-hint"><span class="is-scroll">Keep scrolling</span><span class="is-swipe">Swipe</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 Built to hand off -->
+<section id="system" class="case-section" aria-labelledby="system-title">
+  <div class="case-section-head">
+    <p class="label">10 · Built to hand off</p>
+    <h2 id="system-title" class="case-section-title">Night is a switch, not a second set of <em>screens.</em></h2>
+    <p class="case-section-intro">Every screen is built only from tokens and components, so Night mode comes for free, and so does every new screen. Every variable carries its CSS name for a one-to-one handoff.</p>
+  </div>
+  <ul class="figures figures--four">
+    <li class="figure"><span class="figure-num">22</span><span class="figure-text">Primitive colors</span></li>
+    <li class="figure"><span class="figure-num">18</span><span class="figure-text">Semantic tokens, each with Day and Night modes</span></li>
+    <li class="figure"><span class="figure-num">10</span><span class="figure-text">Component sets, all bound to tokens</span></li>
+    <li class="figure"><span class="figure-num">8</span><span class="figure-text">Cockpit type styles, from Speed (112) to Caption (14)</span></li>
+  </ul>
+
+  <p class="label tray-label tray-label--next">The same frame, Day and Night: only the semantic tokens switch</p>
+  <ol class="daynight">
+    <li><figure class="shot">
+      <div class="shot-print shot-print--free" style="--tilt: -0.5deg"><img src="assets/hmi/s02-ivi.webp" width="1280" height="720" alt="The infotainment screen while driving, in Day mode." loading="lazy" decoding="async"></div>
+      <figcaption><span class="shot-name">Day</span><span class="shot-desc">The driving view in the Day token mode.</span></figcaption>
+    </figure></li>
+    <li><figure class="shot">
+      <div class="shot-print shot-print--free" style="--tilt: 0.5deg"><img src="assets/hmi/s05-ivi-night.webp" width="1280" height="720" alt="The same infotainment screen in Night mode: dimmer text, a deeper green and a true-black climate bar." loading="lazy" decoding="async"></div>
+      <figcaption><span class="shot-name">Night</span><span class="shot-desc">Text drops to about 70% luminance, Electric Green steps down and the base goes true black. Safety colors keep full value.</span></figcaption>
+    </figure></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 11 The cost -->
+<section id="cost" class="case-section" aria-labelledby="cost-title">
+  <div class="case-section-head">
+    <p class="label">11 · The cost</p>
+    <h2 id="cost-title" class="case-section-title">Every rule has a price. I wrote each one <em>down.</em></h2>
+    <p class="case-section-intro">The file logs eight decisions with what each one costs and how I soften it. Four of them:</p>
+  </div>
+  <p class="label tray-label">From the decision log</p>
+  <div class="map card">
+    <table class="map-table map-table--cost">
+      <thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">What it costs</th><th scope="col">How I soften it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A climate bar that never moves (96 px)</th><td data-label="Why">Muscle memory and blind reach. It answers the criticism of touch-only climate, and Euro NCAP 2026’s push for physical controls.</td><td data-label="What it costs">It takes 13% of the infotainment screen’s height.</td><td data-label="How I soften it">The map uses the full width; the bar hides only for a P0 alert.</td></tr>
+        <tr><th scope="row">Answer calls by voice only when traffic is heavy</th><td data-label="Why">It removes a reach-and-look task during merges.</td><td data-label="What it costs">A convenience regression for some drivers.</td><td data-label="How I soften it">Decline stays one tap; answer by voice or the steering-wheel key.</td></tr>
+        <tr><th scope="row">Locked tiles stay visible, dimmed</th><td data-label="Why">Drivers keep their spatial memory, and each tile explains why it’s locked and what to do instead.</td><td data-label="What it costs">Visible but unusable can frustrate.</td><td data-label="How I soften it">A toast and a Laura alternative on every locked tap.</td></tr>
+        <tr><th scope="row">Figtree stands in for Škoda Next</th><td data-label="Why">Škoda’s own typeface and design library weren’t available to me.</td><td data-label="What it costs">The metrics differ slightly.</td><td data-label="How I soften it">The font lives only in text styles: one swap updates everything.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ 12 How we'll know -->
+<section id="how-we-know" class="case-section" aria-labelledby="know-title">
+  <div class="case-section-head">
+    <p class="label">12 · How we’ll know</p>
+    <h2 id="know-title" class="case-section-title">Prove it in a simulator, against today’s <em>Škoda.</em></h2>
+    <p class="case-section-intro">It’s a concept, so nothing has been measured yet. These tests would turn the bar into numbers, starting with drivers who already know a Škoda, to see what the new logic breaks from habit.</p>
+  </div>
+  <ul class="measures measures--four">
+    <li class="measure is-north card card--ruled card--margin tilt-static" style="--tilt: -0.5deg">
+      <span class="tape" style="top: -12px; left: 50%; width: 92px; margin-left: -46px; transform: rotate(-3deg)"></span>
+      <p class="label">The main test</p>
+      <h3>A simulator study with drivers</h3>
+      <p>Today’s Škoda system against the concept: glances over 2 seconds, lane deviation and reaction time to a P0 alert.</p>
+    </li>
+    <li class="measure card tilt-static" style="--tilt: 0.6deg">
+      <p class="label">Occlusion test</p>
+      <h3>12 seconds or less, eyes off the road</h3>
+      <p>ISO 16673 on infotainment tasks: answer a call, change media, set a destination by voice.</p>
+    </li>
+    <li class="measure card tilt-static" style="--tilt: -0.4deg">
+      <p class="label">Legibility</p>
+      <h3>Readable at 750 mm</h3>
+      <p>ISO 15008: at least 16 px cap-height equivalents while driving; 14 px captions only when parked.</p>
+    </li>
+    <li class="measure card tilt-static" style="--tilt: 0.5deg">
+      <p class="label">Color access</p>
+      <h3>Never color alone</h3>
+      <p>Shape, position and voice carry severity too. Check the red and amber pair for deuteranopia.</p>
+    </li>
+  </ul>
+</section>
+
+<!-- ============================================================ 13 Into today's Škoda -->
+<section id="production" class="case-section" aria-labelledby="production-title">
+  <div class="case-section-head">
+    <p class="label">13 · Into today’s Škoda</p>
+    <h2 id="production-title" class="case-section-title">The same rules, inside today’s <em>cockpit.</em></h2>
+    <p class="case-section-intro">A second build puts the concept into today’s Superb and Kodiaq interior. What Škoda drivers already know stays; the priority model comes with it.</p>
+  </div>
+  <div class="prod">
+    <figure class="shot">
+      <div class="shot-print" style="--tilt: -0.7deg"><img src="assets/hmi/production-home-480.webp" srcset="assets/hmi/production-home-480.webp 480w, assets/hmi/production-home.webp 960w" sizes="(min-width: 1100px) 600px, (min-width: 701px) 80vw, 88vw" width="960" height="600" alt="A production-style Škoda cockpit: a dual-dial cluster, a split home screen with media, favorite contacts and a map, and three physical Smart Dials below it." loading="lazy" decoding="async"></div>
+      <figcaption><span class="shot-name">Home, parked</span><span class="shot-desc">Dual dials, the familiar status and app bar, and physical Smart Dials for temperature, volume and fan.</span></figcaption>
+    </figure>
+    <div class="plan plan--stack card card--ruled card--margin">
+      <div class="plan-col">
+        <p class="label">Kept from production</p>
+        <h3>What stays</h3>
+        <ul>
+          <li>Dual dials: familiar to Škoda drivers</li>
+          <li>The status and app bar: the same layout as today’s MIB4 system</li>
+          <li>Split home: media, favorites and map at once when parked</li>
+          <li>Smart Dials: physical, blind-operable temperature, volume and fan</li>
+          <li>Ambience color: the interface follows the ambient light</li>
+        </ul>
+      </div>
+      <div class="plan-col">
+        <p class="label">Upgraded with the concept</p>
+        <h3>What it adds</h3>
+        <ul>
+          <li>The priority model: P0 pre-empts every surface; media compacts while driving</li>
+          <li>Dial overlays that never cover guidance</li>
+          <li>A blue route, with a one-token switch if Škoda prefers green</li>
+          <li>Safety colors immune to Night and Ambience modes</li>
+          <li>An AR hazard bracket registered to the braking car</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 14 What's still open -->
+<section id="whats-next" class="case-section" aria-labelledby="next-steps-title">
+  <div class="case-section-head">
+    <p class="label">14 · Still open</p>
+    <h2 id="next-steps-title" class="case-section-title">What only a real car can <em>answer.</em></h2>
+    <p class="case-section-intro">The prototype fakes the audio, the haptics, the AR registration and the light sensor. These questions need a test rig, and then a road.</p>
+  </div>
+  <div class="plan plan--two card card--ruled card--margin">
+    <div class="plan-col">
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Each surface keeps the job it was given: the cluster for reading, the HUD for the line of sight, the center screen for everything else.</li>
+        <li>Laura is available for the tasks that would otherwise pull a hand or an eye off the driving.</li>
+        <li>This is a concept. Hardware limits of the cluster, the HUD and the 13" display have not been tested against it.</li>
+      </ul>
+    </div>
+    <div class="plan-col">
+      <h3>Open questions</h3>
+      <ul>
+        <li><b>How much the HUD can carry:</b> its field of view, and how accurately AR graphics register on the road.</li>
+        <li><b>Laura’s latency budget:</b> how long Laura can take to respond.</li>
+        <li><b>Signs by market:</b> speed-limit signs look different from the Czech Republic to India.</li>
+        <li><b>Who owns the table:</b> how the priority table is governed when it changes through over-the-air updates.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 15 Reflection -->
+<section id="reflection" class="case-section reflection" aria-labelledby="reflection-title">
+  <h2 id="reflection-title" class="label">15 · Reflection</h2>
+  <blockquote class="reflection-quote">
+    <p>When workload rises, the cockpit gets <span class="pen">quieter.<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path class="accent-stroke" d="M3 12 C50 6 120 5 197 11" fill="none" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
+  </blockquote>
+</section>
+
+<!-- ============================================================ The Figma file -->
+<section id="figma-file" class="case-section" aria-labelledby="figma-title">
+  <div class="figma-plate">
+    <a class="figma-stack" href="https://www.figma.com/design/vAQjMwK3312ErtmDLKloSU/In-car---Experience-for-skoda?node-id=0-1&amp;t=uS3d6tgBq9BEgt5s-1" target="_blank" rel="noopener" aria-label="Explore the Figma file (opens in a new tab)">
+      <span class="figma-sheet print" style="--tilt: -6deg; --x: -18%; --w: 50%; --y: 4%"><img src="assets/hmi/s02-ic.webp" width="1280" height="480" alt="" loading="lazy" decoding="async"></span>
+      <span class="figma-sheet print" style="--tilt: 5deg; --x: 16%; --w: 62%; --y: 18%"><img src="assets/hmi/drive-05-critical-480.webp" width="480" height="300" alt="" loading="lazy" decoding="async"></span>
+      <span class="figma-sheet print" style="--tilt: -2deg; --x: -4%; --w: 70%; --y: 50%"><img src="assets/hmi/s02-ivi.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
+      <span class="print-caption figma-stack-caption">The Figma file</span>
+    </a>
+    <div class="figma-body">
+      <p class="try-note">Go deeper <span aria-hidden="true">↘&#xFE0E;</span></p>
+      <h2 id="figma-title" class="case-section-title">The thinking lives in the <em>Figma file.</em></h2>
+      <p class="case-text">This page is the short version. The file holds the full working: the priority and state models, all eight logged decisions, six scenarios across four surfaces, and a prototype you can drive.</p>
+      <p><a class="ink-btn" href="https://www.figma.com/design/vAQjMwK3312ErtmDLKloSU/In-car---Experience-for-skoda?node-id=0-1&amp;t=uS3d6tgBq9BEgt5s-1" target="_blank" rel="noopener">Explore Figma file <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+      <ol class="reasons">
+        <li><span class="reason-name">Read the decision log</span><span class="reason-text">Eight decisions, each with its reason, its cost and how it’s softened.</span></li>
+        <li><span class="reason-name">See all six states</span><span class="reason-text">Parked, driving, critical, charging, night and high workload, across all four surfaces.</span></li>
+        <li><span class="reason-name">Drive the prototype</span><span class="reason-text">Press Present on page 05 and take the cockpit through a drive.</span></li>
+        <li><span class="reason-name">Check the handoff</span><span class="reason-text">Tokens with Day and Night modes, and a CSS name on every variable.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Next project -->
+<section class="case-next" aria-labelledby="next-title">
+  <p class="label case-next-label">Next project</p>
+  <div class="next-card">
+    <a class="print tilt" href="case-suspension.html" aria-label="Open the Suspension Diagnostics case study" style="--tilt: -1.4deg">
+      <span class="tape" style="top: -12px; left: 40px; width: 96px; transform: rotate(-6deg)"></span>
+      <span class="tape" style="top: -10px; right: 44px; width: 84px; transform: rotate(5deg)"></span>
+      <svg class="print-art" viewBox="0 0 560 360" aria-hidden="true"><use href="assets/home/fig-suspension.svg#art"/></svg>
+      <span class="print-caption">Fig. 02 — centre display, parked</span>
+    </a>
+    <div class="next-body">
+      <p class="label">No. 01 · 2025 · HMI concept</p>
+      <h2 id="next-title" class="next-title">Suspension Diagnostics</h2>
+      <p class="case-text">A display that tells you what's coming before you feel it: the bump ahead, how the suspension will take it, and when something needs a look.</p>
+      <a class="cta" href="case-suspension.html">See how it came together<span class="sr-only">: Suspension Diagnostics</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Contact -->
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact-main">
+    <h2 id="contact-title" class="say-hi">say hi <span aria-hidden="true">↘&#xFE0E;</span></h2>
+    <a class="email" href="mailto:sayhi@niteshdixit.in">sayhi@niteshdixit.in</a>
+    <p class="contact-lede">Got a half-formed idea? Those are my favourite kind. Write to me.</p>
+    <ul class="socials">
+      <li><a href="https://www.instagram.com/pixelandgear/" rel="me">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/in/niteshdixit/" rel="me">LinkedIn</a></li>
+      <li><a href="https://www.behance.net/niteshdixit2" rel="me">Behance</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="footer-name" aria-hidden="true">Nitesh <em>Dixit</em></p>
+  <div class="label footer-row">
+    <span>Made by hand in India · MMXXVI</span>
+    <svg class="stamp" width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="Studio stamp: Nitesh Dixit, studio, India">
+      <defs><path id="stampRing" d="M11 42 a31 31 0 1 1 62 0 a31 31 0 1 1 -62 0"/></defs>
+      <circle class="accent-stroke" cx="42" cy="42" r="40" fill="none" stroke-width="1.5"/>
+      <circle class="accent-stroke" cx="42" cy="42" r="23" fill="none" stroke-width="1"/>
+      <text class="accent-fill" font-weight="600" font-size="6.6" letter-spacing="1.8"><textPath href="#stampRing">NITESH DIXIT · STUDIO · INDIA ·</textPath></text>
+      <text class="hand accent-fill" x="42" y="50" text-anchor="middle" font-size="26" font-weight="600">N.</text>
+    </svg>
+    <span class="footer-clock">It's <time data-clock></time> here</span>
+    <a href="#top">Back to the first line <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

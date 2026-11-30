@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360">
+<!-- Fig. 05 — one turn, four surfaces (Cockpit Experience print on the homepage).
+     The homepage draws this with <use href="assets/home/fig-hmi.svg#art">, so the text
+     keeps the page's fonts and the red follows the page's accent colour. Opened on its own, it falls back to #FF3B1D. -->
+<symbol id="art" viewBox="0 0 560 360">
+<g fill="none" stroke="#1A1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<!-- The windshield, the road and the car ahead. -->
+<path d="M46 30 C200 22 360 22 514 30 L546 196 L14 196 Z"/>
+<rect x="250" y="30" width="60" height="16" rx="6"/>
+<path d="M28 118 L532 118" stroke="#625E58"/>
+<path d="M262 118 L150 196 M298 118 L410 196" stroke="#625E58"/>
+<path d="M280 124 L280 194" stroke="#625E58" stroke-dasharray="6 9"/>
+<rect x="268" y="104" width="24" height="14" rx="3"/>
+<!-- The head-up display: arrow and distance only, ringed. -->
+<path d="M246 176 L246 162 C246 156 250 152 256 152 L266 152 M260 146 L267 152 L260 158"/>
+<text x="276" y="170" font-family="Bricolage Grotesque, sans-serif" font-weight="600" font-size="17" fill="#1A1917" stroke="none">300 m</text>
+<path d="M288 142 C318 142 340 150 340 163 C340 176 318 184 286 184 C254 184 232 176 232 163 C232 150 256 142 294 143" style="stroke:var(--accent,#FF3B1D)" stroke-width="2"/>
+<text x="38" y="166" font-size="24" stroke="none" style="font-family:var(--font-hand,Caveat,cursive);fill:var(--accent,#FF3B1D)">glance, don't read</text>
+<!-- Laura, in the corner of the glass. -->
+<rect x="364" y="56" width="150" height="28" rx="14"/>
+<circle cx="379" cy="70" r="7" stroke="none" fill="#1A1917"/>
+<text x="393" y="74" font-family="Bricolage Grotesque, sans-serif" font-weight="600" font-size="10" fill="#1A1917" stroke="none">“Turn right in 300 m”</text>
+<!-- The cluster, the wheel and the center screen. -->
+<rect x="84" y="212" width="152" height="72" rx="10"/>
+<text x="140" y="258" font-family="Bricolage Grotesque, sans-serif" font-weight="600" font-size="30" fill="#1A1917" stroke="none">48</text>
+<path d="M104 274 L116 236 M216 274 L204 236" stroke="#625E58"/>
+<path d="M68 360 A100 100 0 0 1 252 360"/>
+<path d="M88 360 A80 80 0 0 1 232 360" stroke="#625E58"/>
+<rect x="312" y="206" width="206" height="116" rx="10"/>
+<path d="M312 240 L518 240 M312 280 L518 280 M380 206 L380 322 M450 206 L450 322" stroke="#625E58" stroke-dasharray="2 6"/>
+<path d="M346 322 L346 262 L478 262 L478 226" stroke-width="3"/>
+<rect x="324" y="216" width="70" height="22" rx="5" style="fill:var(--card,#FBFAF7)"/>
+<path d="M334 233 L334 226 C334 223 336 221 339 221 L345 221 M342 218 L345 221 L342 224"/>
+<text x="351" y="231" font-family="Bricolage Grotesque, sans-serif" font-weight="600" font-size="10" fill="#1A1917" stroke="none">300 m</text>
+</g>
+</symbol>
+<use href="#art"/>
+</svg>

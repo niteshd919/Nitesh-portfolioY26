@@ -276,7 +276,7 @@ window.CASE_STUDIES = {
       },
     },
 
-    next: 'offpeak', // 'hmi' once that case is reconnected
+    next: 'offpeak',
   },
 
   /* ================================================================ */
@@ -1179,7 +1179,7 @@ window.CASE_STUDIES = {
       'figma-file': { label: 'The Figma file' },
     },
 
-    next: 'suspension', // 'homingly' once that case is reconnected
+    next: 'hmi',
   },
 
   /* ================================================================ */
@@ -1245,6 +1245,11 @@ window.CASE_STUDIES = {
      Nitesh's own. */
   hmi: {
     slug: 'hmi',
+    /* Moved to its own paper page (the homepage's design). `href` sends
+       case-study.html?p=hmi and every "next" link there. The page's copy
+       now lives in case-hmi.html; the fields below are no longer rendered,
+       and deleting this line brings the old page back. */
+    href: 'case-hmi.html',
     title: 'HMI',
     subtitle: 'Cockpit experience',
     tagline: 'Right information. Right surface. Right time.',
@@ -1626,7 +1631,7 @@ window.CASE_STUDIES = {
       },
     },
 
-    next: 'offpeak',
+    next: 'suspension', // 'homingly' once that case is reconnected
   },
 
 };
