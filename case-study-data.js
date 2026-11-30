@@ -1234,109 +1234,400 @@ window.CASE_STUDIES = {
   */
 
   /* ================================================================ */
-  /* HMI (Cockpit experience), disconnected for now: the entry is kept
-     as line comments and its exports stay in assets/hmi/. To restore,
-     uncomment it (select the lines, Ctrl+/), point suspension's `next`
-     back at 'hmi' and bring back its bay (see the note in index.html). */
-  // hmi: {
-  //   slug: 'hmi',
-  //   title: 'HMI',
-  //   subtitle: 'Cockpit experience',
-  //   tagline: 'Four surfaces, one cockpit.',
-  //   year: '2024',
-  //   platform: 'In-car · Škoda',
-  //   scope: 'Virtual Cockpit, AR Head-Up Display, 13" infotainment, Laura voice assistant',
-  //   tags: ['HMI', 'Automotive', 'Voice'],
-  //   gradient: 'linear-gradient(135deg,#4ba82e,#1a1a1a)',
-  //   accent: '#4ba82e',
-  //   wideScreens: true,
-  //
-  //   /* 2x export of the Cover page of the Figma file (assets/hmi/). */
-  //   heroImage: {
-  //     image: 'assets/hmi/cover.png',
-  //     alt: 'Cockpit Experience cover: Škoda in-car experience across Virtual Cockpit, AR Head-Up Display, 13" infotainment and Laura voice, with the four parts of the Figma file.',
-  //     ratio: '16 / 9',
-  //   },
-  //
-  //   overview: `A unified in-car HMI concept for Škoda. It treats four surfaces as one
-  //     system rather than four separate products: the Virtual Cockpit behind the
-  //     wheel, an AR Head-Up Display on the windshield, the 13" infotainment screen
-  //     and Laura, Škoda’s voice assistant.`,
-  //
-  //   problem: {
-  //     copy: `Inside a car, every surface competes for the same pair of eyes. The
-  //       cluster, the windshield, the center screen and the voice assistant are
-  //       usually designed as separate products, each with its own logic. The driver
-  //       is left to reconcile them, at speed, while the road is the thing that needs
-  //       their attention.`,
-  //   },
-  //
-  //   approach: [
-  //     { title: 'One system, four surfaces', desc: 'The cluster, the HUD, the central screen and Laura share one logic, so what the driver learns on one surface holds on the rest.' },
-  //     { title: 'Each surface has a job', desc: 'What sits in front of the driver, what sits in the line of sight and what sits to the side are decided by the moment of driving, not by what each screen can show.' },
-  //     { title: 'Voice as a surface', desc: 'Laura is designed as part of the cockpit rather than a feature added on top, so a request can start on one surface and finish on another.' },
-  //   ],
-  //
-  //   flow: [
-  //     { title: 'Virtual Cockpit', desc: 'The instrument cluster behind the wheel: the surface a driver reads most often, and the one that sets the visual language for the rest.',
-  //       image: 'assets/hmi/ic-parked.png', ratio: '8 / 3',
-  //       alt: 'Virtual Cockpit, parked and ready: a Good afternoon greeting, READY in large type with the prompt to press brake and select D, and the battery, range and gear selector on the right.' },
-  //     { title: 'AR Head-Up Display', desc: 'Information placed on the windshield, in the line of sight, so the driver does not have to look away from the road to get it.',
-  //       image: 'assets/hmi/hud-driving.png', ratio: '3 / 1',
-  //       alt: 'AR Head-Up Display while driving: speed at 48 km/h on the left, a right-turn arrow with 300 m in the center and the adaptive cruise control telltale on the right.' },
-  //     { title: '13" infotainment screen', desc: 'The central IVI: navigation, media and vehicle functions, designed as the place for everything that does not need to be glanced at while driving.',
-  //       image: 'assets/hmi/ivi-parked.png', ratio: '16 / 9',
-  //       alt: '13-inch infotainment screen, parked: a media player, eight shortcut tiles for navigation, phone, climate, seats, charging, vehicle, apps and settings, an energy card and a persistent climate bar.' },
-  //     { title: 'Laura', desc: 'Škoda’s voice assistant, so the driver can ask for something without taking a hand off the wheel or an eye off the road.',
-  //       image: 'assets/hmi/laura-parked.png', ratio: '16 / 9', inset: true,
-  //       alt: 'Laura voice prompt: “Hi Petr — home, or the office?”' },
-  //   ],
-  //
-  //   nextSteps: [
-  //     { title: 'Validate', items: [
-  //       'Test the four surfaces together in a driving simulator, not one screen at a time. The concept only works if the handoffs between them do.',
-  //       'Measure glance time away from the road, time on task and how often drivers fall back to touch when voice would have done.',
-  //       'Test with drivers who already use a Škoda, to see what the new logic breaks from habit.',
-  //     ] },
-  //     { title: 'Assumptions', items: [
-  //       'Each surface keeps the job it was given: the cluster for reading, the HUD for the line of sight, the central screen for everything else.',
-  //       'Laura is available for the tasks that would otherwise pull a hand or an eye off the driving.',
-  //       'This is a concept. Hardware limits of the cluster, the HUD and the 13" display have not been tested against it.',
-  //     ] },
-  //     { title: 'Open questions & v2', items: [
-  //       'How much should the HUD carry before it competes with the road? Where that line sits needs real-road testing.',
-  //       'How far should a request travel between surfaces? Starting on Laura and finishing on the central screen is the case to prove first.',
-  //       'What changes for the passenger, who has the same screen but not the same constraints?',
-  //     ] },
-  //   ],
-  //
-  //   figma: {
-  //     eyebrow: 'Go deeper',
-  //     title: 'The thinking lives in the Figma file.',
-  //     intro: `This page is the short version. The file holds the full working: every
-  //       decision, the ideas I parked, and the handoff a developer would build from.`,
-  //     cta: 'Explore Figma file',
-  //     url: 'https://www.figma.com/design/vAQjMwK3312ErtmDLKloSU/In-car---Experience-for-skoda?node-id=0-1&t=uS3d6tgBq9BEgt5s-1',
-  //     reasons: [
-  //       { title: 'See the approach', desc: 'A clearer picture of how it was done, what was built, and why.' },
-  //       { title: 'Follow the decisions', desc: 'Explore how each call was made, and what it was weighed against.' },
-  //       { title: 'Visit the dump yard', desc: 'Everything I explored but parked, kept in one place rather than deleted.' },
-  //       { title: 'Check the handoff', desc: 'How the file is organized and how the dev-handoff is maintained.' },
-  //     ],
-  //   },
-  //
-  //   sections: {
-  //     'whats-next': {
-  //       label: 'What I would do next',
-  //       title: 'What I’d test next, and what’s still open',
-  //     },
-  //     'figma-file': {
-  //       label: 'Explore the file',
-  //     },
-  //   },
-  //
-  //   next: 'offpeak',
-  // },
+  /* HMI (Cockpit experience), rewritten 2026-11-30 as a 13-step story,
+     like Tariff and Codeflow. Still hidden: its homepage bay stays parked
+     in index.html and suspension's `next` skips it, so it is reachable only
+     at case-study.html?p=hmi. Source: Figma file vAQjMwK3312ErtmDLKloSU
+     ("In-car - Experience for skoda"): 01 Process & Product Thinking, 04
+     Cockpit Experience (six scenarios), 05 Prototype, 06 Production-style.
+     Every number, decision and note below is the file's own. A self-
+     initiated concept: solo, about a month; the playbook it cites is
+     Nitesh's own. */
+  hmi: {
+    slug: 'hmi',
+    title: 'HMI',
+    subtitle: 'Cockpit experience',
+    tagline: 'Right information. Right surface. Right time.',
+    year: '2024',
+    status: 'Self-initiated concept (v1)',
+    role: 'Product & HMI designer',
+    timeline: 'About a month',
+    platform: 'In-car · Škoda electric line-up (Elroq / Enyaq class)',
+    scope: 'Priority model · State model · Design system · Six scenarios · Clickable prototype',
+    team: 'Solo',
+    tools: 'Figma',
+    tags: ['HMI', 'Automotive', 'Voice'],
+    gradient: 'linear-gradient(135deg,#4ba82e,#1a1a1a)',
+    accent: '#4ba82e',
+
+    /* No click-to-enlarge on story pages (the user's choice for Tariff and
+       Codeflow). Screens are wide, so trays use wide frames. */
+    zoom: false,
+    wideScreens: true,
+
+    /* 2x export of the Cover page of the Figma file (assets/hmi/). */
+    heroImage: {
+      image: 'assets/hmi/cover.png',
+      alt: 'Cockpit Experience cover: Škoda in-car experience across Virtual Cockpit, AR Head-Up Display, 13" infotainment and Laura voice, with the four parts of the Figma file.',
+      ratio: '16 / 9',
+    },
+
+    /* 1–3. Title, lede, metadata. The lede says it's a concept first. */
+    overview: `A self-initiated concept, not a Škoda project. Four surfaces in an
+      electric Škoda (the Virtual Cockpit, an AR head-up display, the 13"
+      infotainment screen and the Laura voice assistant) designed as one
+      system, with a clickable prototype you can drive. Every piece of
+      information gets one owner surface, a priority and a lifecycle.`,
+
+    /* ---------------- 4–13. The story, one step per section ---------------- */
+    story: [
+      /* 4. The problem: the file's "Brief & problem" (01 · Framing). */
+      {
+        id: 'problem',
+        label: 'The problem',
+        title: 'Four screens, each trying to show everything.',
+        line: 'Across the VW Group, infotainment draws the most criticism: touch-only climate, slow menus, the same information on three screens. Every repeat costs the driver another glance.',
+        visual: {
+          type: 'panels',
+          label: 'Why it happens today',
+          numbered: true,
+          cols: 3,
+          items: [
+            { title: 'Everything, everywhere', desc: 'The cluster, the head-up display, the center screen and the voice assistant each try to show everything.' },
+            { title: 'More glances, more load', desc: 'Duplication raises glance count and cognitive load.' },
+            { title: 'Alerts lose to media', desc: 'Critical alerts compete with the song that’s playing.' },
+          ],
+        },
+      },
+
+      /* 5. The bar: the problem statement, held to the file's "Success" row. */
+      {
+        id: 'bar',
+        label: 'Problem statement',
+        title: 'Every glance under two seconds.',
+        line: 'How might the four surfaces in a Škoda cockpit act as one system, so the driver gets the right information on the right surface at the right time, without a single glance off the road lasting more than 2 seconds?',
+        visual: {
+          type: 'stats',
+          items: [
+            { value: '≤2', suffix: ' s', label: 'A single glance off the road (NHTSA)' },
+            { value: '≤12', suffix: ' s', label: 'Total eyes-off-road time for a task (NHTSA)' },
+            { value: '<0.5', suffix: ' s', label: 'To recognize a critical (P0) alert' },
+            { value: '≤2', suffix: ' taps', label: 'Or one spoken request, for each of the top five tasks' },
+            { value: 0, label: 'Hidden “why can’t I?” states' },
+          ],
+        },
+      },
+
+      /* 6. Research: the file's Discover step (desk research only, said
+         plainly), then its three people (02 · People). */
+      {
+        id: 'research',
+        label: 'Research',
+        title: 'Calmer than the competition, not busier.',
+        line: 'Desk research, not interviews: my own playbook on vehicle and HMI states, the rules a cockpit has to pass, Škoda’s brand and four rival cockpits.',
+        visuals: [
+          {
+            type: 'panels',
+            label: 'What I studied',
+            numbered: true,
+            cols: 4,
+            items: [
+              { title: 'My HMI states playbook', desc: 'Chapters 13–18 of my own playbook: priorities, transitions, critical alerts, night driving and driver workload.' },
+              { title: 'The rules', desc: 'ISO 15008, ISO 2575, UNECE R121 and Euro NCAP 2026 HMI, plus NHTSA’s glance limits.' },
+              { title: 'The brand and the platform', desc: 'Škoda’s identity (Emerald and Electric Green) and the VW Group MIB system it has to run on.' },
+              { title: 'Four rivals', desc: 'A teardown of the cockpits in Tesla, BYD, Hyundai and VW ID. cars.' },
+            ],
+          },
+          {
+            type: 'personas',
+            label: 'Who I designed for',
+            note: 'Composites from the desk research, not interview data. Their lines are jobs to be done, to be tested with real drivers.',
+            items: [
+              {
+                name: 'Petr, 41',
+                who: 'Family commuter · Elroq · 35 km a day',
+                quote: 'Get everyone there calmly; never wonder if I’ll make it on charge.',
+                gives: ['An energy card that answers “will I make it?” in plain language', 'Charging that leads with time to target, not kW', 'A hand-off to the MyŠkoda app when he walks away'],
+              },
+              {
+                name: 'Jana, 34',
+                who: 'Fleet driver · Superb / Enyaq · 40,000 km a year',
+                quote: 'Handle calls and nav without losing focus in traffic.',
+                gives: ['Laura as the way to browse while moving', 'Calls held, not hidden, when traffic gets heavy', 'Answer by voice or the steering-wheel key'],
+              },
+              {
+                name: 'The passenger',
+                who: 'Co-pilot or teen',
+                quote: 'Help with nav & music without distracting the driver.',
+                gives: ['Full control on the infotainment screen', 'The MyŠkoda app in v1', 'A passenger display, kept for v2'],
+              },
+            ],
+          },
+        ],
+      },
+
+      /* 7. Roads not taken: three entries from the file's decision log
+         (07 · Trade-offs), each with the reason it gives. */
+      {
+        id: 'not-taken',
+        label: 'Roads not taken',
+        title: 'Three obvious moves I didn’t make.',
+        line: 'One went against my own playbook, one against the brand, one against the full scope. Each is in the file’s decision log, with its reason.',
+        visual: {
+          type: 'roads',
+          items: [
+            { source: 'My playbook',
+              considered: 'An “OK” button on the critical alert, as the playbook shows.',
+              instead: 'No button. The alert clears itself when the danger ends, then shows “Resolved” for 3 seconds.',
+              why: 'A tap target invites a hand off the wheel at the worst moment, and acknowledging it adds nothing to safety.' },
+            { source: 'The brand',
+              considered: 'The route drawn in Škoda’s brand green.',
+              instead: 'A blue route. The brand is carried by Emerald surfaces, Electric accents and Laura.',
+              why: 'Green is reserved for “active, ready, indicator” (as ISO 2575 uses it). A green route would read as a telltale.' },
+            { source: 'The scope',
+              considered: 'A passenger display, which the playbook lists as a surface.',
+              instead: 'Out of v1. The infotainment screen and the MyŠkoda app cover the co-pilot’s jobs; the priority table already has a v2 column.',
+              why: 'It isn’t on Elroq or Enyaq trims, and Škoda is a cost-sensitive brand.' },
+          ],
+        },
+      },
+
+      /* 8. The turning point: the file's Goal sentence, then its priority ×
+         surface table (05 · Priority model), "the contract engineers
+         implement". The v2 passenger column is left out here. */
+      {
+        id: 'turn',
+        label: 'The turning point',
+        title: 'Give every piece of information one owner.',
+        line: 'One orchestrated system: every piece of information has an owner surface, a priority and a lifecycle. This table is the contract an engineer would build, and a dash means that surface deliberately stays silent.',
+        visual: {
+          type: 'table',
+          label: 'Who owns what: priority × surface',
+          head: ['Priority', 'Head-up display · glance', 'Virtual Cockpit · driving focus', 'Infotainment · full detail', 'Laura · voice'],
+          rows: [
+            ['P0 Critical: collision, AEB, brake fault', 'Icon + 2 words, full width', 'Alert replaces lane view + red frame', 'Scrim + takeover, no buttons', 'Chime + imperative'],
+            ['P1 Warning: speed, limit, tire-pressure loss', 'Speed, limit', 'Speed as the largest glyph', 'Detail + next steps', 'Spoken once'],
+            ['P2 Driving essential: next turn, lane, cruise', 'Arrow + distance', '+ street name', 'Map + ETA + options', '“Turn right in 300 m”'],
+            ['P3 Important: media, call, climate, energy', '—', 'Passive one-liner', 'Compact controls (64 px)', 'Browse / answer'],
+            ['P4 Contextual: charging tips, traffic, places', '—', '—', 'One suggestion card, at most', 'On request'],
+            ['P5 Secondary: app notifications, personalization', '—', '—', 'Parked only', '—'],
+          ],
+        },
+      },
+
+      /* 9. Details, part one: one handoff end to end, Scenario 02 (04 ·
+         Cockpit Experience), captioned from its "Why it looks like this". */
+      {
+        id: 'handoff',
+        label: 'One message, four fidelities',
+        title: 'One turn, four surfaces, never the same detail twice.',
+        line: 'Three hundred meters before a right turn, the detail grows from the windshield to the center screen, and Laura says it once.',
+        visual: {
+          type: 'frames',
+          label: 'Scenario 02 · Driving · Turn right in 300 m',
+          screens: [
+            { code: 'HUD', title: 'Head-up display', desc: 'Arrow + distance only. Eyes stay on the road; anything you must read goes elsewhere.',
+              image: 'assets/hmi/s02-hud.webp', ratio: '3 / 1',
+              alt: 'Head-up display: 48 km/h on the left, a right-turn arrow with 300 m in the center and the adaptive cruise telltale on the right, on black.' },
+            { code: 'IC', title: 'Virtual Cockpit', desc: 'Speed is the largest glyph (P1). The turn adds the street name (P2). The lane view shows the car ahead.',
+              image: 'assets/hmi/s02-ic.webp', ratio: '8 / 3',
+              alt: 'Virtual Cockpit: 48 km/h beside a 50 limit sign, a lane view with the car ahead, a turn card “300 m, turn right, Main Street”, and 68% charge with 312 km of range.' },
+            { code: 'IVI', title: '13" infotainment', desc: 'Map + ETA: the full-detail layer. Apps and Settings stay in the rail, dimmed.',
+              image: 'assets/hmi/s02-ivi.webp', ratio: '16 / 9',
+              alt: 'Infotainment while driving: a map with a blue route, a turn card “300 m, turn right, Main Street”, arrival at 14:51, a one-row media player and the climate bar.' },
+            { code: 'Voice', title: 'Laura', desc: 'The same instruction, spoken. While moving, voice is how you browse.',
+              image: 'assets/hmi/s02-laura.webp', ratio: '325 / 72',
+              alt: 'Laura’s voice prompt.' },
+          ],
+        },
+      },
+
+      /* 9. Details, part two: the six principles (03 · Principles). */
+      {
+        id: 'rules',
+        label: 'Six rules',
+        title: 'Six rules decide what shows, and where.',
+        line: 'They came out of the research. Each one moves something to a quieter surface, or keeps it off the screen altogether.',
+        visual: {
+          type: 'panels',
+          label: 'The principles',
+          numbered: true,
+          cols: 3,
+          items: [
+            { title: 'Glance, don’t read', desc: 'If it needs reading, it belongs on the infotainment screen or in voice, not the head-up display.' },
+            { title: 'One message, many fidelities', desc: 'The same event; detail grows from the HUD to the cluster to the center screen. Never the same detail twice.' },
+            { title: 'Stillness while moving', desc: 'Nothing re-flows while driving. Layout changes only when the car changes state.' },
+            { title: 'Locked isn’t hidden', desc: 'Unavailable features stay in place and explain why, with an alternative.' },
+            { title: 'Safety colors never dim', desc: 'Critical, warning and caution colors are immune to Night mode and theming.' },
+            { title: 'Simply Clever: fewer, better', desc: 'Every element must earn its pixels: a persistent climate bar over hidden menus.' },
+          ],
+        },
+      },
+
+      /* 9. Details, part three: the clickable prototype (05 · Prototype),
+         eight of its nine frames, captioned from "Try this" and the
+         scenario notes. */
+      {
+        id: 'drive',
+        label: 'The prototype',
+        title: 'Sit in the driver’s seat.',
+        line: 'One drive in the clickable prototype, from parked to charging. A demo bar fakes the car’s signals; everything above it is the cockpit.',
+        visual: {
+          type: 'strip',
+          label: 'One drive, eight moments',
+          screens: [
+            { title: 'Parked, ready', desc: 'The HUD is off. The cluster shows READY and the one action to drive; Laura asks one question with two answers.', image: 'assets/hmi/drive-01-parked.webp',
+              alt: 'The cockpit parked: the cluster greets Petr with READY, the center screen shows eight shortcut tiles, media and an energy card, and Laura asks “Hi Petr — home, or the office?”' },
+            { title: 'Drive off', desc: 'Select D: the HUD fades in, the tiles fold into the rail, and the map and guidance appear.', image: 'assets/hmi/drive-02-driving.webp',
+              alt: 'Driving: the head-up display shows 48 km/h and a 300 m right turn, the cluster and the map repeat the turn at more detail, and Laura says “Turn right in 300 metres”.' },
+            { title: 'Locked, not hidden', desc: 'Apps tapped while driving: a toast says they’re available when parked, or to ask Laura.', image: 'assets/hmi/drive-03-locked.webp',
+              alt: 'A toast on the center screen while driving: “Apps are available when parked. Or ask Laura, e.g. find a café on route.”' },
+            { title: 'Ask Laura', desc: 'The voice key on the wheel: speak naturally. Touch is limited while driving.', image: 'assets/hmi/drive-04-laura.webp',
+              alt: 'Laura listening, with suggestions on the center screen: “Play something calm”, “Charging on route” and “Call Alex”.' },
+            { title: 'Brake now (P0)', desc: 'Every surface is taken over in 100 ms. No buttons; it clears itself.', image: 'assets/hmi/drive-05-critical.webp',
+              alt: 'A critical alert on every surface: a red bracket around the braking car on the windshield, “Brake now!” on the cluster and center screen, and Laura saying “Brake now! Vehicle ahead has stopped.”' },
+            { title: 'Resolved', desc: 'After 3.2 seconds the alert clears: “Hazard cleared. Cruise resumed.”', image: 'assets/hmi/drive-06-resolved.webp',
+              alt: 'Back to normal driving with a “Hazard cleared” note on the cluster and center screen, and Laura saying “Hazard cleared. Cruise resumed.”' },
+            { title: 'A call in heavy traffic', desc: 'The call is held, not hidden. Answer by voice; Decline is the only touch target.', image: 'assets/hmi/drive-07-call.webp',
+              alt: 'Merging traffic: the head-up display warns of merging traffic, the cluster holds the call from Alex, the center screen offers only a decline button, and Laura asks “Alex is calling. Answer, or later?”' },
+            { title: 'Charging', desc: 'Time to target comes first; Laura speaks at plug-in and at the target, nothing in between.', image: 'assets/hmi/drive-08-charging.webp',
+              alt: 'DC charging: 68% on the cluster, a charging card on the center screen with an 80% target, 18 minutes to go and a nearby coffee suggestion, and Laura saying “80 % in 18 minutes — enough to get home.”' },
+          ],
+        },
+      },
+
+      /* 9. Details, part four: the system behind it (08 · System, and the
+         Night scenario's "a token mode, not a redesign"). */
+      {
+        id: 'system',
+        label: 'Built to hand off',
+        title: 'Night is a switch, not a second set of screens.',
+        line: 'Every screen is built only from tokens and components, so Night mode comes for free, and so does every new screen. Every variable carries its CSS name for a one-to-one handoff.',
+        visual: {
+          type: 'stats',
+          items: [
+            { value: 22, label: 'Primitive colors' },
+            { value: 18, label: 'Semantic tokens, each with Day and Night modes' },
+            { value: 10, label: 'Component sets, all bound to tokens' },
+            { value: 8, label: 'Cockpit type styles, from Speed (112) to Caption (14)' },
+          ],
+        },
+      },
+
+      /* 10. The cost: four of the file's eight logged decisions, with its
+         own cost and mitigation columns. */
+      {
+        id: 'cost',
+        label: 'The cost',
+        title: 'Every rule has a price. I wrote each one down.',
+        line: 'The file logs eight decisions with what each one costs and how I soften it. Four of them:',
+        visual: {
+          type: 'table',
+          label: 'From the decision log',
+          head: ['Decision', 'Why', 'What it costs', 'How I soften it'],
+          rows: [
+            ['A climate bar that never moves (96 px)', 'Muscle memory and blind reach. It answers the criticism of touch-only climate, and Euro NCAP 2026’s push for physical controls.', 'It takes 13% of the infotainment screen’s height.', 'The map uses the full width; the bar hides only for a P0 alert.'],
+            ['Answer calls by voice only when traffic is heavy', 'It removes a reach-and-look task during merges.', 'A convenience regression for some drivers.', 'Decline stays one tap; answer by voice or the steering-wheel key.'],
+            ['Locked tiles stay visible, dimmed', 'Drivers keep their spatial memory, and each tile explains why it’s locked and what to do instead.', 'Visible but unusable can frustrate.', 'A toast and a Laura alternative on every locked tap.'],
+            ['Figtree stands in for Škoda Next', 'Škoda’s own typeface and design library weren’t available to me.', 'The metrics differ slightly.', 'The font lives only in text styles: one swap updates everything.'],
+          ],
+        },
+      },
+
+      /* 11. How we'll know: the file's validation plan (09 · Validation &
+         next). A concept, so nothing measured yet, and testing comes first. */
+      {
+        id: 'prove',
+        label: 'How we’ll know',
+        title: 'Prove it in a simulator, against today’s Škoda.',
+        line: 'It’s a concept, so nothing has been measured yet. These tests would turn the bar into numbers, starting with drivers who already know a Škoda, to see what the new logic breaks from habit.',
+        visual: {
+          type: 'panels',
+          label: 'The validation plan',
+          numbered: true,
+          cols: 4,
+          items: [
+            { title: 'Occlusion test', desc: 'ISO 16673 on infotainment tasks: answer a call, change media, set a destination by voice. Target: 12 seconds or less of total eyes-off-road time.' },
+            { title: 'Simulator study with drivers', desc: 'Today’s Škoda system against the concept: glances over 2 seconds, lane deviation and reaction time to a P0 alert.' },
+            { title: 'Legibility', desc: 'ISO 15008 at 750 mm: at least 16 px cap-height equivalents while driving; 14 px captions only when parked.' },
+            { title: 'Color access', desc: 'Severity is never color-only: shape, position and voice carry it too. Check the red and amber pair for deuteranopia.' },
+          ],
+        },
+      },
+
+      /* 12. Into today's cockpit: the second build (06 · Production-style
+         Experience, Superb / Kodiaq UI), what it keeps and what it adds. */
+      {
+        id: 'production',
+        label: 'Into today’s Škoda',
+        title: 'The same rules, inside today’s cockpit.',
+        line: 'A second build puts the concept into today’s Superb and Kodiaq interior. What Škoda drivers already know stays; the priority model comes with it.',
+        visuals: [
+          {
+            type: 'frames',
+            label: 'Production-style experience · Home, parked',
+            screens: [
+              { code: 'P1', title: 'Home, parked', desc: 'Dual dials, the familiar status and app bar, and three Smart Dials for climate and volume.', image: 'assets/hmi/production-home.webp', ratio: '3 / 2',
+                alt: 'A production-style Škoda cockpit: a dual-dial cluster, a split home screen with media, favorite contacts and a map, and three physical Smart Dials below it.' },
+            ],
+          },
+          {
+            type: 'panels',
+            cols: 2,
+            items: [
+              { label: 'Kept from production', title: 'What stays', items: ['Dual dials: familiar to Škoda drivers', 'The status and app bar: the same layout as today’s MIB4 system', 'Split home: media, favorites and map at once when parked', 'Smart Dials: physical, blind-operable temperature, volume and fan', 'Ambience color: the interface follows the ambient light'] },
+              { label: 'Upgraded with the concept', title: 'What it adds', items: ['The priority model: P0 pre-empts every surface; media compacts while driving', 'Dial overlays that never cover guidance', 'A blue route, with a one-token switch if Škoda prefers green', 'Safety colors immune to Night and Ambience modes', 'An AR hazard bracket registered to the braking car'] },
+            ],
+          },
+        ],
+      },
+
+      /* 13. Still open: the file's open questions, and what the prototype
+         can't simulate. */
+      {
+        id: 'open',
+        label: 'Still open',
+        title: 'What only a real car can answer.',
+        line: 'The prototype fakes audio, haptics, AR registration and the light sensor. These questions need a test rig, and then a road.',
+        visual: {
+          type: 'panels',
+          label: 'Open questions',
+          numbered: true,
+          cols: 4,
+          items: [
+            { title: 'How much the HUD can carry', desc: 'Its field of view, and how accurately AR graphics register on the road.' },
+            { title: 'Laura’s latency budget', desc: 'How long Laura can take to respond.' },
+            { title: 'Signs by market', desc: 'Speed-limit signs look different from the Czech Republic to India.' },
+            { title: 'Who owns the table', desc: 'How the priority table is governed when it changes through over-the-air updates.' },
+          ],
+        },
+      },
+    ],
+
+    figma: {
+      eyebrow: 'Go deeper',
+      title: 'The thinking lives in the Figma file.',
+      intro: `This page is the short version. The file holds the full working: the
+        priority and state models, all eight logged decisions, six scenarios
+        across four surfaces, and a prototype you can drive.`,
+      cta: 'Explore Figma file',
+      url: 'https://www.figma.com/design/vAQjMwK3312ErtmDLKloSU/In-car---Experience-for-skoda?node-id=0-1&t=uS3d6tgBq9BEgt5s-1',
+      reasons: [
+        { title: 'Read the decision log', desc: 'Eight decisions, each with its reason, its cost and how it’s softened.' },
+        { title: 'See all six states', desc: 'Parked, driving, critical, charging, night and high workload, across all four surfaces.' },
+        { title: 'Drive the prototype', desc: 'Press Present on page 05 and take the cockpit through a drive.' },
+        { title: 'Check the handoff', desc: 'Tokens with Day and Night modes, and a CSS name on every variable.' },
+      ],
+    },
+
+    sections: {
+      'figma-file': {
+        label: 'Explore the file',
+      },
+    },
+
+    next: 'offpeak',
+  },
 
 };
 
