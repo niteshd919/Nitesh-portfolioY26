@@ -564,6 +564,20 @@ html:not(.js) .clock, html:not(.js) .footer-clock { visibility: hidden; }
   margin-top: 40px;
 }
 .footer-row a { display: inline-block; padding: 13px 0; margin: -13px 0; color: var(--graphite); }
+/* The credit line, signed with Claude's spark: twelve uneven pen rays in
+   Claude's terracotta. */
+.footer-claude { white-space: nowrap; } /* the spark never wraps away from its name */
+.claude-mark {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin-left: 8px;
+  vertical-align: -3px;
+  fill: none;
+  stroke: #D97757;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
 .stamp { flex: none; transform: rotate(-12deg); }
 
 
