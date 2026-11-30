@@ -276,7 +276,7 @@ window.CASE_STUDIES = {
       },
     },
 
-    next: 'offpeak',
+    next: 'hmi',
   },
 
   /* ================================================================ */
@@ -1179,7 +1179,7 @@ window.CASE_STUDIES = {
       'figma-file': { label: 'The Figma file' },
     },
 
-    next: 'hmi',
+    next: 'suspension',
   },
 
   /* ================================================================ */
@@ -1631,7 +1631,7 @@ window.CASE_STUDIES = {
       },
     },
 
-    next: 'suspension', // 'homingly' once that case is reconnected
+    next: 'offpeak', // 'homingly' once that case is reconnected
   },
 
 };

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360">
-<!-- Fig. 02 — centre display, parked (Suspension Diagnostics print on the homepage).
+<!-- Fig. 04 — centre display, parked (Suspension Diagnostics print on the homepage).
      The homepage draws this with <use href="assets/home/fig-suspension.svg#art">, so the text
      keeps the page's fonts and the red follows the page's accent colour. Opened on its own, it falls back to #FF3B1D. -->
 <symbol id="art" viewBox="0 0 560 360">
