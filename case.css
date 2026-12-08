@@ -13,6 +13,11 @@
        chart, the worksheet, the strip, the evidence, routes, Figma plate
    14. More story pieces (case-codeflow.html): desktop screens, causes, the
        research ladder, personas, roads not taken, the map, the storyboard
+   15. Cockpit pieces (case-hmi.html): index cards in threes and fours, the
+       priority and cost tables, the rulebook, day and night
+   16. Ledger pieces (case-amazon-pay.html): pen marks on screens, the offer
+       loop, the receipt, the mood strip, five decisions, the audit, user
+       stories, the backlog
    ========================================================================== */
 
 
@@ -2122,4 +2127,839 @@ html:not(.js) .strip-meter { display: none; }
   .daynight { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
   .rulebook { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 22px 34px 56px; --margin: 36px; }
   .plan--stack { padding: 28px 22px 30px 54px; --margin: 34px; }
+}
+
+/* 16. Ledger pieces ---------------------------------------------------------------------
+   Passive Budgeting, an Amazon Pay concept. A money app, so its paper is a
+   ledger's: a receipt for the feature, a diary page and a scrap of notes for
+   what people told us, sticky notes for what comes next. Its screens carry
+   pen marks (rings, numbered pins, a missed tap) where a decision happened. */
+
+/* Sticky-note yellow, for notes people (or we) wrote by hand. */
+.strip-note, .scrap, .sticky { background-color: #F3E4A6; }
+
+/* Pen marks on a screen, placed in % of the image. */
+.marked { position: relative; }
+.ring:not([data-note])::after { content: none; }
+.pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: clamp(20px, 14cqi, 28px);
+  aspect-ratio: 1;
+  border: 2px solid var(--accent);
+  border-radius: 48% 52% 46% 54% / 54% 46% 52% 48%;
+  background: var(--card);
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: clamp(15px, 10.5cqi, 20px);
+  line-height: 1;
+  box-shadow: 0 6px 12px -8px rgba(26, 25, 23, .7);
+  transform: translate(-50%, -50%) rotate(-4deg);
+}
+.pin.is-crossed { border-color: var(--graphite); color: var(--graphite); }
+/* A tap that missed: the fingertip, and a dashed ring round it. */
+.tap {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 20%;
+  aspect-ratio: 1;
+  border: 2px dashed var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.tap::before {
+  content: '';
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: rgba(255, 59, 29, .45);
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.mark-note {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  padding: 2px 7px 3px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: clamp(14px, 10cqi, 20px);
+  line-height: 1.05;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px -8px rgba(26, 25, 23, .6);
+  transform: rotate(-4deg);
+}
+.phone-print--sketch img { border-radius: 3cqi; }
+
+/* 01 · Introduction: three gaps, each stamped. */
+.gaps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gap { padding: 32px 24px 26px; }
+.gap-stamp {
+  position: absolute;
+  top: -13px;
+  right: 18px;
+  padding: 3px 10px 4px;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transform: rotate(5deg);
+}
+.gap h3 {
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-stretch: 78%;
+  font-size: 25px;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.gap p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+
+/* 02 · Problem statement: the offer loop, drawn in pen, beside the statement. */
+.problem-body--loop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.loop { width: min(100%, 440px); margin: 0 auto; }
+.loop-stage { position: relative; aspect-ratio: 1; }
+.loop-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.loop-steps { margin: 0; padding: 0; list-style: none; }
+.loop-steps li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  max-width: 9.5em;
+  padding: 8px 12px 9px;
+  background: var(--card);
+  box-shadow: 0 14px 24px -18px rgba(26, 25, 23, .6);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--ink);
+  transform: translate(-50%, -50%) rotate(-1deg);
+}
+.loop-steps li:nth-child(even) { transform: translate(-50%, -50%) rotate(1.2deg); }
+.loop-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1;
+  text-align: center;
+  color: var(--accent);
+  transform: rotate(-4deg);
+}
+.loop .print-caption { margin-top: 18px; text-align: center; }
+.loop-side { display: grid; gap: 40px; }
+
+/* 03 · The solution: the feature as a till receipt, and the route through
+   the rest of the page. The receipt's bottom edge is torn (a zigzag mask),
+   so its shadow is a drop shadow on the wrapper. */
+.solution-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 56px 80px;
+  padding-top: 56px;
+}
+.receipt-wrap {
+  justify-self: center;
+  width: min(100%, 360px);
+  filter: drop-shadow(0 18px 20px rgba(26, 25, 23, .18));
+  transform: rotate(-1.2deg);
+}
+.receipt {
+  margin: 0;
+  padding: 30px 28px 42px;
+  background: #FDFCF8;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, transparent, #000 1deg 89deg, transparent 90deg) bottom / 18px 9px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, transparent, #000 1deg 89deg, transparent 90deg) bottom / 18px 9px repeat-x;
+}
+.receipt-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 14px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px dashed rgba(26, 25, 23, .4);
+  text-align: center;
+  font-size: 11px;
+  color: var(--graphite);
+}
+.receipt-head b {
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-stretch: 78%;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+.receipt-lines { margin: 0; }
+.receipt-lines div { display: flex; align-items: baseline; gap: 6px; padding: 6px 0; }
+.receipt-lines div::before {
+  content: '';
+  order: 1;
+  flex: 1 1 10px;
+  min-width: 10px;
+  border-bottom: 1.5px dotted rgba(26, 25, 23, .4);
+}
+.receipt-lines dt { flex: none; font-weight: 600; }
+.receipt-lines dd {
+  order: 2;
+  max-width: 52%;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+  color: var(--graphite);
+}
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1.5px dashed rgba(26, 25, 23, .4);
+  font-weight: 600;
+}
+.receipt-total b {
+  font-family: var(--font-hand);
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: right;
+  color: var(--accent);
+}
+.receipt-foot { margin: 22px 0 0; text-align: center; font-size: 11px; letter-spacing: .12em; color: var(--graphite); }
+
+.route > .label { margin-bottom: 14px; }
+.route ol { position: relative; margin: 0; padding: 0; list-style: none; }
+.route ol::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 15px;
+  border-left: 2px dotted rgba(26, 25, 23, .35);
+}
+.route a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 18px;
+  padding: 9px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.route-num {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+.route-name { font-weight: 600; font-size: 18px; line-height: 1.25; }
+.route-desc { font-size: 14.5px; line-height: 1.4; color: var(--graphite); }
+.route a:hover .route-name {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.route a:hover .route-num { border-color: var(--accent); color: var(--accent); }
+
+/* 04 · Suman's evening: the strip, with a mood line over it. Every step is
+   one phone wide, so each draws its piece of the line to the next step's
+   dot (one width plus the gap away). Height is mood: 0 low, 100 high. */
+.strip--mood { --phone-w: 164px; --gap: 34px; }
+.strip--mood .strip-track { gap: var(--gap); }
+.strip--mood .strip-item { width: var(--phone-w); }
+.mood { position: relative; height: 96px; margin-bottom: 8px; --y: calc(30px + (100 - var(--m, 50)) * .56px); }
+.mood-line { position: absolute; top: 0; left: 50%; width: calc(100% + var(--gap)); height: 100%; overflow: visible; }
+.mood-line path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mood-dot {
+  position: absolute;
+  left: 50%;
+  top: var(--y);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.mood-word {
+  position: absolute;
+  left: 50%;
+  top: var(--y);
+  margin-top: -10px;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+  text-shadow: 0 0 6px var(--paper), 0 0 3px var(--paper);
+  transform: translate(-50%, -100%) rotate(-3deg);
+}
+.strip-note {
+  margin: 0;
+  padding: 18px 16px 22px;
+  box-shadow: 0 16px 24px -18px rgba(26, 25, 23, .6);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.strip-note--end span {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 27px;
+  line-height: 1.15;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* 05 · How we got there: five decisions, each its own small spread. */
+.decisions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 112px; padding-top: 72px; }
+.decision + .decision { padding-top: 64px; border-top: 1.5px dashed rgba(26, 25, 23, .22); }
+.decision-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40ch);
+  align-items: end;
+  gap: 14px 56px;
+  margin-bottom: 48px;
+}
+.decision-head > .label { grid-column: 1 / -1; }
+.decision-title {
+  margin: 0;
+  max-width: 22ch;
+  font-weight: 600;
+  font-stretch: 78%;
+  letter-spacing: -.03em;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.04;
+}
+.decision-intro { margin: 0; color: var(--text); }
+.twofold { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; }
+.twofold p { margin: 0; padding: 16px 18px 18px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.twofold p + p { border-left: 1px solid var(--rule); }
+.twofold .label { display: block; margin-bottom: 6px; }
+.helped { margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.helped-tag {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* A reference from another app, as a snapshot taped to the page. */
+.polaroid {
+  position: relative;
+  width: min(100%, 150px);
+  margin: 0;
+  padding: 8px 8px 0;
+  background: #FDFCF8;
+  box-shadow: 0 16px 26px -18px rgba(26, 25, 23, .6);
+}
+.polaroid img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.polaroid figcaption {
+  padding: 8px 2px 10px;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--ink);
+}
+.polaroid--wide { width: min(100%, 210px); }
+
+/* Decision 1: four iterations in a row, a pen arrow between each, and the
+   funnel that sums them up. */
+.trail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trail-step { position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; container-type: inline-size; }
+.trail-step + .trail-step::before {
+  content: '';
+  position: absolute;
+  top: calc(38px + min(172px, 100cqi) * 1.03);
+  left: -50px;
+  width: 44px;
+  height: 20px;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 28'%3E%3Cpath d='M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 28'%3E%3Cpath d='M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.trail-step .phone { --phone-w: 100%; max-width: 172px; }
+.trail-step .polaroid { margin-top: 10px; }
+.trail-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 172px; margin: 0; }
+.stamp-word {
+  padding: 2px 8px 3px;
+  border: 1.5px solid var(--graphite);
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  transform: rotate(-4deg);
+}
+.trail-step.is-kept .stamp-word { border-color: var(--accent); color: var(--ink); }
+
+.decision-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px 64px;
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+.funnel { display: grid; grid-template-columns: auto 64px auto 64px auto; align-items: center; margin: 0; }
+.funnel-start, .funnel-end {
+  margin: 0;
+  font-weight: 600;
+  font-stretch: 78%;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.funnel-start { max-width: 7ch; }
+.funnel-end {
+  max-width: 13ch;
+  padding: 10px 14px 12px;
+  background: var(--card);
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 14px 24px -18px rgba(26, 25, 23, .6);
+}
+.funnel-fan { width: 64px; height: 150px; overflow: visible; }
+.funnel-fan path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.funnel-options {
+  display: grid;
+  grid-template-rows: repeat(3, 50px);
+  align-items: center;
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--graphite);
+}
+.funnel-options s { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.funnel figcaption { grid-column: 1 / -1; margin-top: 16px; }
+
+/* Decisions 2 and 3: before, during and after, left to right. */
+.compare { display: flex; align-items: flex-start; gap: 22px; }
+.compare .phone { --phone-w: 172px; }
+
+.refs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 40px 64px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--rule);
+}
+.refs-prints { display: flex; align-items: flex-start; gap: 26px; }
+.refs-body { display: flex; flex-direction: column; gap: 22px; }
+.checks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.checks li { position: relative; max-width: 52ch; padding-left: 32px; font-size: 16px; line-height: 1.5; color: var(--text); }
+.checks li::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 3px;
+  width: 15px;
+  height: 7px;
+  border-left: 2.5px solid var(--accent);
+  border-bottom: 2.5px solid var(--accent);
+  transform: rotate(-48deg);
+}
+
+.search-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 48px 72px; }
+.law { margin: 0; padding: 30px 30px 28px; }
+.law-name {
+  margin: 6px 0 10px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(32px, 3vw, 42px);
+  line-height: 1.05;
+  color: var(--ink);
+}
+.law-text { margin: 0; max-width: 50ch; font-size: 16px; line-height: 1.55; color: var(--text); }
+.law .helped { margin-top: 4px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.law--small { padding: 22px 24px; }
+.law--small .law-name { font-size: 28px; }
+/* Three phones in outline, each with its search bar at the top. */
+.lookalikes { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 24px 0 20px; padding: 0; list-style: none; }
+.lookalikes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.mini {
+  display: block;
+  width: 48px;
+  height: 90px;
+  padding: 10px 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  background: repeating-linear-gradient(to bottom, transparent 0 9px, rgba(26, 25, 23, .2) 9px 11px) 6px 30px / calc(100% - 12px) calc(100% - 40px) no-repeat;
+}
+.mini i { display: block; height: 11px; border: 1.5px solid var(--accent); border-radius: 6px; }
+
+/* Decision 4: what people said, on a diary page; the two routes; the button. */
+.add-body {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr) auto;
+  grid-template-areas: "diary paths phone";
+  align-items: center;
+  gap: 48px 56px;
+}
+.diary { grid-area: diary; margin: 0; padding: 24px 24px 14px 62px; --margin: 42px; }
+.paths { grid-area: paths; }
+.add-body > .phone { grid-area: phone; --phone-w: 172px; }
+.diary-lines { margin: 10px 0 0; padding: 0; list-style: none; }
+.diary-lines li {
+  padding: 4px 0 3px;
+  border-bottom: 1px solid rgba(26, 25, 23, .12);
+  font-family: var(--font-hand);
+  font-size: 25px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.diary-lines li:last-child { border-bottom: 0; }
+.paths { display: grid; gap: 16px; }
+.paths > .label { margin-bottom: 2px; }
+.path { position: relative; padding: 16px 18px 16px; background: var(--card); box-shadow: 0 16px 26px -20px rgba(26, 25, 23, .6); }
+.path.is-kept { box-shadow: inset 4px 0 0 var(--accent), 0 16px 26px -20px rgba(26, 25, 23, .6); }
+.path-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin: 0; padding: 0; list-style: none; }
+.path-steps li {
+  position: relative;
+  padding: 4px 10px 5px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.path-steps li + li::before {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  font-weight: 400;
+  transform: translateY(-52%);
+}
+.path.is-crossed .path-steps li {
+  color: var(--graphite);
+  border-color: rgba(26, 25, 23, .35);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+.path-verdict { margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--text); }
+
+/* Decision 5: the note people kept, a reference, three placements. */
+.tags-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 48px 72px; }
+.tags-body > .phone { --phone-w: 214px; position: sticky; top: 40px; }
+.tags-side { display: flex; flex-direction: column; gap: 40px; }
+.tags-source { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 26px; }
+.scrap { margin: 0; padding: 18px 22px 14px; box-shadow: 0 16px 24px -18px rgba(26, 25, 23, .6); }
+.scrap-line {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.scrap .label { margin-top: 12px; }
+.places { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.places li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.places-num, .audit-notes li::before {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--accent);
+  border-radius: 48% 52% 46% 54% / 54% 46% 52% 48%;
+  color: var(--accent);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1;
+}
+.places .is-crossed .places-num { border-color: var(--graphite); color: var(--graphite); }
+.places p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--text); }
+.places b { font-weight: 600; color: var(--ink); }
+.places .is-crossed b { text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+/* 06 · The original screens: the old page with numbered pins, its notes
+   either side. */
+.audit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 40px 48px;
+}
+.audit-phone { --phone-w: 264px; }
+.audit-notes { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.audit-notes li {
+  position: relative;
+  padding: 18px 20px 20px 60px;
+  background: var(--card);
+  box-shadow: 0 18px 30px -24px rgba(26, 25, 23, .55);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.audit-notes li::before { content: var(--n); position: absolute; top: 16px; left: 18px; }
+.audit-notes b { font-weight: 600; color: var(--ink); }
+.compare--audit { justify-content: center; }
+.compare--audit .phone { --phone-w: 204px; }
+.audit-close {
+  max-width: 34ch;
+  margin: 64px 0 0;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+/* 07 · User testing: two participants, each a card with the fix it led to. */
+.tests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+.test { padding: 34px 32px 28px 70px; --margin: 48px; }
+.test-pain {
+  margin: 10px 0 6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.1;
+}
+.test-line { margin: 0; font-size: 15.5px; color: var(--text); }
+.test-shots { display: flex; align-items: center; gap: 14px; margin: 24px 0 20px; }
+.test-shots figure { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
+.test-shots img {
+  display: block;
+  width: 100%;
+  max-width: 214px;
+  height: auto;
+  padding: 5px;
+  background: #fff;
+  box-shadow: 0 10px 18px -14px rgba(26, 25, 23, .6);
+}
+.test-shots figure:not(.is-now) img { filter: grayscale(1); opacity: .72; }
+.test-shots .pen-arrow { width: 40px; }
+.test-fix { margin: 0; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15.5px; color: var(--ink); }
+
+/* 08 · Edge cases: each user story on an index card, its screens beside it. */
+.stories { display: grid; gap: 72px; padding-top: 56px; }
+.story { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: start; gap: 32px 48px; }
+.story-card { position: sticky; top: 40px; padding: 28px 24px 30px 58px; --margin: 40px; }
+.story-title {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.flow .phone { --phone-w: 140px; }
+
+/* 09 · Component library: atoms to organisms, a pen arrow between each. */
+.atomic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 64px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.atomic > li { position: relative; }
+.atomic > li + li::before {
+  content: '';
+  position: absolute;
+  top: 40%;
+  left: -54px;
+  width: 44px;
+  height: 20px;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 28'%3E%3Cpath d='M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 28'%3E%3Cpath d='M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.sheets--styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 44px; }
+.reasons--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; border-top: 0; }
+.reasons--two li:nth-child(-n+2) { border-top: 1px solid var(--rule); }
+
+/* 10 · Future scope: a backlog board, sticky notes in three columns. */
+.backlog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 56px; }
+.backlog-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 22px 20px 28px;
+  border: 1.5px dashed rgba(26, 25, 23, .25);
+  border-radius: 6px;
+}
+.backlog-col h3 { margin: 0 0 4px; }
+.sticky {
+  margin: 0;
+  padding: 20px 20px 24px;
+  box-shadow: 0 16px 24px -18px rgba(26, 25, 23, .6);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* 12 · Reflection: the line, then the rest of the closing note. */
+.reflection-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-top: 44px;
+}
+.reflection-thanks { font-size: 32px; color: var(--accent); }
+
+
+/* Ledger pieces on smaller screens. */
+@media (max-width: 1100px) {
+  .trail { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+  .trail-step:nth-child(odd)::before { display: none; }
+  .decision-foot { grid-template-columns: minmax(0, 1fr); }
+  .add-body { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "diary phone" "paths phone"; }
+  .search-body { grid-template-columns: minmax(0, 1fr); }
+  .law { max-width: 600px; }
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .story-card { position: static; max-width: 520px; }
+  .audit { grid-template-columns: auto minmax(0, 1fr); }
+  .audit-phone { grid-row: span 2; }
+  .audit-notes:first-child { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 1000px) {
+  .solution-body { grid-template-columns: minmax(0, 1fr); }
+  .receipt-wrap { justify-self: start; }
+  .tests { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+  .backlog { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .tags-body { grid-template-columns: minmax(0, 1fr); }
+  .tags-body > .phone { position: static; }
+  .refs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .problem-body--loop { grid-template-columns: minmax(0, 1fr); }
+  .decision-head { grid-template-columns: minmax(0, 1fr); }
+  .gaps { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 36px; }
+  .atomic, .sheets--styles { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+  .atomic > li + li::before { top: -36px; left: 40px; transform: rotate(90deg); }
+  .atomic { row-gap: 64px; }
+  .reasons--two { grid-template-columns: minmax(0, 1fr); }
+  .reasons--two li:nth-child(2) { border-top: 0; }
+}
+@media (max-width: 700px) {
+  .strip--mood { --phone-w: 150px; }
+  /* Rows of screens swipe sideways instead of squeezing. */
+  .compare {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 12px var(--gutter) 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+  }
+  .compare > .phone { flex: none; scroll-snap-align: start; }
+  .compare .phone, .compare--audit .phone { --phone-w: 150px; }
+  .trail { gap: 36px 24px; }
+  .trail-step::before { display: none; }
+  .twofold { grid-template-columns: minmax(0, 1fr); }
+  .twofold p + p { border-left: 0; border-top: 1px solid var(--rule); }
+  .funnel { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; }
+  .funnel-fan { display: none; }
+  .funnel-options { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; }
+  .add-body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "diary" "paths" "phone"; }
+  .add-body > .phone { justify-self: center; }
+  .diary { padding: 22px 18px 12px 52px; --margin: 34px; }
+  .diary-lines li { font-size: 23px; }
+  .audit { grid-template-columns: minmax(0, 1fr); }
+  .audit-phone { grid-row: auto; justify-self: center; --phone-w: 230px; }
+  .audit-notes:first-child { grid-column: auto; grid-row: auto; }
+  .test { padding: 28px 20px 24px 50px; --margin: 34px; }
+  .test-shots { gap: 8px; }
+  .test-shots .pen-arrow { width: 26px; }
+  .refs-prints .polaroid { width: 132px; }
+  .receipt { padding: 26px 20px 38px; }
+  .loop-steps li { max-width: 7.6em; padding: 6px 9px 7px; font-size: 12.5px; }
+  .story-card { padding: 24px 20px 26px 50px; --margin: 34px; }
+  .scrap-line { font-size: 27px; }
+  .tags-body > .phone { justify-self: center; }
 }

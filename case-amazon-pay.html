@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive Budgeting — An Amazon Pay concept — Nitesh Dixit</title>
+<meta name="description" content="A reason to open Amazon Pay when there’s no discount. A one-month concept: Monthly Overview, category tags, search, full-page filters and a monthly alert, tested with six people.">
+<link rel="canonical" href="https://niteshdixit.in/case-amazon-pay.html">
+<meta name="theme-color" content="#F4F1EA">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nitesh Dixit">
+<meta property="og:url" content="https://niteshdixit.in/case-amazon-pay.html">
+<meta property="og:title" content="Passive Budgeting — An Amazon Pay concept — Nitesh Dixit">
+<meta property="og:description" content="A reason to open Amazon Pay when there’s no discount. A one-month concept: Monthly Overview, category tags, search, full-page filters and a monthly alert, tested with six people.">
+<meta property="og:image" content="https://niteshdixit.in/assets/amazonpay/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Passive Budgeting: the redesigned Amazon Pay transactions page, the Monthly Overview for June and the monthly summary alert on a lock screen.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/home/favicon-32.png" sizes="32x32">
+<link rel="icon" href="assets/home/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/home/apple-touch-icon.png">
+
+<!-- The middle screen is the largest picture on the first screen: fetch it
+     before the fonts. The text has metric-matched fallbacks. -->
+<link rel="preload" as="image" href="assets/amazonpay/story-6-overview.webp" fetchpriority="high">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="case.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="site.js" defer></script>
+<script src="case.js" defer></script>
+</head>
+
+<!-- The paper case study for Passive Budgeting, an Amazon Pay concept made
+     with Kratika Khandelwal in the UX Gym Ignite program (July 2025). It
+     follows the Figma case study's order, step by step: introduction,
+     problem, solution, Suman's journey, five decisions, the original
+     screens, testing, edge cases, the component library, future scope,
+     learnings and the closing thought. Every claim, note and number is the
+     file's own; participants appear by role only. Not affiliated with
+     Amazon. The screens are the file's 1x exports, so they print small. -->
+<body class="grain">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="site">
+<div class="container">
+
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Nitesh Dixit, home">Nitesh<span class="logo-dot">.</span></a>
+  <nav aria-label="Main">
+    <ul class="nav-list">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#notebook">Notebook</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="#contact">Say hi</a></li>
+    </ul>
+  </nav>
+  <p class="label clock">In Bengaluru it's <time data-clock></time></p>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============================================================ Hero -->
+<section id="top" class="case-hero" aria-labelledby="case-title">
+  <div class="case-kicker">
+    <a class="back-link" href="index.html#work"><span aria-hidden="true">←</span> All work</a>
+    <p class="label">No. 01 · 2025 · Fintech concept, mobile</p>
+  </div>
+
+  <div class="case-head">
+    <h1 id="case-title" class="case-title" style="--ul: 3.27em">Passive <em>Budgeting</em><svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path class="accent-stroke" d="M3 13 C46 5 120 3 197 10" fill="none" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></h1>
+    <div class="case-intro">
+      <p class="label">Amazon Pay · Expense tracking</p>
+      <p class="case-tagline">A reason to open Amazon Pay when there’s no discount.</p>
+    </div>
+  </div>
+
+  <div class="cover-row">
+    <figure class="cover cover--phones print tilt-static" style="--tilt: -0.5deg">
+      <span class="tape" style="top: -12px; left: 48px; width: 104px; transform: rotate(-5deg)"></span>
+      <span class="tape" style="top: -10px; right: 56px; width: 88px; transform: rotate(4deg)"></span>
+      <div class="cover-phones">
+        <div class="phone-print" style="--tilt: -2.4deg">
+          <div class="marked">
+            <img src="assets/amazonpay/story-2-transactions.webp" width="412" height="917" alt="The redesigned transactions page: a Monthly Overview button at the top right, a search bar with a filter button, and payments grouped by month, each with a category tag such as Food or Shopping.">
+            <!-- A red pen ring round the new button: where the feature lives. -->
+            <span class="ring" style="left: 76%; top: 14.9%; width: 48%; aspect-ratio: 100 / 30; --d: .6s" data-note="New: one tap to the month" aria-hidden="true"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path class="draw ring-path" pathLength="1" d="M52 3 C80 3 97 10 97 22 C97 34 78 41 50 41 C22 41 3 34 3 22 C3 10 20 3 56 4"/></svg></span>
+          </div>
+        </div>
+        <div class="phone-print is-center"><img src="assets/amazonpay/story-6-overview.webp" width="412" height="917" alt="Monthly Overview for June 2025: ₹7,275 spent across 30 payments and ₹30 received, spending by category (Food, Commute, Cashback), and switches for a summary alert and a reminder to log manual expenses." fetchpriority="high"></div>
+        <div class="phone-print" style="--tilt: 2.2deg"><img src="assets/amazonpay/story-7-notification.webp" width="412" height="917" alt="A lock-screen notification: Monthly Spending Summary, a new Monthly Overview report is available."></div>
+      </div>
+      <figcaption class="print-caption">Fig. 01 — Transactions, Monthly Overview, the monthly alert</figcaption>
+    </figure>
+
+    <aside class="spec-card card card--margin" aria-label="About the project" style="--tilt: 0.8deg">
+      <span class="tape" style="top: -12px; left: 50%; width: 96px; margin-left: -48px; transform: rotate(-3deg)"></span>
+      <dl class="spec">
+        <div><dt>Status</dt><dd>Concept, UX Gym Ignite program. Not affiliated with Amazon.</dd></div>
+        <div><dt>Role</dt><dd>Product designer</dd></div>
+        <div><dt>Timeline</dt><dd>1 month · July 2025</dd></div>
+        <div><dt>Platform</dt><dd>Amazon India app, Android · Amazon Pay UPI</dd></div>
+        <div><dt>Scope</dt><dd>Interviews · Competitor research · Sketches · UI · Usability tests · Component library</dd></div>
+        <div><dt>Team</dt><dd>Me and Kratika Khandelwal</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ 01 Introduction -->
+<section id="overview" class="case-section" aria-labelledby="overview-title">
+  <div class="case-section-head">
+    <p class="label">01 · Introduction</p>
+    <h2 id="overview-title" class="case-section-title">Paying took a tap. Finding where it went took a <em>scroll.</em></h2>
+  </div>
+  <div class="overview-body">
+    <p class="case-lead">Young professionals and students pay digitally every day, and managing that money is its own daily job. Amazon Pay UPI made payments and bills seamless, but its transactions page didn’t help anyone understand their spending. Over four weeks, Kratika Khandelwal and I designed <span class="pen">Monthly Overview<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path class="accent-stroke" d="M3 12 C50 6 120 5 197 11" fill="none" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>: a way to see and manage spending inside the app, without giving up privacy.</p>
+  </div>
+  <p class="label tray-label">What the transactions page was missing</p>
+  <ol class="gaps">
+    <li class="gap card tilt-static" style="--tilt: -0.6deg"><span class="gap-stamp" aria-hidden="true">Unclear</span><h3>Vague labels</h3><p>A payment said where and how you paid. It never said what the money was for.</p></li>
+    <li class="gap card tilt-static" style="--tilt: 0.5deg"><span class="gap-stamp" aria-hidden="true">Too few</span><h3>Two categories</h3><p>The filter’s category had two options: Amazon.in and Partner merchants.</p></li>
+    <li class="gap card tilt-static" style="--tilt: -0.3deg"><span class="gap-stamp" aria-hidden="true">Missing</span><h3>No search</h3><p>To find one payment, people scrolled and hoped.</p></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 02 Problem statement -->
+<section id="problem" class="case-section" aria-labelledby="problem-title">
+  <div class="case-section-head">
+    <p class="label">02 · Problem statement</p>
+    <h2 id="problem-title" class="case-section-title">People opened it for a discount, then <em>left.</em></h2>
+    <p class="case-section-intro">Amazon Pay was a second payment tool, used when a temporary offer made it worth it. That loop never turns into a habit.</p>
+  </div>
+  <div class="problem-body problem-body--loop">
+    <figure class="loop" aria-labelledby="loop-cap">
+      <div class="loop-stage">
+      <svg class="loop-ring" viewBox="0 0 400 400" aria-hidden="true">
+        <path class="accent-stroke" d="M256.2 60.9 A150 150 0 0 1 339.1 143.8 M340.6 129.9 L339.1 143.8 L328.4 134.8 M339.1 256.2 A150 150 0 0 1 256.2 339.1 M270.1 340.6 L256.2 339.1 L265.2 328.4 M143.8 339.1 A150 150 0 0 1 60.9 256.2 M59.4 270.1 L60.9 256.2 L71.6 265.2 M60.9 143.8 A150 150 0 0 1 143.8 60.9 M129.9 59.4 L143.8 60.9 L134.8 71.6" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <ol class="loop-steps">
+        <li style="--x: 50%; --y: 12.5%">An offer appears</li>
+        <li style="--x: 87.5%; --y: 50%">Pay with Amazon Pay</li>
+        <li style="--x: 50%; --y: 87.5%">The offer ends</li>
+        <li style="--x: 12.5%; --y: 50%">Back to other apps</li>
+      </ol>
+      <p class="loop-core" aria-hidden="true">no reason<br>to stay</p>
+      </div>
+      <figcaption id="loop-cap" class="print-caption">The offer loop</figcaption>
+    </figure>
+    <div class="loop-side">
+      <figure class="statement card card--ruled card--margin tilt-static" style="--tilt: -0.5deg">
+        <p class="label">The problem</p>
+        <p class="statement-text">Without a high-utility reason to return, like seeing their own spending, people keep managing money in fragmented third-party apps. Amazon Pay misses the chance to be a seamless, trustworthy, passive budgeting tool.</p>
+      </figure>
+      <ul class="bar-list">
+        <li><b>Offers</b><span>The only trigger to open the app. When the discount goes, so do the people.</span></li>
+        <li><b>Habit</b><span>What it needs to become: part of how people handle money every day.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 The solution -->
+<section id="solution" class="case-section" aria-labelledby="solution-title">
+  <div class="case-section-head">
+    <p class="label">03 · Dive into the solution</p>
+    <h2 id="solution-title" class="case-section-title">Not a redesign. One feature that brings people <em>back.</em></h2>
+    <p class="case-section-intro">Instead of redesigning everything, we built one high-leverage feature, Passive Budgeting, to move people from discount-chasing to habitual use.</p>
+  </div>
+  <div class="solution-body">
+    <div class="receipt-wrap">
+      <figure class="receipt" aria-labelledby="receipt-title">
+        <p class="receipt-head"><b id="receipt-title">Passive Budgeting</b><span>Amazon Pay · Transactions</span><span>July 2025</span></p>
+        <dl class="receipt-lines">
+          <div><dt>Monthly Overview</dt><dd>Top right, one tap</dd></div>
+          <div><dt>Category tags</dt><dd>On every payment</dd></div>
+          <div><dt>Search bar</dt><dd>Top of the page</dd></div>
+          <div><dt>Full-page filters</dt><dd>Instead of a dropdown</dd></div>
+          <div><dt>Add expense</dt><dd>For spending outside the app</dd></div>
+          <div><dt>Summary alert</dt><dd>Once a month</dd></div>
+        </dl>
+        <p class="receipt-total"><span>Total</span><b>A reason to come back</b></p>
+        <p class="receipt-foot">** No discount required **</p>
+      </figure>
+    </div>
+
+    <!-- The prototype link goes here when it's ready, as an .ink-btn above
+         the route: "Watch the prototype before viewing the screens". -->
+    <nav class="route" aria-labelledby="route-title">
+      <p id="route-title" class="label">The route from here</p>
+      <ol>
+        <li><a href="#journey"><span class="route-num">04</span><span class="route-name">Suman’s evening</span><span class="route-desc">The feature, as one person uses it</span></a></li>
+        <li><a href="#decisions"><span class="route-num">05</span><span class="route-name">How we got there</span><span class="route-desc">Five decisions and what we tried first</span></a></li>
+        <li><a href="#audit"><span class="route-num">06</span><span class="route-name">The original screens</span><span class="route-desc">The old page, marked up</span></a></li>
+        <li><a href="#testing"><span class="route-num">07</span><span class="route-name">User testing</span><span class="route-desc">Six people, two fixes</span></a></li>
+        <li><a href="#edge-cases"><span class="route-num">08</span><span class="route-name">Edge cases</span><span class="route-desc">Adding and deleting your own expenses</span></a></li>
+        <li><a href="#system"><span class="route-num">09</span><span class="route-name">Component library</span><span class="route-desc">Atoms to organisms</span></a></li>
+        <li><a href="#future"><span class="route-num">10</span><span class="route-name">Future scope</span><span class="route-desc">What a second month would add</span></a></li>
+        <li><a href="#learnings"><span class="route-num">11</span><span class="route-name">Learnings</span><span class="route-desc">From challenges to insights</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================================================ 04 Suman's evening -->
+<section id="journey" class="case-section" aria-labelledby="journey-title">
+  <div class="case-section-head">
+    <p class="label">04 · What we designed</p>
+    <h2 id="journey-title" class="case-section-title">The pizza Suman didn’t <em>order.</em></h2>
+    <p class="case-section-intro">One evening, one person, seven screens. The line above them follows how she feels.</p>
+  </div>
+  <!-- Pins and slides sideways as the page scrolls on wide screens with
+       motion; a row to swipe everywhere else (case.js). The mood line is
+       drawn piece by piece: each step draws to the next one's dot. -->
+  <div class="strip strip--mood" data-strip>
+    <div class="strip-stage">
+      <p class="label tray-label">Suman’s evening, step by step</p>
+      <div class="strip-view">
+        <ol class="strip-track">
+          <li class="strip-item" style="--m: 22">
+            <div class="mood" aria-hidden="true"><svg class="mood-line" viewBox="0 0 100 96" preserveAspectRatio="none"><path d="M0 73.7 C45 73.7 55 69.2 100 69.2"/></svg><span class="mood-word">tired</span><b class="mood-dot"></b></div>
+            <p class="strip-note tilt-static" style="--tilt: -1.2deg">Suman is too tired to cook and thinks about a pizza on Swiggy. Then she stops: she has been ordering out too often. Worried, she decides to check what she spends on Swiggy.</p>
+          </li>
+          <li class="strip-item" style="--m: 30">
+            <div class="mood" aria-hidden="true"><svg class="mood-line" viewBox="0 0 100 96" preserveAspectRatio="none"><path d="M0 69.2 C45 69.2 55 40.1 100 40.1"/></svg><span class="mood-word">worried</span><b class="mood-dot"></b></div>
+            <figure class="phone">
+              <div class="phone-print" style="--tilt: -0.8deg"><img src="assets/amazonpay/story-1-home.webp" width="412" height="917" alt="Amazon Pay home: a search bar, Amazon Pay UPI and balance cards, rewards, money transfer shortcuts and offers." loading="lazy" decoding="async"></div>
+              <figcaption><span class="phone-name">01 — Home</span><span class="phone-desc">She guesses her spending summary lives on the transactions page.</span></figcaption>
+            </figure>
+          </li>
+          <li class="strip-item" style="--m: 82">
+            <div class="mood" aria-hidden="true"><svg class="mood-line" viewBox="0 0 100 96" preserveAspectRatio="none"><path d="M0 40.1 C45 40.1 55 75.9 100 75.9"/></svg><span class="mood-word">excited</span><b class="mood-dot"></b></div>
+            <figure class="phone">
+              <div class="phone-print" style="--tilt: 0.6deg"><img src="assets/amazonpay/story-2-transactions.webp" width="412" height="917" alt="The transactions page: every payment with a colored category tag and icon, a search bar, a filter button and a Monthly Overview button." loading="lazy" decoding="async"></div>
+              <figcaption><span class="phone-name">02 — Transactions</span><span class="phone-desc">Colorful tags with icons make every category easy to spot. She can track far more than Swiggy.</span></figcaption>
+            </figure>
+          </li>
+          <li class="strip-item" style="--m: 18">
+            <div class="mood" aria-hidden="true"><svg class="mood-line" viewBox="0 0 100 96" preserveAspectRatio="none"><path d="M0 75.9 C45 75.9 55 59.1 100 59.1"/></svg><span class="mood-word">disappointed</span><b class="mood-dot"></b></div>
+            <figure class="phone">
+              <div class="phone-print" style="--tilt: -0.5deg"><img src="assets/amazonpay/story-3-search.webp" width="412" height="917" alt="Search for “Swiggy”: Swiggy payments from June and May 2025, each tagged Food." loading="lazy" decoding="async"></div>
+              <figcaption><span class="phone-name">03 — Search</span><span class="phone-desc">She types “Swiggy” into the search bar. A long list, just this month.</span></figcaption>
+            </figure>
+          </li>
+          <li class="strip-item" style="--m: 48">
+            <div class="mood" aria-hidden="true"><svg class="mood-line" viewBox="0 0 100 96" preserveAspectRatio="none"><path d="M0 59.1 C45 59.1 55 81.5 100 81.5"/></svg><span class="mood-word">doesn’t stop there</span><b class="mood-dot"></b></div>
+            <figure class="phone">
+              <div class="phone-print" style="--tilt: 0.9deg"><img src="assets/amazonpay/story-4-filter.webp" width="412" height="917" alt="Full-page filters: categories, months, type, amount, payment method and status down the left, Food checked among 22 categories, and Apply and Clear All at the bottom." loading="lazy" decoding="async"></div>
+              <figcaption><span class="phone-name">04 — Filters</span><span class="phone-desc">She filters to every food payment, not just Swiggy.</span></figcaption>
+            </figure>
+          </li>
+          <li class="strip-item" style="--m: 8">
+            <div class="mood" aria-hidden="true"><svg class="mood-line" viewBox="0 0 100 96" preserveAspectRatio="none"><path d="M0 81.5 C45 81.5 55 41.2 100 41.2"/></svg><span class="mood-word">upset</span><b class="mood-dot"></b></div>
+            <figure class="phone">
+              <div class="phone-print" style="--tilt: -0.7deg"><img src="assets/amazonpay/story-5-food.webp" width="412" height="917" alt="Transactions filtered to Food: a Food chip under the search bar, and only Swiggy and Zomato payments listed." loading="lazy" decoding="async"></div>
+              <figcaption><span class="phone-name">05 — Food, all of it</span><span class="phone-desc">She drops the pizza and decides to track her monthly budget.</span></figcaption>
+            </figure>
+          </li>
+          <li class="strip-item" style="--m: 80">
+            <div class="mood" aria-hidden="true"><svg class="mood-line" viewBox="0 0 100 96" preserveAspectRatio="none"><path d="M0 41.2 C45 41.2 55 33.4 100 33.4"/></svg><span class="mood-word">relaxed</span><b class="mood-dot"></b></div>
+            <figure class="phone">
+              <div class="phone-print" style="--tilt: 0.5deg"><img src="assets/amazonpay/story-6-overview.webp" width="412" height="917" alt="Monthly Overview for June: totals spent and received, spending by category, and the Summary Alert switch turned on." loading="lazy" decoding="async"></div>
+              <figcaption><span class="phone-name">06 — Monthly Overview</span><span class="phone-desc">In June the totals and categories are under her limit, because now she checks monthly and in between.</span></figcaption>
+            </figure>
+          </li>
+          <li class="strip-item" style="--m: 94">
+            <div class="mood" aria-hidden="true"><span class="mood-word">relieved</span><b class="mood-dot"></b></div>
+            <figure class="phone">
+              <div class="phone-print" style="--tilt: -0.4deg"><img src="assets/amazonpay/story-7-notification.webp" width="412" height="917" alt="The lock screen with a Monthly Spending Summary notification: a new Monthly Overview report is available." loading="lazy" decoding="async"></div>
+              <figcaption><span class="phone-name">07 — The monthly alert</span><span class="phone-desc">She turns on the toggle. No more remembering to check.</span></figcaption>
+            </figure>
+          </li>
+          <li class="strip-item">
+            <div class="mood" aria-hidden="true"></div>
+            <p class="strip-note strip-note--end tilt-static" style="--tilt: 1deg"><span>This is the retention.</span> People come back every month, or in between, to check their spending. No offer needed.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="strip-meter" aria-hidden="true">
+        <span class="strip-count">01 / 09</span>
+        <i><b></b></i>
+        <span class="strip-hint"><span class="is-scroll">Keep scrolling</span><span class="is-swipe">Swipe</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 How we got there -->
+<section id="decisions" class="case-section" aria-labelledby="decisions-title">
+  <div class="case-section-head">
+    <p class="label">05 · How we got there</p>
+    <h2 id="decisions-title" class="case-section-title">Five decisions, and what changed our <em>minds.</em></h2>
+    <p class="case-section-intro">Each screen above was argued for. These are the five calls behind them, with what we tried first and how each held up in testing.</p>
+  </div>
+
+  <div class="decisions">
+
+    <!-- Decision 1: where Monthly Overview lives. Four iterations in a row. -->
+    <article class="decision" aria-labelledby="d1-title">
+      <div class="decision-head">
+        <p class="label">Decision 1 of 5 · Placement</p>
+        <h3 id="d1-title" class="decision-title">Why Monthly Overview lives on the transactions page, not the <em>homepage.</em></h3>
+        <div class="twofold card">
+          <p><span class="label">Strategic</span>Raise retention with this feature.</p>
+          <p><span class="label">Tactical</span>Place it where it stays visible, every time.</p>
+        </div>
+      </div>
+
+      <ol class="trail">
+        <li class="trail-step">
+          <p class="trail-label"><span class="label">Iteration 1</span><span class="stamp-word">tried</span></p>
+          <figure class="phone">
+            <div class="phone-print" style="--tilt: -0.8deg"><img src="assets/amazonpay/place-1-banner.webp" width="360" height="747" alt="Iteration 1, part sketch: a large banner on the Amazon Pay homepage reading “Pay &amp; track your monthly expenses” with a Monthly Expense Summary button." loading="lazy" decoding="async"></div>
+            <figcaption><span class="phone-name">A homepage banner</span><span class="phone-desc">A big button should be easy to find. We expected better visibility and quick access.</span></figcaption>
+          </figure>
+        </li>
+        <li class="trail-step">
+          <p class="trail-label"><span class="label">Iteration 2</span><span class="stamp-word">tried</span></p>
+          <figure class="phone">
+            <div class="phone-print" style="--tilt: 0.6deg"><img src="assets/amazonpay/place-2-button.webp" width="360" height="747" alt="Iteration 2: the banner removed, and a Monthly Expense Summary button fixed at the top of the homepage, beside the search." loading="lazy" decoding="async"></div>
+            <figcaption><span class="phone-name">A button at the top</span><span class="phone-desc">Paytm puts newly added features in buttons at the top. We swapped the banner for a static one.</span></figcaption>
+          </figure>
+          <figure class="polaroid tilt-static" style="--tilt: -3deg">
+            <span class="tape" style="top: -10px; left: 50%; width: 60px; margin-left: -30px; transform: rotate(4deg)"></span>
+            <img src="assets/amazonpay/ref-paytm-button.webp" width="360" height="217" alt="Reference: the top of the Paytm app, with a Free Credit Card button beside the profile and a Welcome Back offer banner." loading="lazy" decoding="async">
+            <figcaption>Paytm, top of the app</figcaption>
+          </figure>
+        </li>
+        <li class="trail-step">
+          <p class="trail-label"><span class="label">Iteration 3</span><span class="stamp-word">moved</span></p>
+          <figure class="phone">
+            <div class="phone-print phone-print--sketch" style="--tilt: -0.5deg"><img src="assets/amazonpay/place-3-sketch.webp" width="360" height="708" alt="Iteration 3, sketch: Your Transactions with a search field, All and Cashbacks tabs, a filter icon and a round summary icon beside them, and Total Spent and Total Received above the list." loading="lazy" decoding="async"></div>
+            <figcaption><span class="phone-name">Beside the tabs, on Transactions</span><span class="phone-desc">Paytm’s button rotates through promotions. Our goal wasn’t discovery, it was coming back. After research, our mentor, peer reviews and our own analysis, it moved here, not hidden in filters.</span></figcaption>
+          </figure>
+        </li>
+        <li class="trail-step is-kept">
+          <p class="trail-label"><span class="label">Iteration 4</span><span class="stamp-word">kept</span></p>
+          <figure class="phone">
+            <div class="phone-print" style="--tilt: 0.7deg">
+              <div class="marked">
+                <img src="assets/amazonpay/place-4-final.webp" width="348" height="773" alt="Iteration 4, final: the Transactions title with a Monthly Overview button at the top right, a search bar and a filter button below." loading="lazy" decoding="async">
+                <span class="ring" style="left: 76%; top: 14.8%; width: 48%; aspect-ratio: 100 / 30; --d: .6s" aria-hidden="true"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path class="draw ring-path" pathLength="1" d="M52 3 C80 3 97 10 97 22 C97 34 78 41 50 41 C22 41 3 34 3 22 C3 10 20 3 56 4"/></svg></span>
+              </div>
+            </div>
+            <figcaption><span class="phone-name">Top right, in words</span><span class="phone-desc">The new layout put it top right: in reach and clearly visible. In interviews nobody understood the icon, so it became text.</span></figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <div class="decision-foot">
+        <figure class="funnel" aria-labelledby="funnel-cap">
+          <p class="funnel-start">Where should it live?</p>
+          <svg class="funnel-fan" viewBox="0 0 80 150" preserveAspectRatio="none" aria-hidden="true"><path d="M2 75 C40 75 40 25 78 25 M2 75 L78 75 M2 75 C40 75 40 125 78 125"/></svg>
+          <ul class="funnel-options">
+            <li><s>Banners</s></li>
+            <li><s>Buttons</s></li>
+            <li><s>Homepage cards</s></li>
+          </ul>
+          <svg class="funnel-fan" viewBox="0 0 80 150" preserveAspectRatio="none" aria-hidden="true"><path d="M2 25 C40 25 40 75 78 75 M2 75 L78 75 M2 125 C40 125 40 75 78 75"/></svg>
+          <p class="funnel-end">One fixed place on the transactions page</p>
+          <figcaption id="funnel-cap" class="label">Divergent, then convergent</figcaption>
+        </figure>
+        <p class="helped"><span class="helped-tag">How it helped</span>In usability tests, people found the Monthly Overview button easily and quickly, and used it to check their summary.</p>
+      </div>
+    </article>
+
+    <!-- Decision 2: the filter, dropdown to full page. -->
+    <article class="decision" aria-labelledby="d2-title">
+      <div class="decision-head">
+        <p class="label">Decision 2 of 5 · Filters</p>
+        <h3 id="d2-title" class="decision-title">Why the filter dropdown became a full <em>page.</em></h3>
+        <p class="decision-intro">Tapping outside the dropdown didn’t close it. It opened the payment underneath. Not a bug: a usability issue.</p>
+      </div>
+
+      <div class="compare">
+        <figure class="phone">
+          <p class="label">Original</p>
+          <div class="phone-print" style="--tilt: -0.6deg">
+            <div class="marked">
+              <img src="assets/amazonpay/filter-0-dropdown.webp" width="360" height="733" alt="The original filter: a dropdown over the right two-thirds of Your Transactions, with payment mode, status, category and timeline, and the payments still showing on the left." loading="lazy" decoding="async">
+              <span class="tap" style="--x: 17%; --y: 47%" aria-hidden="true"></span>
+              <span class="mark-note" style="--x: 3%; --y: 56%" aria-hidden="true">tap outside…<br>opens a payment</span>
+            </div>
+          </div>
+          <figcaption><span class="phone-name">A dropdown</span><span class="phone-desc">No close button, no clear space to tap outside.</span></figcaption>
+        </figure>
+        <span class="pen-arrow" aria-hidden="true"><svg viewBox="0 0 64 28"><path class="accent-stroke" d="M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <figure class="phone">
+          <p class="label">Iteration 1</p>
+          <div class="phone-print phone-print--sketch" style="--tilt: 0.5deg">
+            <div class="marked">
+              <img src="assets/amazonpay/filter-1-sketch.webp" width="360" height="708" alt="Iteration 1, sketch: the same dropdown with Close and Apply buttons squeezed in at its bottom." loading="lazy" decoding="async">
+              <span class="ring" style="left: 70%; top: 59.5%; width: 52%; aspect-ratio: 100 / 34; --d: .6s" aria-hidden="true"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path class="draw ring-path" pathLength="1" d="M52 3 C80 3 97 10 97 22 C97 34 78 41 50 41 C22 41 3 34 3 22 C3 10 20 3 56 4"/></svg></span>
+              <span class="mark-note" style="--x: 40%; --y: 66%" aria-hidden="true">cramped</span>
+            </div>
+          </div>
+          <figcaption><span class="phone-name">Close and Apply inside</span><span class="phone-desc">Both buttons in that space felt cluttered and hard to hit, especially for larger fingers or accessibility needs.</span></figcaption>
+        </figure>
+        <span class="pen-arrow" aria-hidden="true"><svg viewBox="0 0 64 28"><path class="accent-stroke" d="M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <figure class="phone is-now">
+          <p class="label">Final</p>
+          <div class="phone-print" style="--tilt: -0.4deg"><img src="assets/amazonpay/filter-2-full-page.webp" width="348" height="773" alt="The final filter, a full page: filter groups down the left, checkboxes for each category on the right, and Apply and Clear All buttons across the bottom." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">A full page</span><span class="phone-desc">A dropdown wasn’t the right format for this at all.</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="refs">
+        <div class="refs-prints">
+          <figure class="polaroid tilt-static" style="--tilt: -2.5deg">
+            <span class="tape" style="top: -10px; left: 50%; width: 60px; margin-left: -30px; transform: rotate(-4deg)"></span>
+            <img src="assets/amazonpay/ref-myntra-filters.webp" width="360" height="780" alt="Reference: Myntra’s full-page filters, with groups such as size, color, brand and categories on the left, options on the right, and Close and Apply at the bottom." loading="lazy" decoding="async">
+            <figcaption>Myntra</figcaption>
+          </figure>
+          <figure class="polaroid tilt-static" style="--tilt: 2deg">
+            <span class="tape" style="top: -10px; left: 50%; width: 60px; margin-left: -30px; transform: rotate(3deg)"></span>
+            <img src="assets/amazonpay/ref-phonepe-filters.webp" width="360" height="780" alt="Reference: PhonePe’s full-page filters in dark mode, with months, categories, instrument and status on the left and months to tick on the right." loading="lazy" decoding="async">
+            <figcaption>PhonePe</figcaption>
+          </figure>
+        </div>
+        <div class="refs-body">
+          <p class="label">What competitor research showed: full-page layouts</p>
+          <ul class="checks">
+            <li>A dedicated space to choose, with no accidental taps on the payments below.</li>
+            <li>More room for larger fingers and smaller screens.</li>
+            <li>Room to grow. A dropdown gets cramped fast; a full page scales with more filters.</li>
+          </ul>
+          <p class="helped"><span class="helped-tag">How it helped</span>In usability tests people chose filters easily and confidently. No more accidental taps, and the flow felt smooth.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Decision 3: search on top, by Jakob's Law. -->
+    <article class="decision" aria-labelledby="d3-title">
+      <div class="decision-head">
+        <p class="label">Decision 3 of 5 · Search</p>
+        <h3 id="d3-title" class="decision-title">Why there’s a search bar, and why it sits at the <em>top.</em></h3>
+        <p class="decision-intro">People often go back to a payment to verify or confirm it. Without search, finding one meant scrolling endlessly.</p>
+      </div>
+
+      <div class="search-body">
+        <div class="compare compare--two">
+          <figure class="phone is-was">
+            <p class="label">Original</p>
+            <div class="phone-print" style="--tilt: -0.6deg">
+              <div class="marked">
+                <img src="assets/amazonpay/tx-original.webp" width="360" height="733" alt="The original Your Transactions page: tabs and a filter, then a long list of “Paid on Amazon” payments with no search." loading="lazy" decoding="async">
+              </div>
+            </div>
+            <figcaption><span class="phone-name">No search</span><span class="phone-desc">Scroll, and hope it’s there.</span></figcaption>
+          </figure>
+          <span class="pen-arrow" aria-hidden="true"><svg viewBox="0 0 64 28"><path class="accent-stroke" d="M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <figure class="phone is-now">
+            <p class="label">Final</p>
+            <div class="phone-print" style="--tilt: 0.5deg">
+              <div class="marked">
+                <img src="assets/amazonpay/search-final.webp" width="348" height="773" alt="The final transactions page with a search bar, “Search your payment”, right under the title, and a filter button beside it." loading="lazy" decoding="async">
+                <span class="ring" style="left: 41.6%; top: 23.5%; width: 84%; aspect-ratio: 100 / 22; --d: .6s" aria-hidden="true"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path class="draw ring-path" pathLength="1" d="M52 3 C80 3 97 10 97 22 C97 34 78 41 50 41 C22 41 3 34 3 22 C3 10 20 3 56 4"/></svg></span>
+              </div>
+            </div>
+            <figcaption><span class="phone-name">Search, at the top</span><span class="phone-desc">Where people already expect it.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="law card card--ruled tilt-static" style="--tilt: 0.6deg">
+          <span class="tape" style="top: -12px; left: 50%; width: 88px; margin-left: -44px; transform: rotate(-3deg)"></span>
+          <p class="label">The lens</p>
+          <p class="law-name">Jakob’s Law</p>
+          <p class="law-text">People expect similar functions in similar places across the apps they use. On Google Pay, PhonePe and even social apps, search is at the top. Anywhere else would only confuse.</p>
+          <ul class="lookalikes" aria-label="Search sits at the top in">
+            <li><span class="mini" aria-hidden="true"><i></i></span>Google Pay</li>
+            <li><span class="mini" aria-hidden="true"><i></i></span>PhonePe</li>
+            <li><span class="mini" aria-hidden="true"><i></i></span>Social apps</li>
+          </ul>
+          <p class="helped"><span class="helped-tag">How it helped</span>Feedback said this small addition made the whole page feel smarter and more usable.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Decision 4: add expense, from the transactions page. -->
+    <article class="decision" aria-labelledby="d4-title">
+      <div class="decision-head">
+        <p class="label">Decision 4 of 5 · Add expense</p>
+        <h3 id="d4-title" class="decision-title">Why you add your own expenses from the transactions <em>page.</em></h3>
+        <p class="decision-intro">People told us how they track spending today. So we asked: what if they could add what they spend outside Amazon Pay, right here?</p>
+      </div>
+
+      <div class="add-body">
+        <figure class="diary card card--margin tilt-static" style="--tilt: -1deg">
+          <figcaption class="label">What people told us they do today</figcaption>
+          <ul class="diary-lines">
+            <li>expenses → notes, a diary, a budgeting app</li>
+            <li>the total? by hand, too</li>
+            <li>slow. boring.</li>
+            <li>and sometimes… forgot to add it</li>
+          </ul>
+        </figure>
+
+        <div class="paths">
+          <p class="label">Where could the button go?</p>
+          <div class="path is-crossed">
+            <ol class="path-steps"><li>Transactions</li><li>Monthly Overview</li><li>Add expense</li></ol>
+            <p class="path-verdict">On the summary page: a multi-step process</p>
+          </div>
+          <div class="path is-kept">
+            <ol class="path-steps"><li>Transactions</li><li>Add expense</li></ol>
+            <p class="path-verdict">On the transactions page: the fewest steps</p>
+          </div>
+        </div>
+
+        <figure class="phone">
+          <div class="phone-print" style="--tilt: 0.8deg">
+            <div class="marked">
+              <img src="assets/amazonpay/add-final.webp" width="348" height="773" alt="The transactions page with a round yellow add button at the bottom right, above the navigation bar." loading="lazy" decoding="async">
+              <span class="ring" style="left: 89.5%; top: 84.2%; width: 22%; aspect-ratio: 1; --d: .6s" aria-hidden="true"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path class="draw ring-path" pathLength="1" d="M52 3 C80 3 97 10 97 22 C97 34 78 41 50 41 C22 41 3 34 3 22 C3 10 20 3 56 4"/></svg></span>
+            </div>
+          </div>
+          <figcaption><span class="phone-name">One button, one tap</span><span class="phone-desc">Add an expense where the payments already are.</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Decision 5: category tags, from people's own notes. -->
+    <article class="decision" aria-labelledby="d5-title">
+      <div class="decision-head">
+        <p class="label">Decision 5 of 5 · Category tags</p>
+        <h3 id="d5-title" class="decision-title">Why every payment got a category <em>tag.</em></h3>
+        <p class="decision-intro">We didn’t start with this idea. It came up in interviews, when several people said they track spending in notes.</p>
+      </div>
+
+      <div class="tags-body">
+        <figure class="phone">
+          <div class="phone-print" style="--tilt: -0.6deg">
+            <div class="marked">
+              <img src="assets/amazonpay/tags-final.webp" width="348" height="773" alt="The final transactions page: each payment shows the merchant, date and time, the payment method and a colored category tag such as Food, Shopping or Transfers." loading="lazy" decoding="async">
+              <span class="pin is-crossed" style="--x: 53%; --y: 37.4%" aria-hidden="true">1</span>
+              <span class="pin is-crossed" style="--x: 81%; --y: 41.6%" aria-hidden="true">2</span>
+              <span class="pin" style="--x: 51.5%; --y: 42.8%" aria-hidden="true">3</span>
+            </div>
+          </div>
+          <figcaption><span class="phone-name">Three places we tried</span><span class="phone-desc">The pen marks show where.</span></figcaption>
+        </figure>
+
+        <div class="tags-side">
+          <div class="tags-source">
+            <figure class="scrap tilt-static" style="--tilt: -2deg">
+              <p class="scrap-line">Food – ₹700</p>
+              <p class="scrap-line">Shopping – ₹4,000</p>
+              <figcaption class="label">How people noted it</figcaption>
+            </figure>
+            <span class="pen-arrow" aria-hidden="true"><svg viewBox="0 0 64 28"><path class="accent-stroke" d="M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <figure class="polaroid polaroid--wide tilt-static" style="--tilt: 1.5deg">
+              <span class="tape" style="top: -10px; left: 50%; width: 60px; margin-left: -30px; transform: rotate(-3deg)"></span>
+              <img src="assets/amazonpay/ref-paytm-tags.webp" width="360" height="391" alt="Reference: Paytm’s payment history, where a received payment carries a Transfers tag." loading="lazy" decoding="async">
+              <figcaption>Paytm: a tag on every payment</figcaption>
+            </figure>
+          </div>
+
+          <ol class="places">
+            <li class="is-crossed"><span class="places-num" aria-hidden="true">1</span><p><b>Next to the merchant name.</b> Long names made it crowded and visually messy.</p></li>
+            <li class="is-crossed"><span class="places-num" aria-hidden="true">2</span><p><b>On the right of the card.</b> The arrow and the amount were already there. Too busy.</p></li>
+            <li class="is-kept"><span class="places-num" aria-hidden="true">3</span><p><b>Under the payment method.</b> The layout stays clean, with the clarity people needed.</p></li>
+          </ol>
+
+          <div class="law law--small card tilt-static" style="--tilt: -0.5deg">
+            <p class="label">The lens</p>
+            <p class="law-name">Recognize rather than recall</p>
+            <p class="law-text">Colorful tags and icons let people see each payment’s category instead of remembering it.</p>
+          </div>
+          <p class="helped"><span class="helped-tag">How it helped</span>In testing, people understood what each payment was for right away: no tapping, no guessing.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================================================ 06 The original screens -->
+<section id="audit" class="case-section" aria-labelledby="audit-title">
+  <div class="case-section-head">
+    <p class="label">06 · The original screens</p>
+    <h2 id="audit-title" class="case-section-title">The page we started from, marked <em>up.</em></h2>
+    <p class="case-section-intro">The existing transactions page and its filter dropdown, as Amazon Pay shipped them, with our notes.</p>
+  </div>
+
+  <p class="label tray-label">Transactions page</p>
+  <div class="audit">
+    <ol class="audit-notes">
+      <li style="--n: '1'"><b>Tabs.</b> Refunds and cashbacks get their own tabs, but they take extra space on this screen.</li>
+      <li style="--n: '4'"><b>Transaction card.</b> Platform, payment mode, date and time, two kinds of amount. No category.</li>
+    </ol>
+    <figure class="phone audit-phone">
+      <div class="phone-print" style="--tilt: -0.4deg">
+        <div class="marked">
+          <img src="assets/amazonpay/audit-transactions.webp" width="412" height="917" alt="The original Your Transactions page, dimmed, with four areas lit: the All, Refunds and Cashbacks tabs, the Filter button, the open filter dropdown, and one transaction card." loading="lazy" decoding="async">
+          <span class="pin" style="--x: 56%; --y: 15%" aria-hidden="true">1</span>
+          <span class="pin" style="--x: 88%; --y: 14.4%" aria-hidden="true">2</span>
+          <span class="pin" style="--x: 45%; --y: 66%" aria-hidden="true">3</span>
+          <span class="pin" style="--x: 64%; --y: 82%" aria-hidden="true">4</span>
+        </div>
+      </div>
+    </figure>
+    <ol class="audit-notes">
+      <li style="--n: '2'"><b>Filter.</b> Several ways to filter, but category has two options: Amazon.in and Partner merchants. The dropdown arrow isn’t aligned.</li>
+      <li style="--n: '3'"><b>No way out.</b> No close button and no clear space to tap outside. Tap outside and you land on a payment’s detail page.</li>
+    </ol>
+  </div>
+
+  <p class="label tray-label tray-label--next">Filter dropdown, after it closes</p>
+  <div class="compare compare--two compare--audit">
+    <figure class="phone">
+      <div class="phone-print" style="--tilt: 0.5deg"><img src="assets/amazonpay/audit-filter-closed.webp" width="412" height="917" alt="The transactions page, dimmed, with the Filter button lit: it reads Filter (1) inside an outline." loading="lazy" decoding="async"></div>
+      <figcaption><span class="phone-name">After closing</span><span class="phone-desc">The filter shows an outline.</span></figcaption>
+    </figure>
+    <span class="pen-arrow" aria-hidden="true"><svg viewBox="0 0 64 28"><path class="accent-stroke" d="M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <figure class="phone">
+      <div class="phone-print" style="--tilt: -0.6deg"><img src="assets/amazonpay/audit-filter-tapped.webp" width="412" height="917" alt="The same page after a tap outside: the Filter button now reads Filter (2) and its outline is gone." loading="lazy" decoding="async"></div>
+      <figcaption><span class="phone-name">After a tap outside</span><span class="phone-desc">The outline suddenly disappears.</span></figcaption>
+    </figure>
+  </div>
+  <p class="audit-close">Each of these was a chance to <span class="pen">improve retention<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path class="accent-stroke" d="M3 12 C50 6 120 5 197 11" fill="none" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span> with a smoother experience.</p>
+</section>
+
+<!-- ============================================================ 07 User testing -->
+<section id="testing" class="case-section" aria-labelledby="testing-title">
+  <div class="case-section-head">
+    <p class="label">07 · User testing</p>
+    <h2 id="testing-title" class="case-section-title">Small things with a big <em>impact.</em></h2>
+  </div>
+  <div class="overview-body">
+    <p class="case-lead">We spoke with <span class="pen">6 people aged 20 to 35<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path class="accent-stroke" d="M3 12 C50 6 120 5 197 11" fill="none" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span> who manage a budget online or offline, mostly students and skilled professionals.</p>
+  </div>
+  <p class="label tray-label">Two glimpses</p>
+  <div class="tests">
+    <article class="test card card--margin tilt-static" style="--tilt: -0.5deg" aria-labelledby="test-1">
+      <span class="tape" style="top: -12px; left: 60px; width: 84px; transform: rotate(-4deg)"></span>
+      <p class="label">Participant · Software engineer</p>
+      <h3 id="test-1" class="test-pain">“What does this tag mean?”</h3>
+      <p class="test-line">Couldn’t tell what the “Manual” tag meant.</p>
+      <div class="test-shots">
+        <figure><p class="label">Before</p><img src="assets/amazonpay/test-tag-before.webp" width="202" height="68" alt="Before: a Myntra payment with a Shopping tag and a small blue tag reading “Manual”." loading="lazy" decoding="async"></figure>
+        <span class="pen-arrow" aria-hidden="true"><svg viewBox="0 0 64 28"><path class="accent-stroke" d="M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <figure class="is-now"><p class="label">After</p><img src="assets/amazonpay/test-tag-after.webp" width="202" height="66" alt="After: the blue tag reads “Manually added”." loading="lazy" decoding="async"></figure>
+      </div>
+      <p class="test-fix"><b>Fix:</b> “Manual” became “Manually added”.</p>
+    </article>
+    <article class="test card card--margin tilt-static" style="--tilt: 0.6deg" aria-labelledby="test-2">
+      <span class="tape" style="top: -12px; right: 60px; width: 84px; transform: rotate(3deg)"></span>
+      <p class="label">Participant · College student</p>
+      <h3 id="test-2" class="test-pain">“Which year is this?”</h3>
+      <p class="test-line">Didn’t see the year beside the months.</p>
+      <div class="test-shots">
+        <figure><p class="label">Before</p><img src="assets/amazonpay/test-year-before.webp" width="194" height="68" alt="Before: Monthly Overview with the year 2025 in thin, light text beside the months." loading="lazy" decoding="async"></figure>
+        <span class="pen-arrow" aria-hidden="true"><svg viewBox="0 0 64 28"><path class="accent-stroke" d="M3 16 C20 9 38 9 58 14 M48 6 L59 14 L49 22" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <figure class="is-now"><p class="label">After</p><img src="assets/amazonpay/test-year-after.webp" width="194" height="68" alt="After: the year 2025 in bold." loading="lazy" decoding="async"></figure>
+      </div>
+      <p class="test-fix"><b>Fix:</b> the year went from regular to bold, so it reads.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ 08 Edge cases -->
+<section id="edge-cases" class="case-section" aria-labelledby="edge-title">
+  <div class="case-section-head">
+    <p class="label">08 · Edge cases</p>
+    <h2 id="edge-title" class="case-section-title">What if the money went somewhere <em>else?</em></h2>
+    <p class="case-section-intro">Two closely related user stories: adding spending from outside Amazon Pay, and deleting an expense added by mistake.</p>
+  </div>
+
+  <div class="stories">
+    <article class="story" aria-labelledby="story-1">
+      <div class="story-card card card--ruled card--margin tilt-static" style="--tilt: -0.6deg">
+        <p class="label">User story 1 · 4 steps</p>
+        <h3 id="story-1" class="story-title">As a user, I should be able to add outside expenses.</h3>
+      </div>
+      <ol class="phones flow">
+        <li><figure class="phone">
+          <div class="phone-print" style="--tilt: -0.6deg"><img src="assets/amazonpay/edge-add-1.webp" width="348" height="773" alt="Step 1: the transactions page with the round add button at the bottom right." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">Step 1 — Transactions</span><span class="phone-desc">Add spending that happened outside Amazon Pay.</span></figcaption>
+        </figure></li>
+        <li><figure class="phone">
+          <div class="phone-print" style="--tilt: 0.5deg"><img src="assets/amazonpay/edge-add-2.webp" width="348" height="773" alt="Step 2: an Add Expense sheet with empty fields for amount, category, payment method, date and an optional message." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">Step 2 — Add expense</span><span class="phone-desc">Every detail in one sheet.</span></figcaption>
+        </figure></li>
+        <li><figure class="phone">
+          <div class="phone-print" style="--tilt: -0.4deg"><img src="assets/amazonpay/edge-add-3.webp" width="348" height="773" alt="Step 2, filled in: 7,928, Shopping, Cash, a date still to pick, and the Add button." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">Step 2 — Filled in</span><span class="phone-desc">Then Add.</span></figcaption>
+        </figure></li>
+        <li><figure class="phone">
+          <div class="phone-print" style="--tilt: 0.7deg"><img src="assets/amazonpay/edge-add-4.webp" width="348" height="773" alt="Step 3: a Success screen with a large check mark, “The expense has been successfully added to the transaction list”, and Continue." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">Step 3 — Success</span><span class="phone-desc">A clear confirmation, then Continue.</span></figcaption>
+        </figure></li>
+        <li><figure class="phone">
+          <div class="phone-print" style="--tilt: -0.5deg"><img src="assets/amazonpay/edge-add-5.webp" width="348" height="773" alt="Step 4: the new Myntra payment of ₹7,928 in the list, paid in cash, with a Shopping tag, a blue Manually Added badge, and Edit and Delete links." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">Step 4 — In the list</span><span class="phone-desc">A blue badge marks it as manually added.</span></figcaption>
+        </figure></li>
+      </ol>
+    </article>
+
+    <article class="story" aria-labelledby="story-2">
+      <div class="story-card card card--ruled card--margin tilt-static" style="--tilt: 0.5deg">
+        <p class="label">User story 2 · 2 steps</p>
+        <h3 id="story-2" class="story-title">As a user, I should be able to delete wrong expenses.</h3>
+      </div>
+      <ol class="phones flow">
+        <li><figure class="phone">
+          <div class="phone-print" style="--tilt: 0.6deg"><img src="assets/amazonpay/edge-add-5.webp" width="348" height="773" alt="Step 1: the manually added payment with its Edit and Delete links." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">Step 1 — Delete</span><span class="phone-desc">Remove an expense added by mistake.</span></figcaption>
+        </figure></li>
+        <li><figure class="phone">
+          <div class="phone-print" style="--tilt: -0.5deg"><img src="assets/amazonpay/edge-delete-1.webp" width="348" height="773" alt="Step 2: a Confirmation pop-up, “Are you sure you want to delete this entry?”, with Cancel and Yes, Delete." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">Step 2 — Confirm</span><span class="phone-desc">One check before it goes.</span></figcaption>
+        </figure></li>
+        <li><figure class="phone">
+          <div class="phone-print" style="--tilt: 0.4deg"><img src="assets/amazonpay/edge-delete-2.webp" width="348" height="773" alt="The transactions page again, without the deleted entry." loading="lazy" decoding="async"></div>
+          <figcaption><span class="phone-name">Done</span><span class="phone-desc">The list, without it.</span></figcaption>
+        </figure></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ 09 Component library -->
+<section id="system" class="case-section" aria-labelledby="system-title">
+  <div class="case-section-head">
+    <p class="label">09 · Component library</p>
+    <h2 id="system-title" class="case-section-title">Atoms, molecules, organisms. One small <em>system.</em></h2>
+    <p class="case-section-intro">An organized component library, inspired by the atomic design model, so every screen draws from the same parts.</p>
+  </div>
+
+  <ol class="atomic">
+    <li class="sheet-item">
+      <figure class="board print tilt-static" style="--tilt: -0.6deg">
+        <span class="tape" style="top: -11px; left: 50%; width: 76px; margin-left: -38px; transform: rotate(-4deg)"></span>
+        <img src="assets/amazonpay/ds-atoms.webp" width="795" height="783" alt="Atoms: system icons, the Amazon Pay logo, a filter button, category icons, check marks and the category tags Food, Transfers, Shopping, Groceries, Entertainment, Travel and Fuel." loading="lazy" decoding="async">
+      </figure>
+      <p class="sheet-caption"><span class="sheet-code">A</span>Atoms: icons, tags, the smallest parts</p>
+    </li>
+    <li class="sheet-item">
+      <figure class="board print tilt-static" style="--tilt: 0.5deg">
+        <span class="tape" style="top: -11px; left: 50%; width: 76px; margin-left: -38px; transform: rotate(3deg)"></span>
+        <img src="assets/amazonpay/ds-molecules.webp" width="795" height="783" alt="Molecules: dropdowns, search fields, radio buttons, checkboxes, switches, the Monthly Overview button and the add buttons, each in its states." loading="lazy" decoding="async">
+      </figure>
+      <p class="sheet-caption"><span class="sheet-code">B</span>Molecules: inputs and buttons, in every state</p>
+    </li>
+    <li class="sheet-item">
+      <figure class="board print tilt-static" style="--tilt: -0.4deg">
+        <span class="tape" style="top: -11px; left: 50%; width: 76px; margin-left: -38px; transform: rotate(-2deg)"></span>
+        <img src="assets/amazonpay/ds-organisms.webp" width="795" height="783" alt="Organisms: the transaction card, the Summary Alert and manual-expense reminder settings, and a category spending row." loading="lazy" decoding="async">
+      </figure>
+      <p class="sheet-caption"><span class="sheet-code">C</span>Organisms: the transaction card and settings rows</p>
+    </li>
+  </ol>
+
+  <p class="label tray-label tray-label--next">Styles: text, color and the Amazon Ember type family</p>
+  <ol class="sheets sheets--styles">
+    <li class="sheet-item">
+      <figure class="board print tilt-static" style="--tilt: 0.4deg">
+        <img src="assets/amazonpay/ds-styles.webp" width="795" height="783" alt="Text and color styles as Figma variables: heading, label, body, button and placeholder text styles, and named colors from dark black to yellow." loading="lazy" decoding="async">
+      </figure>
+      <p class="sheet-caption"><span class="sheet-code">D</span>Text &amp; color styles</p>
+    </li>
+    <li class="sheet-item">
+      <figure class="board print tilt-static" style="--tilt: -0.5deg">
+        <img src="assets/amazonpay/ds-font.webp" width="795" height="783" alt="The type scale in Amazon Ember: headings from 26 px down to 20 px, and body styles from 18 px down to 11 px." loading="lazy" decoding="async">
+      </figure>
+      <p class="sheet-caption"><span class="sheet-code">E</span>Font family: Amazon Ember</p>
+    </li>
+    <li class="sheet-item">
+      <figure class="board print tilt-static" style="--tilt: 0.6deg">
+        <img src="assets/amazonpay/ds-colors.webp" width="795" height="783" alt="The color palette: primary black, white and yellow; secondary darks, red, orange, amber, green and blues; light tertiary tints; greys; and a shadow." loading="lazy" decoding="async">
+      </figure>
+      <p class="sheet-caption"><span class="sheet-code">F</span>Color palette</p>
+    </li>
+  </ol>
+
+  <p class="label tray-label tray-label--next">The principles behind it</p>
+  <ol class="reasons reasons--two">
+    <li><span class="reason-name">Clarity in content types</span><span class="reason-text">Color-coded tags and clean icons make content recognizable at once.</span></li>
+    <li><span class="reason-name">Affordance</span><span class="reason-text">Switches, radio buttons and category pills look tappable.</span></li>
+    <li><span class="reason-name">Variants</span><span class="reason-text">Toggles, checkboxes, radios and buttons show their states, for consistency and fast iteration.</span></li>
+    <li><span class="reason-name">Visual hierarchy</span><span class="reason-text">Calls to action use size, color contrast and label weight to draw focus.</span></li>
+    <li><span class="reason-name">Responsive components</span><span class="reason-text">Auto layout lets inputs and buttons adapt to long or short content.</span></li>
+    <li><span class="reason-name">Even spacing</span><span class="reason-text">Consistent padding and alignment; text and icons balanced both ways.</span></li>
+    <li><span class="reason-name">Clean cards</span><span class="reason-text">Spacing and alignment separate metadata, icons and price on every card.</span></li>
+    <li><span class="reason-name">Reusability</span><span class="reason-text">Search bars, tags, radios: everything is a component, so the system stays coherent.</span></li>
+    <li><span class="reason-name">Styles</span><span class="reason-text">System-wide color tokens and text styles, used the same way on labels, buttons and badges.</span></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 10 Future scope -->
+<section id="future" class="case-section" aria-labelledby="future-title">
+  <div class="case-section-head">
+    <p class="label">10 · Future scope</p>
+    <h2 id="future-title" class="case-section-title">Ideas the month didn’t have room <em>for.</em></h2>
+    <p class="case-section-intro">We had more ideas while mapping the journey than time to build them. With more time, these come next.</p>
+  </div>
+  <div class="backlog">
+    <section class="backlog-col" aria-labelledby="future-1">
+      <h3 id="future-1" class="label">Navigation &amp; visibility</h3>
+      <p class="sticky tilt-static" style="--tilt: -1.5deg">Once people know Monthly Overview, move it into the menu. On scroll, search collapses to an icon with the filter beside it, so more payments fit.</p>
+      <p class="sticky tilt-static" style="--tilt: 1.2deg">If category tags leave the filter, it has fewer options. Then a bottom sheet beats a full page.</p>
+    </section>
+    <section class="backlog-col" aria-labelledby="future-2">
+      <h3 id="future-2" class="label">Clarity &amp; information depth</h3>
+      <p class="sticky tilt-static" style="--tilt: 1deg">Paid and received side by side in Spend by Category, so the separate category page isn’t needed.</p>
+      <p class="sticky tilt-static" style="--tilt: -1.3deg">Add Paid, Received and Number of transactions to Spend by Category.</p>
+    </section>
+    <section class="backlog-col" aria-labelledby="future-3">
+      <h3 id="future-3" class="label">Consistency &amp; recognition</h3>
+      <p class="sticky tilt-static" style="--tilt: -0.8deg">One color for every transaction amount, for a more consistent look.</p>
+      <p class="sticky tilt-static" style="--tilt: 1.4deg">Category tags as tabs on the transactions page, not only in filters: recognize rather than recall.</p>
+    </section>
+  </div>
+</section>
+
+<!-- ============================================================ 11 Learnings -->
+<section id="learnings" class="case-section" aria-labelledby="learnings-title">
+  <div class="case-section-head">
+    <p class="label">11 · Learnings</p>
+    <h2 id="learnings-title" class="case-section-title">From challenges to <em>insights.</em></h2>
+  </div>
+  <ol class="lessons">
+    <li class="lesson card" style="--tilt: -0.6deg"><h3>Friction costs trust</h3><p>The filter dropdown didn’t behave as expected and sent us somewhere we didn’t mean to go. Subtle UX issues can deeply affect trust and usability.</p></li>
+    <li class="lesson card" style="--tilt: 0.5deg"><h3>Sketch before Figma</h3><p>Sketching helped us see possibilities before opening Figma. Clarity often comes before design begins.</p></li>
+    <li class="lesson card" style="--tilt: -0.3deg"><h3>Constraints are input</h3><p>A conversation with our mentor reshaped our thinking: scope, ad real estate and real product constraints all shape design choices.</p></li>
+    <li class="lesson card" style="--tilt: 0.4deg"><h3>Test while wireframing</h3><p>One round of feedback during wireframes saved hours later. Placement is never just visibility. It’s flow, intent and hierarchy.</p></li>
+    <li class="lesson card" style="--tilt: -0.5deg"><h3>People suggest features</h3><p>Manual expense tracking and the smart alerts came from interviews, answering trust and forgetfulness.</p></li>
+    <li class="lesson card" style="--tilt: 0.6deg"><h3>Small details, outsized impact</h3><p>Font size and color changes mattered more than expected, and late on we caught missing states like success screens. Good design anticipates the whole experience.</p></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 12 Reflection -->
+<section id="reflection" class="case-section reflection" aria-labelledby="reflection-title">
+  <h2 id="reflection-title" class="label">12 · Reflection</h2>
+  <blockquote class="reflection-quote">
+    <p>The real work starts before the first <span class="pen">screen.<svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none"><path class="accent-stroke" d="M3 12 C50 6 120 5 197 11" fill="none" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
+  </blockquote>
+  <div class="reflection-more">
+    <p class="case-text">Great design begins with deep listening, sharp thinking and thoughtful iteration. This project moved us from thinking in features to designing for real behavior: forgetfulness, mistrust, everyday spending habits. Even a simple filter reflects how people feel about a product.</p>
+    <p class="note reflection-thanks">thank you for reading this far!</p>
+  </div>
+</section>
+
+<!-- ============================================================ Next project -->
+<section class="case-next" aria-labelledby="next-title">
+  <p class="label case-next-label">Next project</p>
+  <div class="next-card">
+    <a class="print tilt" href="case-ev-tariff.html" aria-label="Open the Tariff-based EV charging case study" style="--tilt: 1.6deg">
+      <span class="tape" style="top: -12px; left: 50%; width: 110px; margin-left: -55px; transform: rotate(-3deg)"></span>
+      <svg class="print-art" viewBox="0 0 560 360" aria-hidden="true"><use href="assets/home/fig-offpeak.svg#art"/></svg>
+      <span class="print-caption">Fig. 03 — paper tariff to schedule</span>
+    </a>
+    <div class="next-body">
+      <p class="label">No. 02 · 2023 · Research and mobile</p>
+      <h2 id="next-title" class="next-title">Tariff-based EV charging</h2>
+      <p class="case-text">Electricity tariffs arrive as dense paper tables. This flow turns one into a charging schedule, and quietly makes gaps and overlaps impossible.</p>
+      <a class="cta" href="case-ev-tariff.html">See how it came together<span class="sr-only">: Tariff-based EV charging</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Contact -->
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact-main">
+    <h2 id="contact-title" class="say-hi">say hi <span aria-hidden="true">↘&#xFE0E;</span></h2>
+    <a class="email" href="mailto:sayhi@niteshdixit.in">sayhi@niteshdixit.in</a>
+    <p class="contact-lede">Got a half-formed idea? Those are my favourite kind. Write to me.</p>
+    <ul class="socials">
+      <li><a href="https://www.instagram.com/pixelandgear/" rel="me">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/in/niteshdixit/" rel="me">LinkedIn</a></li>
+      <li><a href="https://www.behance.net/niteshdixit2" rel="me">Behance</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="footer-name" aria-hidden="true">Nitesh <em>Dixit</em></p>
+  <div class="label footer-row">
+    <span class="footer-credit">Crafted with Passion, Imagination and <span class="footer-claude">Claude<svg class="claude-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 8.6L10 1.4M10.7 8.8L13.2 4M11.2 9.3L17.2 6.2M11.4 10L17.2 10M11.2 10.7L17.8 14.1M10.7 11.2L13.1 15.8M10 11.4L10 18.4M9.3 11.2L6.5 16.1M8.8 10.7L2.6 14.3M8.6 10L3.1 9.8M8.8 9.3L3.1 6M9.3 8.8L6.5 3.5"/></svg></span></span>
+    <svg class="stamp" width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="Studio stamp: Nitesh Dixit, studio, India">
+      <defs><path id="stampRing" d="M11 42 a31 31 0 1 1 62 0 a31 31 0 1 1 -62 0"/></defs>
+      <circle class="accent-stroke" cx="42" cy="42" r="40" fill="none" stroke-width="1.5"/>
+      <circle class="accent-stroke" cx="42" cy="42" r="23" fill="none" stroke-width="1"/>
+      <text class="accent-fill" font-weight="600" font-size="6.6" letter-spacing="1.8"><textPath href="#stampRing">NITESH DIXIT · STUDIO · INDIA ·</textPath></text>
+      <text class="hand accent-fill" x="42" y="50" text-anchor="middle" font-size="26" font-weight="600">N.</text>
+    </svg>
+    <span class="footer-clock">It's <time data-clock></time> here</span>
+    <a href="#top">Back to the first line <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
