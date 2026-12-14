@@ -7,7 +7,7 @@
    3. Photo viewer   <dialog>: open, previous / next, ← →, Esc, focus return;
                      window.SiteViewer.open() for pictures listed by script
    4. Ink            rest the pen (the cursor) and ink leaks from its tip
-   5. Tear           open a cover and a strip rips across it first
+   5. Tear           open a cover: a strip rips across it, a note on the red
    ========================================================================== */
 (function () {
   'use strict';
@@ -335,23 +335,67 @@
      itself, and the accent red shows through the gap, the way red paper shows
      through a torn sheet. The torn edges are ragged, with the white core of
      the paper along them, and the strip curls back plain side up, a little
-     off the page. Then the page opens (0.6 s). The "See how it came together"
-     link beside a print tears that print too. A new tab or window, reduced
+     off the page. On the red is a one-line note, uncovered as the strip comes
+     away; the cover stays torn a moment so it can be read, then the page
+     opens (1.3 s; 0.6 s if there's no note). The notes are in
+     assets/tear-messages.json: in one visit (this tab's session) each shows
+     once before any comes round again. The "See how it came together" link
+     beside a print tears that print too. A new tab or window, reduced
      motion, high contrast, or a cover mostly off screen: the link just opens.
      Styles: the end of site.css. */
   {
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const TEAR = 600;   // ms from the first pull to the strip coming away
+    const HOLD = 700;   // ms the torn cover then stays, so its note can be read
     const STEP = 3;     // px between the points of a torn edge
     const K_END = 0.45; // how short the curled strip looks at the end (1 = flat)
+    const NOTES = 'assets/tear-messages.json';
+    const SEEN = 'nd:tear-seen'; // ids of the notes shown in this visit, in order
     const plain = matchMedia('(forced-colors: active), (prefers-contrast: more)');
-    let busy = null;    // the tear under way: { cover, svg, raf }
+    let busy = null;    // the tear under way: { cover, svg, raf, timer }
     let seq = 0;
 
     const rand = (lo, hi) => lo + Math.random() * (hi - lo);
     const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
     // A grip, then the rip: slow for the first fifth, then fast, easing out.
     const pull = (t) => (t < 0.18 ? 0.06 * (t / 0.18) ** 2 : 0.06 + 0.94 * easeOutCubic((t - 0.18) / 0.82));
+
+    // The notes, fetched once the page has loaded and gone quiet. Each needs
+    // an id and some text.
+    let notes = null;
+    let loading = null;
+    const loadNotes = () => loading || (loading = fetch(NOTES)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const list = d && Array.isArray(d.tearMessages) ? d.tearMessages : [];
+        notes = list.filter((m) => m && m.id != null && typeof m.text === 'string' && m.text.trim());
+        return notes;
+      })
+      .catch(() => (notes = [])));
+    if (document.querySelector('a.print, .entry')) {
+      const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadNotes, { timeout: 3000 }) : setTimeout(loadNotes, 1500));
+      if (document.readyState === 'complete') idle();
+      else addEventListener('load', idle, { once: true });
+    }
+
+    // The next note: one not yet shown in this visit, at random. Once all
+    // have been shown, round again, but not starting with the last one.
+    const nextNote = () => {
+      if (!notes || !notes.length) return '';
+      let seen = [];
+      try { seen = JSON.parse(sessionStorage.getItem(SEEN)) || []; } catch (err) { /* storage blocked */ }
+      if (!Array.isArray(seen)) seen = [];
+      let fresh = notes.filter((m) => !seen.includes(m.id));
+      if (!fresh.length) {
+        const last = seen[seen.length - 1];
+        seen = [];
+        fresh = notes.length > 1 ? notes.filter((m) => m.id !== last) : notes;
+      }
+      const note = fresh[Math.floor(Math.random() * fresh.length)];
+      seen.push(note.id);
+      try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch (err) { /* storage blocked */ }
+      return note.text.trim();
+    };
 
     // Which cover a link opens: the print itself, the page of the notebook
     // its title is on, or the print beside it that goes to the same place.
@@ -398,7 +442,7 @@
         topIn.push([x, yt + fray()]);
         bottomIn.push([x, yb - fray()]);
       }
-      return { cy, outer: top.concat(bottom.reverse()), inner: topIn.concat(bottomIn.reverse()) };
+      return { cy, slope, half, outer: top.concat(bottom.reverse()), inner: topIn.concat(bottomIn.reverse()) };
     };
 
     // The gap is the part of the strip past the fold line; the strip itself
@@ -438,31 +482,35 @@
       // Pull towards the side with more room, so the strip stays in sight.
       const r = cover.getBoundingClientRect();
       const toLeft = r.left >= innerWidth - r.right;
-      const room = Math.max(r.left, innerWidth - r.right);
-      // Stop before the strip's free end goes far off the screen.
-      const xEnd = Math.max(W * 0.06, (K_END * W - room - 0.2 * W) / (1 + K_END));
+      const xEnd = W * 0.05; // the gap, once open, runs almost the whole width
       const lean = rand(-0.1, 0.1); // radians the fold line leans
-      const { cy, outer, inner } = strip(W, H);
+      const { cy, slope, half, outer, inner } = strip(W, H);
 
       const id = `tear-${++seq}`;
+      const flip = toLeft ? '' : ` transform="matrix(-1 0 0 1 ${W} 0)"`;
       const svg = document.createElementNS(SVG_NS, 'svg');
       svg.setAttribute('class', 'tear');
       svg.setAttribute('aria-hidden', 'true');
       svg.setAttribute('width', W);
       svg.setAttribute('height', H);
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      // The note reads the right way round, so it sits outside the mirrored
+      // groups, between the red and what lies over it; the gap's shape clips it.
       svg.innerHTML = '<defs>'
         + `<linearGradient id="${id}-s" gradientUnits="userSpaceOnUse"><stop class="tear-dark" offset="0" stop-opacity=".4"/><stop class="tear-dark" offset="1" stop-opacity="0"/></linearGradient>`
         + `<linearGradient id="${id}-c" gradientUnits="userSpaceOnUse"><stop class="tear-dark" offset="0" stop-opacity=".24"/><stop class="tear-dark" offset=".3" stop-opacity=".04"/><stop class="tear-dark" offset=".7" stop-opacity="0"/><stop class="tear-dark" offset="1" stop-opacity=".08"/></linearGradient>`
         + `<filter id="${id}-b" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>`
-        + `</defs><g${toLeft ? '' : ` transform="matrix(-1 0 0 1 ${W} 0)"`}>`
-        + '<path class="tear-core"/><path class="tear-gap"/>'          // the gap: white core, then the red
-        + `<path fill="url(#${id}-s)"/>`                                 // the curl's shadow on the red
-        + `<path class="tear-shadow" filter="url(#${id}-b)"/>`          // the strip's shadow on the cover
-        + '<path class="tear-core"/><path class="tear-back"/>'          // the strip, plain side up
-        + `<path fill="url(#${id}-c)"/></g>`;                            // the light across its curl
-      const [core, gap, shade, shadow, edge, back, curl] = svg.querySelectorAll('path');
+        + `<clipPath id="${id}-g"><path${flip}/></clipPath>`
+        + `</defs><g${flip}>`
+        + '<path class="tear-core"/><path class="tear-gap"/>'           // the gap: white core, then the red
+        + `</g><text class="tear-note" clip-path="url(#${id}-g)" text-anchor="middle" dominant-baseline="central"></text><g${flip}>`
+        + `<path fill="url(#${id}-s)"/>`                                  // the curl's shadow on the red
+        + `<path class="tear-shadow" filter="url(#${id}-b)"/>`           // the strip's shadow on the cover
+        + '<path class="tear-core"/><path class="tear-back"/>'           // the strip, plain side up
+        + `<path fill="url(#${id}-c)"/></g>`;                             // the light across its curl
+      const [hole, core, gap, shade, shadow, edge, back, curl] = svg.querySelectorAll('path');
       const [gs, gc] = svg.querySelectorAll('linearGradient');
+      const note = svg.querySelector('text');
 
       const draw = (t) => {
         const e = pull(t);
@@ -482,6 +530,7 @@
         const flapIn = path(flapInner);
         core.setAttribute('d', path(gapOuter));
         gap.setAttribute('d', gapIn);
+        hole.setAttribute('d', gapIn);
         shade.setAttribute('d', gapIn);
         shadow.setAttribute('d', flapOut);
         shadow.setAttribute('transform', `translate(${(-0.4 * lift).toFixed(1)} ${lift.toFixed(1)})`);
@@ -493,7 +542,28 @@
         line(gc, P, [P[0] - n[0] * len, P[1] - n[1] * len]);
       };
 
-      // Start fetching the page now; it opens as the strip comes away.
+      // The note: centred in the open gap, along its slant, as large as fits
+      // on one line (42px at most, a little under half the gap's height).
+      const write = (text) => {
+        if (!text) return;
+        const mid = (xEnd + W) / 2;
+        const tall = 2 * half * (1 - 0.25 * (W - mid) / W);
+        const room = (W - xEnd) * 0.86;
+        const x = toLeft ? mid : W - mid;
+        const y = cy + slope * (W - mid);
+        const deg = (Math.atan(-slope) * 180) / Math.PI * (toLeft ? 1 : -1);
+        let size = Math.min(42, tall * 0.42);
+        note.textContent = text;
+        note.style.fontSize = `${size}px`;
+        const wide = note.getComputedTextLength();
+        if (wide > room) size *= room / wide;
+        note.style.fontSize = `${size.toFixed(1)}px`;
+        note.setAttribute('x', x.toFixed(1));
+        note.setAttribute('y', y.toFixed(1));
+        note.setAttribute('transform', `rotate(${deg.toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})`);
+      };
+
+      // Start fetching the page now; it opens once the tear is done.
       const hint = document.createElement('link');
       hint.rel = 'prefetch';
       hint.href = href;
@@ -502,17 +572,20 @@
       draw(0);
       cover.append(svg);
       cover.classList.add('is-tearing');
-      busy = { cover, svg, raf: 0 };
+      busy = { cover, svg, raf: 0, timer: 0 };
+      const mine = busy;
+      if (notes) write(nextNote());
+      else loadNotes().then(() => { if (busy === mine) write(nextNote()); }); // not here yet: it shows when it comes
       let t0 = 0;
       const frame = (now) => {
-        if (!busy) return;
+        if (busy !== mine) return;
         if (!t0) t0 = now;
         const t = Math.min(1, (now - t0) / TEAR);
         draw(t);
-        if (t < 1) busy.raf = requestAnimationFrame(frame);
-        else location.assign(href);
+        if (t < 1) mine.raf = requestAnimationFrame(frame);
+        else mine.timer = setTimeout(() => location.assign(href), note.textContent ? HOLD : 0);
       };
-      busy.raf = requestAnimationFrame(frame);
+      mine.raf = requestAnimationFrame(frame);
     };
 
     document.addEventListener('click', (e) => {
@@ -531,6 +604,7 @@
     addEventListener('pageshow', (e) => {
       if (!e.persisted || !busy) return;
       cancelAnimationFrame(busy.raf);
+      clearTimeout(busy.timer);
       busy.svg.remove();
       busy.cover.classList.remove('is-tearing');
       busy = null;

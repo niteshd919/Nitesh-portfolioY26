@@ -1,0 +1,28 @@
+{
+  "tearMessages": [
+    { "id": 1, "category": "caught", "text": "Caught you red-handed… and paper-handed! 📄" },
+    { "id": 2, "category": "caught", "text": "Rip spotted. Caught in 4K!" },
+    { "id": 3, "category": "caught", "text": "Well, well, well… look who's tearing it up today!" },
+    { "id": 4, "category": "caught", "text": "That paper never stood a chance." },
+    { "id": 5, "category": "caught", "text": "Paper: 0. You: 1." },
+    { "id": 6, "category": "caught", "text": "Leaving a paper trail, are we? 👀" },
+
+    { "id": 7, "category": "flirty", "text": "You've got me torn, in the best way." },
+    { "id": 8, "category": "flirty", "text": "Smooth hands, ruthless with paper. I like it." },
+    { "id": 9, "category": "flirty", "text": "You make breaking things look good." },
+    { "id": 10, "category": "flirty", "text": "That rip? Iconic. Just like you." },
+    { "id": 11, "category": "flirty", "text": "Careful, you're tearing through my heart too 💘" },
+    { "id": 12, "category": "flirty", "text": "Nice rip! Want to piece things together over coffee?" },
+
+    { "id": 13, "category": "punny", "text": "Well, that was tear-ific! ✨" },
+    { "id": 14, "category": "punny", "text": "Shred it like it's hot! 🔥" },
+    { "id": 15, "category": "punny", "text": "Rip it like you mean it!" },
+    { "id": 16, "category": "punny", "text": "Someone's on a shred-ding spree!" },
+    { "id": 17, "category": "punny", "text": "A clean break, and a happy one!" },
+    { "id": 18, "category": "punny", "text": "Piece out, paper! ✌️" },
+    { "id": 19, "category": "punny", "text": "Tear-ibly cute move, honestly." },
+    { "id": 20, "category": "punny", "text": "No paper was harmed… okay, maybe one 😅" },
+    { "id": 21, "category": "punny", "text": "Rip-roaring good vibes only!" },
+    { "id": 22, "category": "punny", "text": "Tearing up? Must be the happy kind 😄" }
+  ]
+}

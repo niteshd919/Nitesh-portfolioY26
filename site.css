@@ -683,7 +683,8 @@ a[href], button, summary, label[for], [role="button"] { cursor: pointer; }
    Opening a cover tears it first (site.js, part 5): a strip ripped across
    it, the accent red showing through the gap, and the strip curled back
    over the page. The drawing sits over the cover, overhangs it as the strip
-   is pulled away, and never takes a click. The cover holds still meanwhile. */
+   is pulled away, and never takes a click. The cover holds still meanwhile.
+   The note on the red is in ink, in the hand. */
 .tear {
   position: absolute;
   left: 0;
@@ -698,3 +699,4 @@ a[href], button, summary, label[for], [role="button"] { cursor: pointer; }
 .tear-back { fill: var(--card); }      /* the strip's plain side */
 .tear-shadow { fill: var(--ink); fill-opacity: .26; }
 .tear-dark { stop-color: var(--ink); }
+.tear-note { font-family: var(--font-hand); font-weight: 600; fill: var(--ink); } /* ink: 4.9:1 on the red at any size */
