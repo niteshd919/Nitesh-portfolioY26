@@ -7,6 +7,7 @@
    3. Photo viewer   <dialog>: open, previous / next, ← →, Esc, focus return;
                      window.SiteViewer.open() for pictures listed by script
    4. Ink            rest the pen (the cursor) and ink leaks from its tip
+   5. Tear           open a cover and a strip rips across it first
    ========================================================================== */
 (function () {
   'use strict';
@@ -326,5 +327,213 @@
     root.addEventListener('mouseleave', () => { lift(); at = null; });
     document.addEventListener('visibilitychange', () => { if (document.hidden) lift(); });
     [penShows, motionOK].forEach((mq) => mq.addEventListener('change', () => { lift(); at = null; }));
+  }
+
+  /* 5. Tear ------------------------------------------------------------------
+     Open a cover (a project's print, a page of the notebook) and it tears
+     first: a strip is ripped across it from one edge and pulled back over
+     itself, and the accent red shows through the gap, the way red paper shows
+     through a torn sheet. The torn edges are ragged, with the white core of
+     the paper along them, and the strip curls back plain side up, a little
+     off the page. Then the page opens (0.6 s). The "See how it came together"
+     link beside a print tears that print too. A new tab or window, reduced
+     motion, high contrast, or a cover mostly off screen: the link just opens.
+     Styles: the end of site.css. */
+  {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const TEAR = 600;   // ms from the first pull to the strip coming away
+    const STEP = 3;     // px between the points of a torn edge
+    const K_END = 0.45; // how short the curled strip looks at the end (1 = flat)
+    const plain = matchMedia('(forced-colors: active), (prefers-contrast: more)');
+    let busy = null;    // the tear under way: { cover, svg, raf }
+    let seq = 0;
+
+    const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    // A grip, then the rip: slow for the first fifth, then fast, easing out.
+    const pull = (t) => (t < 0.18 ? 0.06 * (t / 0.18) ** 2 : 0.06 + 0.94 * easeOutCubic((t - 0.18) / 0.82));
+
+    // Which cover a link opens: the print itself, the page of the notebook
+    // its title is on, or the print beside it that goes to the same place.
+    const coverOf = (a) => {
+      if (a.matches('a.print')) return a;
+      const page = a.closest('.entry');
+      if (page) return page;
+      const box = a.closest('.project, .next-card');
+      const print = box && box.querySelector('a.print');
+      return print && print.href === a.href ? print : null;
+    };
+
+    const inView = (el) => {
+      const r = el.getBoundingClientRect();
+      const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+      return seen >= Math.min(r.height, innerHeight) * 0.4;
+    };
+
+    // The strip, drawn as if pulled to the left (mirrored when it goes right):
+    // two ragged edges run from the cover's right edge across it, wandering
+    // and narrowing a little, as tears do. Just inside each runs a frayed
+    // second edge; between the two shows the white core of the paper.
+    const strip = (W, H) => {
+      const cy = H * rand(0.44, 0.56);
+      const slope = rand(-0.06, 0.06);
+      const half = H * rand(0.2, 0.25);
+      const waves = () => {
+        const a = H * rand(0.015, 0.03), l = W * rand(0.12, 0.22), p = rand(0, 6.3);
+        const b = rand(1.5, 3), m = rand(14, 26), q = rand(0, 6.3);
+        return (x) => a * Math.sin(x / l + p) + b * Math.sin(x / m + q);
+      };
+      const nick = () => rand(-1.2, 1.2) + (Math.random() < 0.08 ? rand(-3, 3) : 0);
+      const fray = () => rand(1.4, 3.6) + (Math.random() < 0.12 ? rand(2, 5) : 0);
+      const wt = waves();
+      const wb = waves();
+      const top = [], bottom = [], topIn = [], bottomIn = [];
+      for (let x = W; x > -W * 0.2; x -= STEP) {
+        const c = cy + slope * (W - x);
+        const h = half * (1 - 0.25 * (W - x) / W);
+        const yt = c - h + wt(x) + nick();
+        const yb = c + h + wb(x) + nick();
+        top.push([x, yt]);
+        bottom.push([x, yb]);
+        topIn.push([x, yt + fray()]);
+        bottomIn.push([x, yb - fray()]);
+      }
+      return { cy, outer: top.concat(bottom.reverse()), inner: topIn.concat(bottomIn.reverse()) };
+    };
+
+    // The gap is the part of the strip past the fold line; the strip itself
+    // is that same shape folded back over the line, shortened by k as it
+    // lifts off the page.
+    const side = (P, n) => (p) => (p[0] - P[0]) * n[0] + (p[1] - P[1]) * n[1];
+    const clip = (poly, s) => {
+      const out = [];
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i];
+        const b = poly[(i + 1) % poly.length];
+        const sa = s(a);
+        const sb = s(b);
+        if (sa >= 0) out.push(a);
+        if ((sa >= 0) !== (sb >= 0)) {
+          const t = sa / (sa - sb);
+          out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+        }
+      }
+      return out;
+    };
+    const fold = (poly, s, n, k) => poly.map((p) => {
+      const d = (1 + k) * s(p);
+      return [p[0] - d * n[0], p[1] - d * n[1]];
+    });
+    const path = (poly) => (poly.length > 2 ? `M${poly.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}Z` : '');
+    const line = (g, a, b) => {
+      g.setAttribute('x1', a[0].toFixed(1));
+      g.setAttribute('y1', a[1].toFixed(1));
+      g.setAttribute('x2', b[0].toFixed(1));
+      g.setAttribute('y2', b[1].toFixed(1));
+    };
+
+    const tear = (cover, href) => {
+      const W = cover.offsetWidth;
+      const H = cover.offsetHeight;
+      // Pull towards the side with more room, so the strip stays in sight.
+      const r = cover.getBoundingClientRect();
+      const toLeft = r.left >= innerWidth - r.right;
+      const room = Math.max(r.left, innerWidth - r.right);
+      // Stop before the strip's free end goes far off the screen.
+      const xEnd = Math.max(W * 0.06, (K_END * W - room - 0.2 * W) / (1 + K_END));
+      const lean = rand(-0.1, 0.1); // radians the fold line leans
+      const { cy, outer, inner } = strip(W, H);
+
+      const id = `tear-${++seq}`;
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'tear');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = '<defs>'
+        + `<linearGradient id="${id}-s" gradientUnits="userSpaceOnUse"><stop class="tear-dark" offset="0" stop-opacity=".4"/><stop class="tear-dark" offset="1" stop-opacity="0"/></linearGradient>`
+        + `<linearGradient id="${id}-c" gradientUnits="userSpaceOnUse"><stop class="tear-dark" offset="0" stop-opacity=".24"/><stop class="tear-dark" offset=".3" stop-opacity=".04"/><stop class="tear-dark" offset=".7" stop-opacity="0"/><stop class="tear-dark" offset="1" stop-opacity=".08"/></linearGradient>`
+        + `<filter id="${id}-b" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>`
+        + `</defs><g${toLeft ? '' : ` transform="matrix(-1 0 0 1 ${W} 0)"`}>`
+        + '<path class="tear-core"/><path class="tear-gap"/>'          // the gap: white core, then the red
+        + `<path fill="url(#${id}-s)"/>`                                 // the curl's shadow on the red
+        + `<path class="tear-shadow" filter="url(#${id}-b)"/>`          // the strip's shadow on the cover
+        + '<path class="tear-core"/><path class="tear-back"/>'          // the strip, plain side up
+        + `<path fill="url(#${id}-c)"/></g>`;                            // the light across its curl
+      const [core, gap, shade, shadow, edge, back, curl] = svg.querySelectorAll('path');
+      const [gs, gc] = svg.querySelectorAll('linearGradient');
+
+      const draw = (t) => {
+        const e = pull(t);
+        const xf = W - (W - xEnd) * e;
+        const k = 0.9 - (0.9 - K_END) * e;
+        const a = lean + 0.08 * e;
+        const n = [Math.cos(a), -Math.sin(a)];
+        const P = [xf, cy];
+        const s = side(P, n);
+        const gapOuter = clip(outer, s);
+        const gapInner = clip(inner, s);
+        const flapOuter = fold(gapOuter, s, n, k);
+        const flapInner = fold(gapInner, s, n, k);
+        const lift = 3 + 7 * e;
+        const gapIn = path(gapInner);
+        const flapOut = path(flapOuter);
+        const flapIn = path(flapInner);
+        core.setAttribute('d', path(gapOuter));
+        gap.setAttribute('d', gapIn);
+        shade.setAttribute('d', gapIn);
+        shadow.setAttribute('d', flapOut);
+        shadow.setAttribute('transform', `translate(${(-0.4 * lift).toFixed(1)} ${lift.toFixed(1)})`);
+        edge.setAttribute('d', flapOut);
+        back.setAttribute('d', flapIn);
+        curl.setAttribute('d', flapIn);
+        line(gs, P, [P[0] + n[0] * 26, P[1] + n[1] * 26]);
+        const len = Math.max(8, k * (W - xf));
+        line(gc, P, [P[0] - n[0] * len, P[1] - n[1] * len]);
+      };
+
+      // Start fetching the page now; it opens as the strip comes away.
+      const hint = document.createElement('link');
+      hint.rel = 'prefetch';
+      hint.href = href;
+      document.head.append(hint);
+
+      draw(0);
+      cover.append(svg);
+      cover.classList.add('is-tearing');
+      busy = { cover, svg, raf: 0 };
+      let t0 = 0;
+      const frame = (now) => {
+        if (!busy) return;
+        if (!t0) t0 = now;
+        const t = Math.min(1, (now - t0) / TEAR);
+        draw(t);
+        if (t < 1) busy.raf = requestAnimationFrame(frame);
+        else location.assign(href);
+      };
+      busy.raf = requestAnimationFrame(frame);
+    };
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin) return;
+      const cover = coverOf(a);
+      if (!cover) return;
+      if (busy) { e.preventDefault(); return; } // one tear at a time: a page is already on its way
+      if (!motionOK.matches || plain.matches || !inView(cover)) return;
+      e.preventDefault();
+      tear(cover, a.href);
+    });
+
+    // Back to this page from the next one, restored as it was left: mend it.
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted || !busy) return;
+      cancelAnimationFrame(busy.raf);
+      busy.svg.remove();
+      busy.cover.classList.remove('is-tearing');
+      busy = null;
+    });
   }
 })();

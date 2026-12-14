@@ -13,7 +13,7 @@
 
    1. Fonts   2. Tokens   3. Base   4. Header   5. Prints and notes
    6. Photo viewer   7. Contact   8. Footer   9. Motion and reduced motion
-   10. The pen (the cursor)
+   10. The pen (the cursor)   11. The tear
    ========================================================================== */
 
 
@@ -678,3 +678,23 @@ a[href], button, summary, label[for], [role="button"] { cursor: pointer; }
 .ink-halo { fill: currentColor; fill-opacity: .3; }     /* the fringe wicking into the fibres */
 .ink-pool { fill: currentColor; fill-opacity: .84; stroke: #8E1C0B; stroke-opacity: .55; stroke-width: 2.4; } /* darker at its edge, as ink dries */
 .ink-drop { fill: #B7240E; }    /* the wet drop at the tip */
+
+/* 11. The tear --------------------------------------------------------------
+   Opening a cover tears it first (site.js, part 5): a strip ripped across
+   it, the accent red showing through the gap, and the strip curled back
+   over the page. The drawing sits over the cover, overhangs it as the strip
+   is pulled away, and never takes a click. The cover holds still meanwhile. */
+.tear {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2; /* over a notebook page's link (z-index 1) */
+  overflow: visible;
+  pointer-events: none;
+}
+.tilt.is-tearing { transform: rotate(0deg); }
+.tear-core { fill: #FFFFFF; }          /* the white core of the paper, along the torn edges */
+.tear-gap { fill: var(--accent); }     /* what shows through */
+.tear-back { fill: var(--card); }      /* the strip's plain side */
+.tear-shadow { fill: var(--ink); fill-opacity: .26; }
+.tear-dark { stop-color: var(--ink); }
