@@ -9,6 +9,7 @@
    4. Ink            rest the pen (the cursor) and ink leaks from its tip
    5. Tear           open a cover: a strip rips across it, a note on the red
    6. Video          a data-video button plays its film in a <dialog>
+   7. Menu           on phones, the header's links on a full-page contents sheet
    ========================================================================== */
 (function () {
   'use strict';
@@ -39,7 +40,7 @@
       const h = Number(p.hour) % 24;
       const text = `${h % 12 || 12}:${p.minute} ${h < 12 ? 'am' : 'pm'}`; // "7:44 pm"
       const stamp = `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}+05:30`;
-      clocks.forEach((el) => {
+      document.querySelectorAll('[data-clock]').forEach((el) => { // the menu's clock too
         el.textContent = text;
         el.setAttribute('datetime', stamp);
       });
@@ -655,6 +656,161 @@
         if (opener) opener.focus();
         opener = null;
       });
+    }
+  }
+
+  /* 7. Menu ------------------------------------------------------------------
+     On phones the header's "Menu" button opens a full-page <dialog>, a
+     contents page built here from the header's own links (so each page keeps
+     its addresses), a line about each (NOTES), and the email, socials and
+     clock from the page. The page you're on gets circled: the nav's
+     data-here on a case study or an essay; on the homepage, the section
+     you've scrolled to. Close or Esc fades it out and gives focus back to the
+     button; a link closes it at once and goes. Styles: site.css, part 12. */
+  {
+    const toggle = document.querySelector('[data-menu-open]');
+    const header = toggle && toggle.closest('.site-header');
+    const sources = header ? [...header.querySelectorAll('.nav-list a')] : [];
+    if (sources.length && typeof HTMLDialogElement === 'function') {
+      const NOTES = {
+        work: 'Projects I’d talk your ear off about',
+        notebook: 'Where I think out loud',
+        about: 'Who’s holding the pen',
+        contact: 'Half-formed ideas welcome',
+      };
+      // On the homepage: which link each section belongs to, in page order.
+      const SECTIONS = [['work', 'work'], ['notebook', 'notebook'], ['about', 'about'], ['away', 'about'], ['contact', 'contact']];
+      const RING = '<svg class="menu-ring" viewBox="0 0 38 28" aria-hidden="true" focusable="false"><path pathLength="1" d="M27 4.5C20 1 6 2.5 3.2 11C1 18.5 9.5 25.5 20 24.6C30.5 23.7 36.6 16.8 34.2 9.6C32.6 5 26.8 2.4 21 2.9"/></svg>';
+      const root = document.documentElement;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const phone = window.matchMedia('(max-width: 760px)');
+
+      const menu = document.createElement('dialog');
+      menu.className = 'menu grain';
+      menu.id = 'site-menu';
+      menu.setAttribute('aria-label', 'Menu');
+      menu.innerHTML =
+        '<div class="container menu-sheet">' +
+          '<div class="menu-top">' +
+            '<button type="button" class="menu-toggle menu-close" data-menu-close>Close<svg class="menu-icon" viewBox="0 0 26 14" aria-hidden="true" focusable="false"><path pathLength="1" d="M7.5 1.2C11.5 4.8 15 8.4 18.8 12.6"/><path pathLength="1" d="M18.6 1.4C14.8 5 11.4 8.8 7.2 12.8"/></svg></button>' +
+          '</div>' +
+          '<p class="label menu-kicker">Contents</p>' +
+          '<nav aria-label="Main"><ol class="menu-list"></ol></nav>' +
+          '<div class="menu-foot"></div>' +
+        '</div>';
+      const closer = menu.querySelector('[data-menu-close]');
+      menu.querySelector('.menu-top').prepend(header.querySelector('.logo').cloneNode(true));
+
+      const list = menu.querySelector('.menu-list');
+      const links = sources.map((src, i) => {
+        const key = (src.getAttribute('href').split('#')[1] || '').toLowerCase();
+        const li = document.createElement('li');
+        li.style.setProperty('--i', i);
+        const a = document.createElement('a');
+        a.href = src.getAttribute('href');
+        a.dataset.key = key;
+        a.innerHTML = '<span class="menu-num" aria-hidden="true"></span><span class="menu-name"></span><span class="menu-arrow" aria-hidden="true">→</span>';
+        a.querySelector('.menu-num').textContent = String(i + 1).padStart(2, '0');
+        a.querySelector('.menu-name').textContent = src.textContent.trim();
+        if (NOTES[key]) {
+          const note = document.createElement('span');
+          note.className = 'menu-note';
+          note.id = `menu-note-${i + 1}`;
+          note.setAttribute('aria-hidden', 'true'); // read as the link's description, not its name
+          note.textContent = NOTES[key];
+          a.append(note);
+          a.setAttribute('aria-describedby', note.id);
+        }
+        li.append(a);
+        list.append(li);
+        return a;
+      });
+
+      const foot = menu.querySelector('.menu-foot');
+      const email = document.querySelector('#contact .email');
+      if (email) {
+        const a = document.createElement('a');
+        a.className = 'menu-email';
+        a.href = email.getAttribute('href');
+        a.textContent = email.textContent.trim();
+        foot.append(a);
+      }
+      const socials = document.querySelectorAll('#contact .socials a');
+      if (socials.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'menu-social';
+        socials.forEach((s) => { const li = document.createElement('li'); li.append(s.cloneNode(true)); ul.append(li); });
+        foot.append(ul);
+      }
+      const clock = header.querySelector('.clock');
+      if (clock) foot.append(clock.cloneNode(true)); // part 2 keeps its time
+
+      document.body.append(menu);
+      toggle.setAttribute('aria-controls', menu.id);
+
+      const here = () => {
+        const nav = header.querySelector('nav[data-here]');
+        if (nav) return nav.dataset.here;
+        let key = '';
+        const line = window.innerHeight * 0.4;
+        SECTIONS.forEach(([id, k]) => {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= line) key = k;
+        });
+        const atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 4;
+        if (atEnd && document.getElementById('contact')) key = 'contact';
+        return key;
+      };
+
+      let timer = 0;
+      const reset = () => {
+        clearTimeout(timer);
+        menu.classList.remove('is-closing');
+        root.classList.remove('is-menu');
+        toggle.setAttribute('aria-expanded', 'false');
+      };
+      const close = (leaving) => {
+        if (!menu.open) return;
+        clearTimeout(timer);
+        if (leaving || reduce.matches) {
+          reset();
+          menu.close();
+          if (!leaving) toggle.focus({ preventScroll: true });
+          return;
+        }
+        menu.classList.add('is-closing');
+        timer = setTimeout(() => { reset(); menu.close(); toggle.focus({ preventScroll: true }); }, 160);
+      };
+
+      toggle.addEventListener('click', () => {
+        if (menu.open) return;
+        const key = here();
+        links.forEach((a) => {
+          a.removeAttribute('aria-current');
+          const ring = a.querySelector('.menu-ring');
+          if (ring) ring.remove();
+          if (key && a.dataset.key === key) {
+            a.setAttribute('aria-current', 'true');
+            a.querySelector('.menu-num').insertAdjacentHTML('beforeend', RING); // a new ring draws itself
+          }
+        });
+        reset();
+        root.classList.add('is-menu');
+        toggle.setAttribute('aria-expanded', 'true');
+        menu.showModal();
+        menu.scrollTop = 0;
+        closer.focus();
+      });
+      closer.addEventListener('click', () => close(false));
+      menu.addEventListener('cancel', (e) => { e.preventDefault(); close(false); }); // Esc
+      menu.addEventListener('close', reset);
+      menu.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab: stay
+        close(true);
+      });
+      phone.addEventListener('change', (e) => { if (!e.matches) close(true); }); // rotated wide
+      window.addEventListener('pageshow', (e) => { if (e.persisted && menu.open) close(true); }); // back from the next page
     }
   }
 })();

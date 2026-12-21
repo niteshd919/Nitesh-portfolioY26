@@ -13,7 +13,7 @@
 
    1. Fonts   2. Tokens   3. Base   4. Header   5. Prints and notes
    6. Photo viewer   7. Contact   8. Footer   9. Motion and reduced motion
-   10. The pen (the cursor)   11. The tear
+   10. The pen (the cursor)   11. The tear   12. The menu (phones)
    ========================================================================== */
 
 
@@ -269,9 +269,10 @@ a.cta { padding: 10px 0; margin: -10px 0; } /* 44px target, same layout */
 a.cta:hover { text-decoration-thickness: 3px; }
 
 
-/* 4. Header ----------------------------------------------------------------- */
+/* 4. Header -----------------------------------------------------------------
+   On phones the links fold into a full-page menu: part 12. */
 
-.site-header {
+.site-header, .menu-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -703,3 +704,225 @@ a[href], button, summary, label[for], [role="button"] { cursor: pointer; }
 .tear-shadow { fill: var(--ink); fill-opacity: .26; }
 .tear-dark { stop-color: var(--ink); }
 .tear-note { font-family: var(--font-hand); font-weight: 600; fill: var(--ink); } /* ink: 4.9:1 on the red at any size */
+
+/* 12. The menu --------------------------------------------------------------
+   On phones (760px and down, where the header's row would wrap) the header
+   keeps the logo and a "Menu" button: a label and two pen lines, the second
+   one short until you reach for it. The button opens a full-page sheet of
+   the same paper, laid out like a notebook's contents page: the logo and a
+   "Close" button exactly where the header's are, then the links on ruled
+   lines, each with its number, an arrow and a line about it, and at the
+   foot the email, the socials and the Bengaluru clock. The page you're on
+   has its number circled in red pen and its name set in the serif: the one
+   accent word on the sheet. site.js (part 7) builds the sheet from the
+   header's own links. Without JS the header keeps its links. */
+
+.menu-toggle { display: none; }
+
+@media (max-width: 760px) {
+  html.js .site-header { flex-wrap: nowrap; }
+  html.js .site-header nav,
+  html.js .site-header .clock { display: none; }
+  html.js .menu-toggle { display: inline-flex; }
+}
+
+.menu-toggle {
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: -4px 0; /* 48px target in the logo's 40px row */
+  padding: 0 0 0 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.menu-icon {
+  width: 26px;
+  height: 14px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.site-header .menu-icon path:last-child {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(.62);
+  transition: transform .35s var(--ease-out), stroke .2s;
+}
+@media (hover: hover) {
+  .site-header .menu-toggle:hover .menu-icon path:last-child { transform: none; stroke: var(--accent); }
+}
+.site-header .menu-toggle:focus-visible .menu-icon path:last-child { transform: none; stroke: var(--accent); }
+
+/* The sheet. The page underneath stays put while it's open. */
+html.is-menu { overflow: hidden; scrollbar-gutter: stable; }
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.menu::backdrop { background: transparent; }
+.menu[open] { animation: menu-in .2s ease-out; }
+.menu.is-closing { opacity: 0; transition: opacity .16s ease-in; }
+.menu-sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-bottom: 28px;
+}
+.menu-top { flex-wrap: nowrap; } /* shares the header's rules (part 4) */
+.menu .menu-toggle { display: inline-flex; }
+.menu[open] .menu-close path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw .22s ease-out .08s forwards;
+}
+.menu[open] .menu-close path + path { animation-delay: .24s; }
+
+.menu-kicker { padding: 10px 0 14px; border-bottom: 1px solid var(--rule); }
+.menu-list { margin: 0; padding: 0; list-style: none; }
+.menu-list li { animation: menu-rise .5s var(--ease-out) backwards; animation-delay: calc(60ms + var(--i, 0) * 45ms); }
+.menu-list a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.menu-num {
+  position: relative;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--graphite);
+}
+.menu-name {
+  font-weight: 600;
+  font-stretch: 78%;
+  letter-spacing: -.03em;
+  font-size: clamp(44px, 13vw, 60px);
+  line-height: 1;
+  transition: transform .3s var(--ease-out);
+}
+.menu-arrow {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--graphite);
+  transition: transform .3s var(--ease-out), color .2s;
+}
+.menu-note {
+  grid-column: 2 / -1;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--graphite);
+}
+.menu-list a:active .menu-name,
+.menu-list a:active .menu-arrow { transform: translateX(6px); }
+@media (hover: hover) {
+  .menu-list a:hover .menu-name {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+  }
+  .menu-list a:hover .menu-arrow { transform: translateX(6px); color: var(--ink); }
+}
+
+/* You're here: the name in the serif, the number circled in red pen. */
+.menu-list [aria-current] .menu-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: -.01em;
+}
+.menu-ring {
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 38px;
+  height: 28px;
+  margin-top: -15px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.menu-ring path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw .7s cubic-bezier(.6, .1, .2, 1) .4s forwards;
+}
+
+.menu-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 36px;
+  animation: menu-rise .5s var(--ease-out) .26s backwards;
+}
+.menu-email {
+  padding: 9px 0;
+  margin: -9px 0; /* 44px target */
+  font-weight: 600;
+  font-stretch: 78%;
+  letter-spacing: -.02em;
+  font-size: 28px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.menu-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.menu-social a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+
+/* Short phones (an SE is 667px tall): tighter lines, so the foot still fits. */
+@media (max-height: 740px) {
+  .menu-kicker { padding-top: 4px; padding-bottom: 10px; }
+  .menu-list a { padding: 9px 0 11px; }
+  .menu-name { font-size: clamp(40px, 12vw, 52px); }
+  .menu-note { margin-top: 4px; }
+  .menu-foot { gap: 14px; padding-top: 22px; }
+}
+
+@keyframes menu-in { from { opacity: 0; } }
+@keyframes menu-rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu[open], .menu-list li, .menu-foot { animation: none; }
+  .menu[open] .menu-close path, .menu-ring path { animation: none; stroke-dashoffset: 0; }
+  .menu.is-closing { transition: none; }
+  .site-header .menu-icon path:last-child, .menu-name, .menu-arrow { transition: none; }
+}
