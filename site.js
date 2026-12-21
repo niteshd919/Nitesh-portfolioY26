@@ -8,6 +8,7 @@
                      window.SiteViewer.open() for pictures listed by script
    4. Ink            rest the pen (the cursor) and ink leaks from its tip
    5. Tear           open a cover: a strip rips across it, a note on the red
+   6. Video          a data-video button plays its film in a <dialog>
    ========================================================================== */
 (function () {
   'use strict';
@@ -609,5 +610,51 @@
       busy.cover.classList.remove('is-tearing');
       busy = null;
     });
+  }
+
+  /* 6. Video -----------------------------------------------------------------
+     A button marked data-video plays its film in the page's
+     <dialog data-video-viewer>. The player (Vimeo, without tracking) loads
+     only then, and is taken out again on close, which stops it. Each button
+     carries data-video (the player's address) and data-video-meta (the label
+     line). Esc, the × or a click on the dark closes it; focus goes back to
+     the button. Styles: site.css, part 6. */
+  {
+    const box = document.querySelector('[data-video-viewer]');
+    if (box && typeof box.showModal === 'function') {
+      const root = document.documentElement;
+      const frame = box.querySelector('[data-video-frame]');
+      const meta = box.querySelector('[data-video-meta]');
+      let opener = null;
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest && e.target.closest('[data-video]');
+        if (!btn || box.open) return;
+        const url = new URL(btn.dataset.video);
+        url.searchParams.set('autoplay', '1');
+        url.searchParams.set('dnt', '1');
+        // No title, byline or avatar over the film: the card already says what it is.
+        for (const k of ['title', 'byline', 'portrait']) url.searchParams.set(k, '0');
+        const player = document.createElement('iframe');
+        player.src = url.href;
+        player.title = btn.dataset.videoMeta || 'Video';
+        player.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.replaceChildren(player);
+        meta.textContent = btn.dataset.videoMeta || '';
+        opener = btn;
+        root.classList.add('is-viewing');
+        box.showModal();
+      });
+      box.querySelector('[data-video-close]').addEventListener('click', () => box.close());
+      box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+      box.addEventListener('close', () => {
+        frame.replaceChildren();
+        root.classList.remove('is-viewing');
+        if (opener) opener.focus();
+        opener = null;
+      });
+    }
   }
 })();

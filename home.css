@@ -4,8 +4,8 @@
    contact and footer live in site.css, which loads first.
    Built from design/home-maker.reference.html.
 
-   1. Hero   2. Selected work   3. The notebook   4. About
-   5. Off the clock (the roll)   6. Before you ask   7. Small screens
+   1. Hero   2. Out in the world   3. Selected work   4. The notebook
+   5. About   6. Off the clock (the roll)   7. Before you ask   8. Small screens
    ========================================================================== */
 
 
@@ -63,7 +63,132 @@
 }
 
 
-/* 2. Selected work ---------------------------------------------------------- */
+/* 2. Out in the world --------------------------------------------------------
+   Live products: a shelf of three small prints under the hero, proof of
+   shipping that keeps the case studies within a scroll. A site sits in a
+   browser bar; the film that isn't out yet sits in the same bar (so the three
+   titles line up) and shows its still, a play button and a "Coming soon" stamp. Below 900px the shelf becomes a swipe row that runs
+   to the screen's edges. */
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: 0;
+  padding: 56px 0 0;
+  list-style: none;
+}
+.shelf-item { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.shelf-print {
+  width: 100%;
+  padding: 12px 12px 14px; /* a smaller mat than the work prints */
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.shelf-cover { position: relative; display: block; overflow: hidden; background: var(--ink); }
+.shelf-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.shelf-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  background: var(--card);
+  border-bottom: 1px solid var(--rule);
+}
+.shelf-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(26, 25, 23, .22); }
+.shelf-bar b { margin-left: 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--graphite); }
+.shelf-play { /* a paper disc with an ink triangle, in the corner: the still's title stays readable */
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6);
+  transition: transform .3s var(--ease-out);
+}
+.shelf-play::after {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 17px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--ink);
+}
+.shelf-print:hover .shelf-play, .shelf-print:focus-visible .shelf-play { transform: scale(1.08); }
+.shelf-stamp { /* red rules, ink letters: small red text fails contrast */
+  position: absolute;
+  right: -10px;
+  bottom: 22px;
+  padding: 6px 12px;
+  border: 2px solid var(--accent);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+.shelf-body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+}
+.live-dot.is-soon { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); } /* not out yet: a ring */
+.shelf-title {
+  margin: 0;
+  font-weight: 600;
+  font-stretch: 78%;
+  letter-spacing: -.03em;
+  font-size: 34px;
+  line-height: 1;
+}
+.shelf-text { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text); }
+.shelf-cta { /* a button dressed as the other "cta" links: 44px tall, same layout */
+  margin: -10px 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: inherit;
+}
+.shelf-cta:hover { text-decoration-thickness: 3px; }
+
+@media (max-width: 899px) {
+  .shelf {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 340px);
+    gap: 24px;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 48px var(--gutter) 16px; /* room for the tape and the tilt */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .shelf::-webkit-scrollbar { display: none; }
+  .shelf-item { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-play { transition: none; }
+}
+
+
+/* 3. Selected work ---------------------------------------------------------- */
 
 .project {
   display: flex;
@@ -96,13 +221,13 @@
 .project-story { margin: 0; font-size: 18px; color: var(--text); }
 
 
-/* 3. The notebook ----------------------------------------------------------- */
+/* 4. The notebook ----------------------------------------------------------- */
 
 .entries { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 64px; }
 /* A page of the notebook (.entry) is shared with the essays: see site.css. */
 
 
-/* 4. About ------------------------------------------------------------------ */
+/* 5. About ------------------------------------------------------------------ */
 
 .about { padding-top: 140px; }
 .about-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 80px; }
@@ -169,7 +294,7 @@
 .desks li { list-style: none; }
 
 
-/* 5. Off the clock: the roll -------------------------------------------------
+/* 6. Off the clock: the roll -------------------------------------------------
    Six photos on one loop of 35mm film, bent into a ring and seen a little
    from above. home.js builds the ring (7 frames, the last a splice card, each
    cut into 4 slices: 4 panels a frame) and sets its sizes on .pin:
@@ -533,7 +658,7 @@ html:not(.js) .away .hud { display: none; }
 }
 
 
-/* 6. Before you ask ---------------------------------------------------------- */
+/* 7. Before you ask ---------------------------------------------------------- */
 
 /* The answers run a paragraph each, so they take a band of their own under
    the contact: two columns side by side, one under the other below 900px. */
@@ -555,7 +680,7 @@ html:not(.js) .away .hud { display: none; }
 }
 
 
-/* 7. Small screens ------------------------------------------------------------ */
+/* 8. Small screens ------------------------------------------------------------ */
 
 @media (max-width: 600px) {
   /* The hero drawing shrinks to a third of its size here; keep its

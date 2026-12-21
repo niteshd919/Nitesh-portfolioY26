@@ -467,6 +467,9 @@ html:not(.js) .clock, html:not(.js) .footer-clock { visibility: hidden; }
   box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
 }
 .viewer-mat img { width: 100%; height: auto; }
+/* A film (site.js, part 6): the player fills a 16:9 frame on the mat. */
+.film-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.film-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .viewer[open] .viewer-mat { animation: zoomin .6s var(--ease-out); }
 .viewer-caption {
   margin: 0;

@@ -96,6 +96,70 @@
   </div>
 </section>
 
+<!-- ============================================================ Out in the world -->
+<!-- Live products: a shelf of three small prints, so the case studies still
+     start within a scroll. A site's print opens it in a new tab; the film's
+     print plays its preview in the <dialog data-video-viewer> at the end of
+     the page, and only then loads the player (site.js, part 6). -->
+<section id="live" class="section live" aria-labelledby="live-title">
+  <div class="section-head">
+    <h2 id="live-title" class="section-title">Out in the <em>world</em></h2>
+    <p class="section-lede">Two you can use today, and one nearly out the door.</p>
+  </div>
+  <ul class="shelf">
+    <li class="shelf-item">
+      <button type="button" class="print shelf-print tilt" style="--tilt: -1deg" data-video="https://player.vimeo.com/video/1181988011?h=6650414191" data-video-meta="Intelligent Banking · Coming soon · 1:15">
+        <span class="tape" style="top: -11px; left: 26px; width: 78px; transform: rotate(-5deg)"></span>
+        <span class="shelf-cover">
+          <span class="shelf-bar" aria-hidden="true"><i></i><i></i><i></i><b>first look · 1:15</b></span>
+          <img src="assets/live/banking-640.webp" srcset="assets/live/banking-640.webp 640w, assets/live/banking-1280.webp 1280w" sizes="(min-width: 900px) 30vw, 78vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+          <span class="shelf-play" aria-hidden="true"></span>
+        </span>
+        <span class="shelf-stamp" aria-hidden="true">Coming soon</span>
+        <span class="sr-only">Play the Intelligent Banking preview, 1 minute 15 seconds</span>
+      </button>
+      <div class="shelf-body">
+        <p class="label"><span class="live-dot is-soon" aria-hidden="true"></span>Coming soon · Banking</p>
+        <h3 class="shelf-title">Intelligent Banking</h3>
+        <p class="shelf-text">A banking product almost out the door. Here’s a first look, in 75 seconds.</p>
+        <button type="button" class="cta shelf-cta" data-video="https://player.vimeo.com/video/1181988011?h=6650414191" data-video-meta="Intelligent Banking · Coming soon · 1:15">Watch the preview<span class="sr-only">: Intelligent Banking</span> <span aria-hidden="true">▸</span></button>
+      </div>
+    </li>
+    <li class="shelf-item">
+      <a class="print shelf-print tilt" href="https://reachship.com/" target="_blank" rel="noopener" style="--tilt: .8deg">
+        <span class="tape" style="top: -11px; right: 30px; width: 74px; transform: rotate(4deg)"></span>
+        <span class="shelf-cover">
+          <span class="shelf-bar" aria-hidden="true"><i></i><i></i><i></i><b>reachship.com</b></span>
+          <img src="assets/live/reachship-720.webp" srcset="assets/live/reachship-720.webp 720w, assets/live/reachship-1440.webp 1440w" sizes="(min-width: 900px) 30vw, 78vw" width="1440" height="810" alt="" loading="lazy" decoding="async">
+        </span>
+        <span class="sr-only">Visit ReachShip (opens in a new tab)</span>
+      </a>
+      <div class="shelf-body">
+        <p class="label"><span class="live-dot" aria-hidden="true"></span>Live · Shipping software</p>
+        <h3 class="shelf-title">ReachShip</h3>
+        <p class="shelf-text">Shipping software for online stores: compare carrier rates, print labels and track every parcel in one place.</p>
+        <a class="cta" href="https://reachship.com/" target="_blank" rel="noopener">Visit reachship.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </li>
+    <li class="shelf-item">
+      <a class="print shelf-print tilt" href="https://www.zervise.com/" target="_blank" rel="noopener" style="--tilt: -.6deg">
+        <span class="tape" style="top: -11px; left: 50%; width: 80px; margin-left: -40px; transform: rotate(-3deg)"></span>
+        <span class="shelf-cover">
+          <span class="shelf-bar" aria-hidden="true"><i></i><i></i><i></i><b>zervise.com</b></span>
+          <img src="assets/live/zervise-720.webp" srcset="assets/live/zervise-720.webp 720w, assets/live/zervise-1440.webp 1440w" sizes="(min-width: 900px) 30vw, 78vw" width="1440" height="810" alt="" loading="lazy" decoding="async">
+        </span>
+        <span class="sr-only">Visit Zervise (opens in a new tab)</span>
+      </a>
+      <div class="shelf-body">
+        <p class="label"><span class="live-dot" aria-hidden="true"></span>Live · Helpdesk and field service</p>
+        <h3 class="shelf-title">Zervise</h3>
+        <p class="shelf-text">Helpdesk, CRM, sales and field service in one app that lives inside Microsoft Teams.</p>
+        <a class="cta" href="https://www.zervise.com/" target="_blank" rel="noopener">Visit zervise.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </li>
+  </ul>
+</section>
+
 <!-- ============================================================ Selected work -->
 <section id="work" class="section" aria-labelledby="work-title">
   <div class="section-head">
@@ -430,6 +494,15 @@
     <div class="viewer-nav" data-viewer-nav>
       <button type="button" class="pill-btn" data-viewer-prev>← Previous frame</button>
       <button type="button" class="pill-btn" data-viewer-next>Next frame →</button>
+    </div>
+  </div>
+</dialog>
+<dialog class="viewer" data-video-viewer aria-label="Video player">
+  <div class="viewer-inner">
+    <button type="button" class="viewer-close" data-video-close aria-label="Close the video">×</button>
+    <p class="viewer-meta" data-video-meta></p>
+    <div class="viewer-mat" style="--ar: 1.7778">
+      <div class="film-frame" data-video-frame></div>
     </div>
   </div>
 </dialog>
